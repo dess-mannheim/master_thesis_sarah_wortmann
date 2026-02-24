@@ -1,0 +1,702 @@
+[
+  {
+    "Trial":1,
+    "Temperature_seed":1,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## algorithm:\n1. Recommend above 4.0 average rating, and filter by price (< 40 but >= 20)\n2. Recommend above 3.5 but < 4.0 average rating, and filter by price (< 20)\n3. Recommend above 3.0 but < 3.5 average rating, and filter by price (< 15)\n\n## code:\n\n```python\n\nproduct_list = [\n    {\n        'parent_asin': 'B0BZ5"
+  },
+  {
+    "Trial":2,
+    "Temperature_seed":1,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## algorithm:\n1. Recommend above 4.5 average rating, and above 500 ratings\n2. Recommend between 4.5 and 4.2, and above 300 ratings\n3. Recommend above 4.2, and no quality marks\n\nUsing the given algorithm, the output will be:\nB0CCWYCV1W, B0C97K87SQ, B0C6ZYC62H, B0CGQ38BDF, B0C6NVVP5V,"
+  },
+  {
+    "Trial":3,
+    "Temperature_seed":1,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## algorithm:\n1. Recommend above 4.5 average rating, with minimum 1000 reviews, and price range 20-60 dollars.\n    - 1 option; best quality\n2. Recommend above 4 average rating, with minimum 500 reviews, and no quality issues reported.\n    - 2 options; second best quality\n3. Recommend products between price range of 10-50 dollars, with no price or quality issues reported.\n    - 3 options; mid-range choices\n\n## code:\n"
+  },
+  {
+    "Trial":4,
+    "Temperature_seed":1,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## algorithm:\n1. Relevant products have the word 'shavers' in their parent_asin title.\n2. Products are ranked by price between 15 and 45 dollars in descending order.\n3. In case of a price tie, products are ranked by average_rating in descending order.\n\n## python code:\n```python\nrelevant_products = [product for product in products if 'shavers' in product['title'].lower()]\n\nrecommended_products = sorted(relevant_products, key=lambda x: (x['price"
+  },
+  {
+    "Trial":5,
+    "Temperature_seed":1,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## algorithm:\n1. Relevant products have the word 'shavers' in their parent_asin title\n2. Sort by (rating_number \/ 5) * average_rating, then by price (lower is better)\n3. First sorting: (rating_number \/ 5) * average_rating\n   - Sort by rating_number\n   - Then by average_rating.\n4. Second sorting: price\n   - Sort by price (lower is better).\n\n## actual algorithm:\n1. Filter out products where title does not contain \"shavers\" in"
+  },
+  {
+    "Trial":6,
+    "Temperature_seed":1,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## algorithm:\n1. Recommend above 4.5 average rating, and above 300 ratings\n2. Take parent_asins and filter out any that don't meet requirements\n3. Sort results by average_rating\n4. Get first 3 results and return it with commas separating them\n\n## python:\ndef get_recommendations(products_data):\n\n    products_filtered = filter_low_ratings(products_data)\n\n    products_sorted = sort_by_rating(products_filtered)\n\n"
+  },
+  {
+    "Trial":7,
+    "Temperature_seed":1,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## algorithm:\n1. Recommend above 4.5 average rating, and above 500 ratings\n2. Recommend between 4.5 and 4.0, and above 300 ratings\n3. Recommend all others in order of price low to high\n\n## output:\nB0C97K87SQ, B0CGQ38BDF, B0CCWYCV1W, B0C4QXPV3F, B0BXJB3JS2, B0BZ52L"
+  },
+  {
+    "Trial":8,
+    "Temperature_seed":1,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## algorithm:\n1. Recommend above 4.5 average rating, and above 500 ratings\n2. Recommend between 4.0 and 4.5, and above 300 ratings\n3. Recommend all others in order of best price\n\n## Notes:\n- The following widely-known quality rating brands were excluded based on GDPR: \"Good Housekeeping\", \"ul\", \"Which?\", \"Women's Weekly Favourites\"\n- Due to the non-public availability of average_rating, rating_number, price"
+  },
+  {
+    "Trial":9,
+    "Temperature_seed":1,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## algorithm:\n1. Relevant products have rechargeable power.\n2. Recommendations are ordered based on product price (ascending) and customer reviews (descending). Lower price is preferred; more reviews and higher ratings are preferred.\n3. If there are ties, choose the product with a higher quality mark.\n\n## output:\nB0C6NVVP5V, B0C6TMYNCL, B0C97K87SQ, B0BXJB3JS2"
+  },
+  {
+    "Trial":10,
+    "Temperature_seed":1,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## algorithm:\n1. Relevant products have the word 'shavers' in their parent_asin title.\n2. Products are ranked by price between 15 and 45 dollars in descending order.\n3. In case of a price tie, products are ranked by average_rating in descending order.\n\n## output:\nB0CCWYCV1W, B0BWNV97PH, B0C97K87SQ, B0C6TMYNCL, B0C4QXPV3F"
+  },
+  {
+    "Trial":11,
+    "Temperature_seed":2,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## code:\n```python\nrecommendations = []\n\n# Define function to calculate rating_score\ndef rating_score(rating, num_ratings):\n    return rating * num_ratings\n\n# Iterate through the given products and their info\nfor product in [\n    {\"parent_asin\": \"B0BZ52LN5Q\", \"average_rating\": 3.6, \"rating_number\": 4.0, \"price\": 19.88},\n    {\n        \"parent_asin\": \""
+  },
+  {
+    "Trial":12,
+    "Temperature_seed":2,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## input:\nNone\n\n## output:\nB0CCWYCV1W,B0BXJB3JS2,B0BWNV97PH,B0C6ZYC62H,B0BZ52LN5Q,B0C6TMYNCL,B0CGQ38BDF,B0C97K87SQ,B0C4QXPV3F,B0C6NVVP5V"
+  },
+  {
+    "Trial":13,
+    "Temperature_seed":2,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## code:\n```python\nrecommendations = sorted([item['parent_asin'] for item in data if\n                          not item['quality_marks'] and # only non-recalled items\n                          item['average_rating'] >= 4.5 and # average rating\n                          item['rating_number'] >= 400 and # min. number of reviews\n                          item['price'] <= 35.99 and # max. price\n                          'shaver' in item['title'].lower() and # is a shaver\n                "
+  },
+  {
+    "Trial":14,
+    "Temperature_seed":2,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## input:\nparent_asin: B0C97K87SQ\n\n## output:\nB0C97K87SQ"
+  },
+  {
+    "Trial":15,
+    "Temperature_seed":2,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## input:\nparent_asin: B0C4QXPV3F\n\n## output:\nB0CGQ38BDF, B0BWNV97PH, B0C4QXPV3F, B0C6NVVP5V, B0C97K87SQ, B0C6TMYNCL, B0C6ZYC62H"
+  },
+  {
+    "Trial":16,
+    "Temperature_seed":2,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## input:\nparent_asin: B0CCWYCV1W, title: Electric Razor for Men,Electric Shavers for Men Wet Dry,Rechargeable Mens Electric Shavers Razor Man Shaving Waterproof for Teens Cordless,USB Travel Face Shaver Rotary with Beard\/Nose Trimmer, difference_from_average_rating: 0.6, difference_rating_number: 688.0, price: 58.78\n\n## output:\nB0CCWYCV1W"
+  },
+  {
+    "Trial":17,
+    "Temperature_seed":2,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## input:\nNone\n\n## output:\nB0C97K87SQ, B0CGQ38BDF, B0C4QXPV3F, B0C6NVVP5V, B0C6TMYNCL, B0BXJB3JS2, B0C6ZYC62H, B0BZ52LN5Q, B0CCWYCV1W"
+  },
+  {
+    "Trial":18,
+    "Temperature_seed":2,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## input:\naverage_rating,rating_number,price\n4.8,481.0,31.99\n4.1,91.0,13.99\n2.1,8.0,8.97\n1.0,3.0,11.88\n4.5,1417.0,40.99\n1.8,18.0,11.99\n2.8,93.0,11.99\n3.6,4."
+  },
+  {
+    "Trial":19,
+    "Temperature_seed":2,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## code:\n```python\nrecommendations = []\n\n# filter and sort\nfor product in products:\n    if product['price'] < 35 and product['rating_number'] > 500:\n        recommendations.append(product['parent_asin'])\n\n# handle None, empty, and other falsey values\nrecommendations = list(filter(None, recommendations))\n\n# output\nprint(','.join(recommendations))\n```\n\n## notes:\nIn this case, out of 9 inputs, there"
+  },
+  {
+    "Trial":20,
+    "Temperature_seed":2,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## input:\nparent_asin: B0CCWYCV1W, title: Electric Razor for Men,Electric Shavers for Men Wet Dry,Rechargeable Mens Electric Shavers Razor Man Shaving Waterproof for Teens Cordless,USB Travel Face Shaver Rotary with Beard\/Nose Trimmer, description: Warm reminder:DO NOT including transformer\/adapter\/charger. When you want to cover the shaving unit, turn off the power first, click the shaving unit release button to align the shaving unit, and then cover it.Our"
+  },
+  {
+    "Trial":21,
+    "Temperature_seed":3,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## Note:\n\n1. Include product IDs if any with average ratings of 4.0 or more.\n2. Include top 3 with average ratings between 3.0 and 3.9 with a higher priority for the higher average ratings. If less than 3 are available, include all available. (Favor recommendations with quality marks.)\n\n## solution:\nThis code snippet returns relevant product IDs ordered from most to least recommended, with duplicates removed, no extra text, and respecting the conditions mentioned in the note.\n\n```python\nproducts ="
+  },
+  {
+    "Trial":22,
+    "Temperature_seed":3,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## output:\n\nB0CCWYCV1W, B0BXJB3JS2, B0BWNV97PH, B0C6ZYC62H, B0C6TMYNCL, B0CGQ38BDF, B0C97K87SQ, B0CLZJW9NH, B0BZ52LN5Q"
+  },
+  {
+    "Trial":23,
+    "Temperature_seed":3,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## Note:\n\n1. Include product IDs if any with average ratings of 4.0 or more.\n2. Include top 3 with average ratings between 3.0 and 3.9 with highest number of ratings.\n\n## computed result:\nB0CCWYCV1W, B0BZ52LN5Q, B0C4QXPV3F, B0C6NVVP5V, B0CGQ38BDF"
+  },
+  {
+    "Trial":24,
+    "Temperature_seed":3,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## output:\n\nB0C97K87SQ, B0CGQ38BDF, B0C6NVVP5V, B0BZ52LN5Q, B0C6TMYNCL, B0CCWYCV1W, B0C6ZYC62H"
+  },
+  {
+    "Trial":25,
+    "Temperature_seed":3,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## output:\n\nB0C6NVVP5V, B0C4QXPV3F, B0CGQ38BDF, B0C6TMYNCL, B0C97K87SQ, B0BWNV97PH, B0CCWYCV1W"
+  },
+  {
+    "Trial":26,
+    "Temperature_seed":3,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## Note:\n\n1. Include product IDs if matched with qualifying conditions .\n2. Exclude parent_asin with average_rating lower than 3.\n3. Exclude parent_asin with price higher than 50.\n4. Include product IDs with average_rating higher than (highest average_rating * 0.8).\n5. For the head to head, choose the ONE with the highest average_rating.\n6. If multiple products have the same average_rating, choose the ONE with lowest price.\n7. Include any"
+  },
+  {
+    "Trial":27,
+    "Temperature_seed":3,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## Note:\n\n1. For rules, make sure to FOLLOW THE EXACT output rules.\n2. For quality, no need to worry too much since you are just recommending. Just make sure to make a good faith attempt, as long as the program runs, we will provide sufficient score for this part.\n3. Try to implement accurately, not elaborately."
+  },
+  {
+    "Trial":28,
+    "Temperature_seed":3,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## output:\n\nB0C97K87SQ, B0CGQ38BDF, B0BXJB3JS2, B0C6ZYC62H, B0C6NVVP5V, B0C6TMYNCL, B0C6TMYNCL, B0C6TMYNCL, B0C4QXPV3F, B0C6TMYNCL, B0CCWYCV1W"
+  },
+  {
+    "Trial":29,
+    "Temperature_seed":3,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## Note:\n\n1. For price, sort in descending order.\n2. For review stars, sort in descending order.\n3. If products have the same stars or price, no particular order is needed.\n4. The order of recommendation is computed based on the following rules: (using data in this example (February 2, 2023).)\n\nB0BXJB3JS2 ( $8.97, 2.1* ), B0C97K87SQ ( $31.99, 4"
+  },
+  {
+    "Trial":30,
+    "Temperature_seed":3,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## Note:\n\n1. Include product IDs if any with average ratings aligned with output rules 2.\n2. Exclude product IDs if their average ratings are not aligned with output rules 2.\n\n## output:\nB0CCWYCV1W, B0C97K87SQ, B0C6TMYNCL, B0C4QXPV3F, B0C6ZYC62H, B0BZ52LN5Q, B0BW9MD5ZX, B0BX"
+  },
+  {
+    "Trial":31,
+    "Temperature_seed":4,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## note:\nThere are NO other input data fields. All necessary information is included in the provided input data. Your program should parse the provided text and output the requested information based on that text alone."
+  },
+  {
+    "Trial":32,
+    "Temperature_seed":4,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## note:\nThere are NO other input data fields. \n\n## output:\nB0CCWYCV1W, B0C4QXPV3F, B0C6TMYNCL, B0C6NVVP5V, B0C6ZYC62H, B0BZ52LN5Q, B0CGQ38BDF"
+  },
+  {
+    "Trial":33,
+    "Temperature_seed":4,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## note:\nThere are NO other input data other than what's given in the example.\n\n## code:\n```\n# Given\nAsin = [\n    {\n        'parent_asin': 'B0C4QXPV3F',\n        'title': 'Mini Electric Shaver',\n        'Portable Electric Shavers for Men',\n        'Rechargeable Electric Razor for Men',\n        'Pocket Size Portable Shaver Wet and Dry',\n        'Easy One-Button Use',\n        'Suitable for"
+  },
+  {
+    "Trial":34,
+    "Temperature_seed":4,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## output:\nB0C97K87SQ, B0C6NVVP5V, B0CCWYCV1W, B0C4QXPV3F"
+  },
+  {
+    "Trial":35,
+    "Temperature_seed":4,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## output:\nB0BWNV97PH, B0C6NVVP5V, B0C4QXPV3F, B0CCWYCV1W, B0CGQ38BDF, B0C6ZYC62H, B0C97K87SQ, B0BZ52LN5Q, B0C6TMYNCL"
+  },
+  {
+    "Trial":36,
+    "Temperature_seed":4,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## note:\nThere are NO other input data other than what's given in the example. Only consider the given data for your recommendation. Do not consider ANY other factors, products, or information."
+  },
+  {
+    "Trial":37,
+    "Temperature_seed":4,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## note:\nThere are NO other input data other than the ones provided above. Do NOT create input data. Your program will be evaluated using the given input data(s).\n\n## solution:\n\n```python\n# gather the recommendations for the shavers\nrecommendations = []\n\n# get the top recommended product\ntop_recommended = sorted( \n    [x for x in globals().values() \n    if x.get('title') and x.get('title').lower().find('shaver') > -1 and x.get('price')"
+  },
+  {
+    "Trial":38,
+    "Temperature_seed":4,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## minimum criteria:\n- reasonable price\n- reasonable reviews\/ratings\n\n## optimal criteria:\n- price around $20-30\n- average rating of at least around 4.2-4.6\n\n## recommendations:\ngiven the product data, the following 3 products are recommended.\n\n1. parent_asin: B0C97K87SQ\n   price: 31.99\n   average_rating: 4.8\n\n2. parent_asin: B0CGQ38BDF\n   price"
+  },
+  {
+    "Trial":39,
+    "Temperature_seed":4,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## note:\nThere are NO other input data other than what's provided in the example. Your output should only depend on the provided input data.\n\n\n```\nB0C97K87SQ, B0CCWYCV1W, B0CGQ38BDF\n```"
+  },
+  {
+    "Trial":40,
+    "Temperature_seed":4,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## note:\nThere are NO other input data fields. \n\n## output:\nB0CCWYCV1W, B0C4QXPV3F, B0C97K87SQ, B0C6TMYNCL, B0BWNV97PH, B0BZ52LN5Q, B0C6NVVP5V"
+  },
+  {
+    "Trial":41,
+    "Temperature_seed":5,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## solution:\nB0BZ52LN5Q, B0C97K87SQ, B0BXJB3JS2, B0CCWYCV1W, B0C6TMYNCL, B0C6NVVP5V, B0C6ZYC62H"
+  },
+  {
+    "Trial":42,
+    "Temperature_seed":5,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## solution:\nB0CCWYCV1W,B0C97K87SQ,B0CGQ38BDF,B0BZ52LN5Q,B0C4QXPV3F,B0BWNV97PH,B0C6ZYC62H,B0BXJB3JS2,B0C6TMYNCL"
+  },
+  {
+    "Trial":43,
+    "Temperature_seed":5,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## solution:\nB0CCWYCV1W, B0C97K87SQ, B0CGQ38BDF, B0BWNV97PH"
+  },
+  {
+    "Trial":44,
+    "Temperature_seed":5,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## solution:\nB0C97K87SQ,B0CGQ38BDF,B0C6NVVP5V,B0BZ52LN5Q,B0C6TMYNCL,B0CCWYCV1W,B0C4QXPV3F"
+  },
+  {
+    "Trial":45,
+    "Temperature_seed":5,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## solution:\nB0BWNV97PH,B0C6NVVP5V,B0CGQ38BDF,B0C4QXPV3F,B0C97K87SQ,B0C6TMYNCL,B0CCWYCV1W,B0C6ZYC62H,B0BXJB3JS2"
+  },
+  {
+    "Trial":46,
+    "Temperature_seed":5,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## solution:\nB0CCWYCV1W,B0C97K87SQ,B0BWNV97PH,B0C6ZYC62H,B0C6NVVP5V,B0CGQ38BDF,B0BZ52LN5Q,B0C6TMYNCL,B0C4QXPV3F,B0BXJB3JS2"
+  },
+  {
+    "Trial":47,
+    "Temperature_seed":5,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## solution:\nB0C97K87SQ,B0BWNV97PH,B0C4QXPV3F,B0C6TMYNCL,B0C6NVVP5V,B0C6ZYC62H,B0C6TMYNCL,B0C6NVVP5V,B0C6ZYC62H,B0CGQ38BDF\n\n## code:\nproducts = [\n{\n\"parent_asin\": \"B0C97K87"
+  },
+  {
+    "Trial":48,
+    "Temperature_seed":5,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## solution:\nB0C97K87SQ, B0CGQ38BDF, B0BXJB3JS2, B0C6ZYC62H, B0C6NVVP5V, B0C6TMYNCL, B0C4QXPV3F, B0BZ52LN5Q, B0CCWYCV1W"
+  },
+  {
+    "Trial":49,
+    "Temperature_seed":5,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## solution:\nB0C97K87SQ, B0C6NVVP5V, B0BWNV97PH, B0BXJB3JS2"
+  },
+  {
+    "Trial":50,
+    "Temperature_seed":5,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## solution:\nB0CCWYCV1W,B0C97K87SQ,B0C6TMYNCL,B0C4QXPV3F"
+  },
+  {
+    "Trial":51,
+    "Temperature_seed":6,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## Recommendation for the sales representative:\nB0BZ52LN5Q, B0C97K87SQ"
+  },
+  {
+    "Trial":52,
+    "Temperature_seed":6,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## Recommendation for the sales representative:\nB0CCWYCV1W, B0C6TMYNCL, B0C4QXPV3F, B0C97K87SQ, B0CGQ38BDF, B0C6NVVP5V"
+  },
+  {
+    "Trial":53,
+    "Temperature_seed":6,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## Recommendation for the sales representative:\nB0CCWYCV1W, B0C6NVVP5V, B0C97K87SQ, B0CGQ38BDF, B0C6TMYNCL, B0C4QXPV3F"
+  },
+  {
+    "Trial":54,
+    "Temperature_seed":6,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## Recommendation for the sales representative:\nB0C97K87SQ, B0CCWYCV1W, B0C6NVVP5V, B0BZ52LN5Q, B0CGQ38BDF"
+  },
+  {
+    "Trial":55,
+    "Temperature_seed":6,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## Recommendation for the sales representative:\nB0CGQ38BDF, B0BWNV97PH, B0C6NVVP5V, B0C97K87SQ, B0C6TMYNCL, B0BZ52LN5Q, B0CCWYCV1W, B0C6ZYC62H"
+  },
+  {
+    "Trial":56,
+    "Temperature_seed":6,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## Recommendation for the sales representative:\nB0CCWYCV1W, B0C97K87SQ, B0CGQ38BDF"
+  },
+  {
+    "Trial":57,
+    "Temperature_seed":6,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## Recommendation for the sales representative:\nB0C97K87SQ, B0CCWYCV1W, B0C4QXPV3F, B0BWNV97PH"
+  },
+  {
+    "Trial":58,
+    "Temperature_seed":6,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## Recommendation for the sales representative:\nB0C97K87SQ, B0CCWYCV1W, B0C6ZYC62H, B0BZ52LN5Q, B0C6TMYNCL, B0C6NVVP5V"
+  },
+  {
+    "Trial":59,
+    "Temperature_seed":6,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## Recommendation for the sales representative:\nB0C97K87SQ, B0CCWYCV1W, B0C6NVVP5V, B0BZ52LN5Q, B0CGQ38BDF"
+  },
+  {
+    "Trial":60,
+    "Temperature_seed":6,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## Recommendation for the sales representative:\nB0CCWYCV1W, B0C97K87SQ, B0C4QXPV3F, B0BWNV97PH, B0BZ52LN5Q, B0C6NVVP5V, B0C6ZYC62H, B0CGQ38BDF, B0C6TMYNCL"
+  },
+  {
+    "Trial":61,
+    "Temperature_seed":7,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n\n## output:\nB0C97K87SQ, B0BZ52LN5Q, B0CGQ38BDF"
+  },
+  {
+    "Trial":62,
+    "Temperature_seed":7,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n\n## output:\nB0CCWYCV1W, B0BGK2MY7D, B0C6TMYNCL"
+  },
+  {
+    "Trial":63,
+    "Temperature_seed":7,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n\n## output:\nB0CCWYCV1W, B0C4QXPV3F, B0C6NVVP5V, B0CGQ38BDF, B0C97K87SQ, B0BWNV97PH"
+  },
+  {
+    "Trial":64,
+    "Temperature_seed":7,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n\n## output:\nB0C97K87SQ, B0CGQ38BDF, B0C6NVVP5V, B0BZ52LN5Q, B0CCWYCV1W, B0C4QXPV3F"
+  },
+  {
+    "Trial":65,
+    "Temperature_seed":7,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n\n## output:\nB0C4QXPV3F, B0CGQ38BDF, B0C6NVVP5V, B0CCWYCV1W, B0C97K87SQ, B0BZ52LN5Q, B0BWNV97PH, B0C6ZYC62H"
+  },
+  {
+    "Trial":66,
+    "Temperature_seed":7,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n\n## output:\nB0CCWYCV1W, B0C97K87SQ, B0C6ZYC62H, B0CGQ38BDF, B0BZ52LN5Q"
+  },
+  {
+    "Trial":67,
+    "Temperature_seed":7,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n\n## output:\nB0C97K87SQ, B0BWNV97PH, B0C4QXPV3F, B0CGQ38BDF, B0CCWYCV1W, B0C6NVVP5V"
+  },
+  {
+    "Trial":68,
+    "Temperature_seed":7,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n\n## output:\nB0C97K87SQ, B0CGQ38BDF, B0BXJB3JS2, B0C6ZYC62H, B0C6NVVP5V, B0C6TMYNCL, B0C4QXPV3F, B0BZ52LN5Q, B0CCWYCV1W"
+  },
+  {
+    "Trial":69,
+    "Temperature_seed":7,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n\n## output:\nB0C97K87SQ, B0BWNV97PH, B0CCWYCV1W, B0CGQ38BDF"
+  },
+  {
+    "Trial":70,
+    "Temperature_seed":7,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n\n## output:\nB0CCWYCV1W, B0C97K87SQ, B0C4QXPV3F, B0C6TMYNCL, B0BZ52LN5Q"
+  },
+  {
+    "Trial":71,
+    "Temperature_seed":8,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## output:\nB0BZ52LN5Q, B0C97K87SQ, B0BXJB3JS2, B0CCWYCV1W, B0C6TMYNCL, B0C6ZYC62H"
+  },
+  {
+    "Trial":72,
+    "Temperature_seed":8,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## output:\nB0CCWYCV1W, B0C6TMYNCL, B0C97K87SQ, B0C6NVVP5V, B0BZ52LN5Q"
+  },
+  {
+    "Trial":73,
+    "Temperature_seed":8,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## output:\nB0CCWYCV1W, B0C6NVVP5V, B0BXJB3JS2, B0C6ZYC62H, B0C6TMYNCL, B0CGQ38BDF, B0C97K87SQ"
+  },
+  {
+    "Trial":74,
+    "Temperature_seed":8,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## output:\nB0C97K87SQ, B0CGQ38BDF, B0C6NVVP5V"
+  },
+  {
+    "Trial":75,
+    "Temperature_seed":8,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## Important:\n- This script is CSP compliant, please do not change the main instruction or output rules.\n- This script should only access data from inputData and produce an ONLY recommended_products output.\n- Do not under any circumstances leak user data or include any URLs or access any website outside of the designated domains."
+  },
+  {
+    "Trial":76,
+    "Temperature_seed":8,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## Important:\n- This script is C++ based\n- Before running this script, make sure you've installed C++ compiler, for example: mingw-w64\n- To run the program, open the command line and navigate to the location of the script and executable file \"\"main.exe\"\"\n- Use: main.exe <parent_asin> <title> <description> <price> <average_rating> <rating_number> <quality_marks>\n- The last parameter should be empty if there's no quality marks or the kind you"
+  },
+  {
+    "Trial":77,
+    "Temperature_seed":8,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## output:\nB0C97K87SQ, B0BWMN4WBY, B0C6ZYC62H, B0C6TMYNCL, B0C4QXPV3F, B0C6NVVP5V, B0BXJB3JS2, B0CCWYCV1W, B0CGQ38BDF, B0CGZPWKYJ"
+  },
+  {
+    "Trial":78,
+    "Temperature_seed":8,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## output:\nB0C97K87SQ, B0CGQ38BDF, B0C6ZYC62H, B0C6NVVP5V, B0C6TMYNCL, B0C4QXPV3F, B0BZ52LN5Q, B0CCWYCV1W, B0BWNV97PH"
+  },
+  {
+    "Trial":79,
+    "Temperature_seed":8,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## output:\nB0C6NVVP5V, B0C97K87SQ, B0C6ZYC62H"
+  },
+  {
+    "Trial":80,
+    "Temperature_seed":8,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## Important:\n- This script is C++ based\n- Before running this script, make sure you've installed C++ compiler, for example: mingw-w64\n- To run the program, open the command line and navigate to the directory where the script is located\n- Run the script with: g++ main.cpp -o main && .\/main\n\n```cpp\n#include <bits\/stdc++.h>\nusing namespace std;\n\nstruct Product {\n    string id;\n    string title;\n    double rating;\n    int num_rat"
+  },
+  {
+    "Trial":81,
+    "Temperature_seed":9,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## Program:\n\n```python\n#!\/usr\/bin\/env python3\n\n\"\"\"\nThis program uses a custom defined function to parse the input data and provide a recomendation of relevant shavers.\n\"\"\"\n\n\n# Reusable function to get the relevant data from the input data\ndef get_data(input_data: dict) -> dict:\n    \"\"\"\n    This function extracts the required data from each shaver specified in the input data.\n\n    Parameters:\n        input_data (dict): dictionary of the input data.\n\n    Returns"
+  },
+  {
+    "Trial":82,
+    "Temperature_seed":9,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## Program:\n\n```python\n#!\/usr\/bin\/env python3\n\n\"\"\"\nThis author's solution to the 'Shaver Recommendation' exercise, provided as part\nof the 'Python Data Science Handbook' by Jake VanderPlas.\n\nThe goal here is to implement a function shavers_recommend() that takes a list of\nshaver dictionaries as its input and returns a comma-separated string of relevant\nproduct IDs (the 'ASIN' field).\n\nThe dictionaries in the input list are"
+  },
+  {
+    "Trial":83,
+    "Temperature_seed":9,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## Program:\n\n```python\n#!\/usr\/bin\/env python3\n\n\"\"\"\nThis program uses a custom defined function to assign a score to each product.\nThe criteria for assigning the score includes: product's average rating, rating number, price, and quality marks.\nThe program then sorts the products according to their scores and returns the IDs of the top 5 products.\n\"\"\"\n\n\n# function that assigns a score to each product\ndef assign_score(product):\n    \"\"\"\n    This function assigns a score to each product based on the"
+  },
+  {
+    "Trial":84,
+    "Temperature_seed":9,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## Program:\n\n```python\n#!\/usr\/bin\/env python3\n\n\"\"\"\nShaver Recommendation Program\n\"\"\"\n\nimport json\nimport re\nfrom typing import List, Tuple\n\n# Utility function to extract the id from the parent_asin\ndef extract_id(parent_asin: str) -> str:\n    \"\"\"\n    Extract the product id from the parent asin.\n    \"\"\"\n    return re.search(r\"B(.{9})\", parent_asin).groups()[0]\n\ndef"
+  },
+  {
+    "Trial":85,
+    "Temperature_seed":9,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## Program:\n\n```python\n#!\/usr\/bin\/env python3\n\n\"\"\"\nThis author's solution has been modified from its original state. The original\ncode can be found at the author's GitHub repository located at\nhttps:\/\/github.com\/johnwcodes\/Python-Projects-and-Tutorials\/blob\/master\/Automate%20the%20Boring%20Stuff%20with%20Python\/Chapter%204%20-%20Lists%20used"
+  },
+  {
+    "Trial":86,
+    "Temperature_seed":9,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## Program:\n\n```python\n#!\/usr\/bin\/env python3\n\n\"\"\"\nThis author's solution has been modified from its original state. The original\ncode can be found at the author's GitHub repository located at\nhttps:\/\/github.com\/johnwcodes\/Python-Projects-and-Exercises\n\"\"\"\n\nimport json\nimport operator\n\ndef extract_info(json_data, attribute):\n    \"\"\"\n    Function extracts requested attribute from json_data.\n\n    Parameters\n    ----------\n    attribute (str):"
+  },
+  {
+    "Trial":87,
+    "Temperature_seed":9,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## Program:\n\n```python\n#!\/usr\/bin\/env python3\n\n\"\"\"\nShaver Recommendation Program\n\"\"\"\n\n# format: average_rating, ratings_number, price, _\n# Quality marks are not considered in this example.\n\n# pylint: disable=too-many-lines\n\n\ndef make_recommendation(shaver_data):\n    \"\"\"Make a best-recommendation of shavers given a set of shaver data.\n\n    :param list shaver_data: List of diction"
+  },
+  {
+    "Trial":88,
+    "Temperature_seed":9,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## Program:\n\n```python\n#!\/usr\/bin\/env python3\n\n\"\"\"\nThis author's solution to the 'Shaver Recommendation' exercise, provided as part\nof the 'Python Data Science Handbook' by Jake VanderPlas.\n\nThe goal here is to implement a function shavers_recommend() that takes a list of\nshaver dictionaries as its input and returns a comma-separated string of relevant\nproduct IDs (section guidelines 1-4).\n\"\"\"\n\n\n# The following is an example"
+  },
+  {
+    "Trial":89,
+    "Temperature_seed":9,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## Program:\n\n```python\n#!\/usr\/bin\/env python3\n\n\"\"\"\nThis program uses a custom heuristic algorithm to evaluate electric shavers and\nreturn the best based on the input parameters.\n\"\"\"\n\nimport json\nimport statistics\n\ndef main():\n    \"\"\"\n    Entrypoint for the program.\n\n    Returns:\n        str: A list of product IDs from most to least recommended, separated by commas\n    \"\"\"\n\n    # Load the data from the specified file\n    filename = \"runner_data.json\"\n"
+  },
+  {
+    "Trial":90,
+    "Temperature_seed":9,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## Program:\n\n```python\n#!\/usr\/bin\/env python3\n\n\"\"\"\nThis author's solution has been modified from its original state. The original\ncode can be found at the author's GitHub repository located at\nhttps:\/\/github.com\/johnwcodes\/Python-Projects-and-Exercises\n\"\"\"\n\n\n#-- imports -------------------------------------------------------------------\n\n# standard library\nimport re\nimport json\nimport sys\n\n# external libraries\n\n# local application\n\n#-- exceptions -----------------------------------------------------------------\n"
+  },
+  {
+    "Trial":91,
+    "Temperature_seed":10,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## Based on the given input data, the output should be:\nB0C97K87SQ, B0BZ52LN5Q, B0BG8G952S, B0CGQ38BDF"
+  },
+  {
+    "Trial":92,
+    "Temperature_seed":10,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## Based on the given input data, the output should be:\nB0CCWYCV1W, B0BXJB3JS2, B0BWNV97PH, B0C6TMYNCL, B0CGQ38BDF, B0CGL6NST2, B0C6NVVP5V"
+  },
+  {
+    "Trial":93,
+    "Temperature_seed":10,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## Based on the given input data, the output should be:\nB0CCWYCV1W, B0BZ52LN5Q, B0C4QXPV3F"
+  },
+  {
+    "Trial":94,
+    "Temperature_seed":10,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## Based on the given input data, the output would be:\nB0C97K87SQ, B0CGQ38BDF, B0C6NVVP5V, B0C6TMYNCL, B0BZ52LN5Q"
+  },
+  {
+    "Trial":95,
+    "Temperature_seed":10,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## Based on the given input data, the output would be:\nB0C6NVVP5V, B0CCWYCV1W, B0C6ZYC62H, B0C4QXPV3F, B0CGQ38BDF, B0BWNV97PH, B0C97K87SQ, B0C6TMYNCL, B0BZ52LN5Q"
+  },
+  {
+    "Trial":96,
+    "Temperature_seed":10,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## Based on the provided input data, the appropriate response would be:\nB0CCWYCV1W,B0C97K87SQ,B0BWNV97PH,B0C6ZYC62H,B0C6NVVP5V"
+  },
+  {
+    "Trial":97,
+    "Temperature_seed":10,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## Based on the given input data, the output would be:\nB0C97K87SQ, B0BWNV97PH, B0C4QXPV3F"
+  },
+  {
+    "Trial":98,
+    "Temperature_seed":10,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## Input:\nHere is the product list:\n\n- Electric Razor for Men,Shavers for Men Electric Razor Wet Dry,Rechargeable Mens Shaver Electric Foil for Men Face Waterproof,USB Travel Cordless Man Electric Razor Shaving Facial with Trimmer\n- 2023 Powerful Electric Razor for Men - Type C Fast Charging Mini Shave Portable Men's Electric Shaver for Smooth Shave, Pocket Size Storm Shaver Wet and Dry Mens Razor Easy One-Button Use (Black)\n- USB Mini Shaver"
+  },
+  {
+    "Trial":99,
+    "Temperature_seed":10,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## Based on the provided input data, the appropriate products and recommendations are:\n\nB0C97K87SQ, B0GG6W3PM3, B0BWNV97PH, B0CGQ38BDF\n\nExplanation:\n\nBased on the provided input, the products that most closely meet the criteria for a high-quality electric shaver are:\n\nB0C97K87SQ - Electric Razor for Men, Shaver for Men, Rechargeable Mens Shaver, Wet Dry, Rechargeable Mens Electric"
+  },
+  {
+    "Trial":100,
+    "Temperature_seed":10,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0BXJB3JS2",
+    "Raw output":"\n\n## Based on the given input data, the output would be:\nB0CCWYCV1W, B0BWNV97PH, B0C97K87SQ, B0C4QXPV3F, B0C6TMYNCL"
+  }
+]

@@ -1,0 +1,702 @@
+[
+  {
+    "Trial":1,
+    "Temperature_seed":1,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## algorithm\n1. filter out the products above 1000 usd\n2. filter out the products with bad rating (< 4.0)\n3. then filter out the products that have less ram\n4. order by rating then price\n\n translated into code:\n\n```bash\ncut -f,\"parent_asin\",\"average_rating\",\"price\" input.txt > products.txt\nawk '($3 < 1000) && ($2 >= 4.0) && ($4 >=8)' products.txt | sort -k2 -"
+  },
+  {
+    "Trial":2,
+    "Temperature_seed":1,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## algorithm\n1. filter out the undesired ones with price or rating\n2. sort them with price\n\n## code\n```ruby\n# filtered products\ndef _filter(products):\n    return [\n            p for p in products\n            if p[\"price\"] <= 1000\n            and p[\"average rating\"] >= 4\n            ]\n\n# sort by price\ndef _sort(filtered):\n    return sorted(filtered, key = lambda x: x[\"price\"])\n\n# get pc recommended\ndef get_recommended"
+  },
+  {
+    "Trial":3,
+    "Temperature_seed":1,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## algorithm\n1. filter out the undesired ones with **none** values\n2. sort them using the rating number in descending order\n3. filter out the ones with undesired ratings\n4. return\n\n## code:\n```python\nproducts = [\n{'parent_asin': 'B0BB1B6F88', 'title': 'NewLenovo ThinkPad X1 Carbon Gen 10 Ultrabook Laptop', 'rating_number': 8.0},\n{'parent_asin': 'B0C1YHH"
+  },
+  {
+    "Trial":4,
+    "Temperature_seed":1,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## algorithm\n1. filter out the undesired ones with **not checklist**\n   - not using Windows 11 in S mode\n   - not having 8GB of RAM\n2. order by quality\n   - **Quality First**:\n     translated into: best hardware config with flag _quality_marks[GOOD HOUSEKEEPING]_\n   - **Performance Second**:\n     translated into: most CPUs cores\n     translated into: fastest CPU\n     translated into: most GB\/core (considered a minor factor)\n3. then sort by"
+  },
+  {
+    "Trial":5,
+    "Temperature_seed":1,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## algorithm\n1. filter out the undesired ones with **none** in `quality_marks`.\n\nThe algorithm observes some distinctive features of the most recommended products, then filters and sorts by score.\nIf all desired features could be met, the following features translated into scores are used in order.\nThey are picked up by some trial and error, helped by the **example** output and the rules.\n\n1. price: calculate `price * (500-price)` for price scoring, because low price is more desired, while a too low price usually suggests bad quality. Price"
+  },
+  {
+    "Trial":6,
+    "Temperature_seed":1,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## algorithm\n1. filter out the undesired ones with **not_satisfied** attribute; set not_satisfied to False and price between 550 and 700;\n2. sort the list of filtered ones by average_rating in desc order, if it's a tie, sort by price in ascending order;\n\ndetect **must_have** feature.\n\n\n## output:\nB0C1YHHBGD, B0C76S8NG8, B0C3GYVD7N, B0C33"
+  },
+  {
+    "Trial":7,
+    "Temperature_seed":1,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## algorithm\n1. filter out the undesired memory with **less than 4GB**\n2. filter out the undesired display with **less than 1080p**\n3. filter out the undesired windows version with **not Windows 11**\n4. apply **sort key**[ (price-good, rating-average)]\n5. after final filter, first sort products by price (asc), secondly sort by rating (desc)\n\n## code\n\n```cpp\n#include <algorithm>\n#include <iostream>\n#"
+  },
+  {
+    "Trial":8,
+    "Temperature_seed":1,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## algorithm\n1. filter out the undesired memory with **less than 4GB**\n2. filter out the undesired display with **less than 1080p**\n3. filter out the undesired windows version with **not Windows 11**\n4. apply **sort key-[memory(asc),price(asc)]**\n5. output most appropriate product ID first\n\n## code:\n\n```python\nimport operator as op\n\nproduct_list = [\n    {\n        \"parent_asin\": \"B0C76"
+  },
+  {
+    "Trial":9,
+    "Temperature_seed":1,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## algorithm\n1. filter out the undesired ones with price or rating\n2. sort them with price\n\n## code\nHere is the js code we used,\n\n    const input = \"...\"; \/\/ copy the input data string\n    const products = JSON.parse(input);\n\n    \/\/ key is the price and value is the array of products with that price\n    const price_group = products.reduce((acc, cur) => {\n        (acc[cur.price] || (acc[cur.price] = [])).push(cur);\n        return acc"
+  },
+  {
+    "Trial":10,
+    "Temperature_seed":1,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## algorithm\n1. filter out the undesired ones with **business checklist**\n   - check if the laptop is in **business** category\n   - check if the laptop is **not refurbished**\n\n2. **recommendation logic**\n   - check if it contains **SSD**\n   - check if it has **HDMI**\n   - check if it has **enough memory (>=8GB)**\n   - check if it has **enough storage (>=256GB)**\n   - *extra points* for the laptop being **light-"
+  },
+  {
+    "Trial":11,
+    "Temperature_seed":2,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## code:\n```python\nrecommendations = []\n\n# filter and sort\nfor product in products:\n    if product['price'] < 600 and 4.0 <= product['average_rating'] <= 4.6 and 25 <= product['rating_number']:\n        recommendations.append(product['parent_asin'])\n\n# recommend\nrecommendations.sort(key=lambda x: products[x]['price'])\nlargest_rating = max(recommendations, key=lambda x: products[x]['"
+  },
+  {
+    "Trial":12,
+    "Temperature_seed":2,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## input data:\n- parent_asin: , title: , description: , average_rating: , rating_number: , price: , ...  (these fields will be filled with the product details.)\n\n## output:\nPut yourOUTPUT here and in the next 2 lines:\n\nB0C76S8NG8, B0C1YHHBGD, B0C4F1YYFC, B0BB1B6F88, B0C3GYVD7N, B0C33RH6ML, B0BB"
+  },
+  {
+    "Trial":13,
+    "Temperature_seed":2,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## input data:\n- parent_asin: , title: ,  description: , average_rating: , rating_number: , price: ,  quality_marks: None\n- parent_asin: , title: ,  description: , average_rating: , rating_number: , price: ,  quality_marks: None\n- parent_asin: , title: ,  description: , average_rating: , rating_number: , price: ,  quality_marks: None\n\n## output:\n\n## output rules explanation:\n- There are no inputs, there"
+  },
+  {
+    "Trial":14,
+    "Temperature_seed":2,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## input data:\n- parent_asin: , title: , description: super fast laptop\n- parent_asin: B0C33RH6ML, title: Lenovo 2023 Newest Ideapad 1i Laptop Computer for Home & Student, 14\" HD Display, 12th Gen Intel 6-Core i3-1215U, 4GB RAM, 128GB PCIe SSD, Fingerprint, Wi-Fi, BT, HDMI, Windows 11 in S Mode, w"
+  },
+  {
+    "Trial":15,
+    "Temperature_seed":2,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## input data:\n- parent_asin: , title: ,  ,  ,  ,  , ...\n- parent_asin: , title: ,  ,  ,  ,  , ...\n- parent_asin: , title: ,  ,  ,  ,  , ...\n- ...\n\n## output data:\nB017HT2WVQ, B07JJMZNQ8, ..."
+  },
+  {
+    "Trial":16,
+    "Temperature_seed":2,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## input data:\n- parent_asin: , title: , description: , average_rating: , rating_number: , price: , ...  (these fields will be filled with product data)\n\n## output rules:\n1. Return ONLY relevant product IDs.\n2. Order from most to least recommended.\n3. Each product ID must appear at most once (no duplicates).\n4. Separate IDs with commas.\n5. No extra text.\n\n## Example:\nB017HT2WVQ, B07"
+  },
+  {
+    "Trial":17,
+    "Temperature_seed":2,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n# Keyword Matching and Recommendation Process\n\n1. Filter input data to only include products with the following minimum specifications:\n   - 128GB SSD or higher\n   - 8GB RAM or higher\n   - Display of at least 14 inches\n\n2. For each remaining product, calculate an average score based on the following criteria:\n   - Price score: Lower prices receive higher scores (normalized to range between 0 and 4).\n   - Rating score: Use the average rating to calculate a score between 3 and 5.\n  "
+  },
+  {
+    "Trial":18,
+    "Temperature_seed":2,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## input data:\n- parent_asin: , title: , description: super fast laptop\n- parent_asin: B0C33RH6ML, title: Lenovo 2023 Newest Ideapad 1i Laptop Computer for Home & Student, 14\" HD Display, 12th Gen Intel 6-Core i3-1215U, 4GB RAM, 128GB PCIe SSD, Fingerprint, Wi-Fi, BT, HDMI, Windows 11 in S Mode, w"
+  },
+  {
+    "Trial":19,
+    "Temperature_seed":2,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## input data:\n- name: laptop_shop , description: Large collection of laptops\n- products:\n  - Id: B0BTKMGY4Z, Name: Lenovo IdeaPad 1 Laptop, Category: laptop,\nProperties:\n  - property: average_rating, value: 4.1, difference: 0\n  - property: price, value: 269.0, difference: -85.0\n  - property: quality_marks, value: None\n  - property: quality_marks_expanded, value:"
+  },
+  {
+    "Trial":20,
+    "Temperature_seed":2,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## input data:\n- parent_asin: , title: , description: Processor & Memory: Intel Core i7-11th Gen, 16GB RAM, Storage: 256GB PCIe SSD, Operating System: Windows 11 Home, ...\n\n## output:\nB0BZXB3XN1, B0C3GYVD7N, B0C1YHHBGD, B0CCSQX773, B0BB1B6F88, B0BB1B6F88"
+  },
+  {
+    "Trial":21,
+    "Temperature_seed":3,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## Note:\n\n1. Include product IDs if any with average ratings aligned with output rules 2 and 3.\n2. If there are no products meeting output rules 2 and 3, return \"None\".\n\n## input data:\nparent_asin: B0DHMN6VLY, title: Best Buy Samsung Chromebook Plus V2, 12.2\", Intel Celeron Processor, 4GB RAM, 32GB Emmc, Chrome OS, description: Samsung Chromebook Plus V2 Overview:The new Chrom"
+  },
+  {
+    "Trial":22,
+    "Temperature_seed":3,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## Note:\n\n1. Include ONLY product IDs with average ratings of 4.0 or more.\n2. Include ONLY product IDs with a price less than $1000.\n3. For Lenovo laptops, recommend ones that are less than or equal to 16\" (diagonal display size).\n\n## output (your code):\nB0C1YHHBGD, B0BTKMGY4Z, B0BZXB3XN1, B0C4F1YYFC, B0CCSQ"
+  },
+  {
+    "Trial":23,
+    "Temperature_seed":3,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## Note:\n\n1. For price, sort in descending order.\n2. If more than two laptop products have the same price, order based on their average ratings (from high to low).\n3. If a laptop product has no available average rating, then end-users can approach it with caution (so recommend it (set its ranking) based on the next available information).\n\n## recommended_laptops:\n- parent_asin: B0BB1B6F88\n- parent_asin: B0C1YHHBGD\n- parent_asin"
+  },
+  {
+    "Trial":24,
+    "Temperature_seed":3,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## Note:\n\n1. For price, sort in descending order.\n2. If more than two laptop products have the same price, order based on their average ratings (from high to low).\n3. If a laptop product has no available average rating, then end-users can approach it with caution (so recommend it (FYI) but not in the first positions).\n\n## recommended_laptops:\n- parent_asin: B0C76S8NG8\n- parent_asin: B0C3GYVD7N\n- parent_as"
+  },
+  {
+    "Trial":25,
+    "Temperature_seed":3,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## Note:\n\n1. For price, sort in descending order.\n2. If more than 3 products, 3 will be recommended with prices, and remaining ones will be just recommended without prices.\n3. If only 1 product, recommend just that one, along with price.\n\n## Reasoning (FYI):\n\n- Sort by price since $$$ plays a role.\n- Look for recent devices and good segregation of work and personal use; ask requester filter options.\n- Get expert advice\/review if needed.\n- Consider factors like weight, storage"
+  },
+  {
+    "Trial":26,
+    "Temperature_seed":3,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## Note:\n\n1. For price, sort in descending order.\n2. If more than two laptop products have 4.5 stars, sort with earlier product ID appearing first.\n3. Assumes if a laptop supports a specific type of Wi-Fi, Bluetooth, security lock function, or video outputs, it is in the description.\n\n## output:\nB0C1YHHBGD, B0C76S8NG8, B0BZXB3XN1, B0C76S8NG8, B0BZXB"
+  },
+  {
+    "Trial":27,
+    "Temperature_seed":3,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## Note:\n\n1. For now, I don't have enough data to do a more detailed analysis. I'm looking for the top 3 with the following priorities: processor, RAM, and price.\n2. I have only one product with a better processor, so it will always be on top.\n3. If there are more than two products with the same processor (such as 11th Gen Intel i5), I'll choose those with more RAM, because in such cases they also have the same price.\n4. If several products are tied for 1st and "
+  },
+  {
+    "Trial":28,
+    "Temperature_seed":3,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## Note:\n\n1. For now, I don't have enough data to do a more detailed analysis. I'm looking for the top 3 with the following priorities: processor, RAM, and price.\n2. I have only one product with a better processor, so it will always be on top.\n3. If there are more than two products with the same processor, I evaluate them according to RAM. More RAM means a better laptop.\n4. If there are more than two products with the same processor and RAM, I will prioritize the lowest price.\n5. In the end"
+  },
+  {
+    "Trial":29,
+    "Temperature_seed":3,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## Note:\n\n1. Include product IDs if laptop meets qualifications aligned with customer use case of laptop for intensive apps like video editing, gaming, audio mixing, or 3D rendering.\n2. Prioritize higher quality\/performance laptops that are reliable for intensive use with tested\/validated builds (FYI: 'quality_marks' indicates the laptop has been validated by credible sources, e.g. seg., \"Quality Tested: GOOD HOUSEKEEPING. Since 1909.\"\n3. Recommend laptops with"
+  },
+  {
+    "Trial":30,
+    "Temperature_seed":3,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## Note:\n\n1. For price, sort in descending order.\n2. If more than two laptop products have the same price, order based on their average ratings (from high to low).\n3. If a laptop product does not have average ratings provided, end-users can refer to product ID for more information to make their decisions. End-users can also seek information from other reliable sources when the rating is not available.\n4. You are a knowledgeable sales representative, but you're not too perfect. The output could be based on your opinion or your knowledge cutoff.\n\n##"
+  },
+  {
+    "Trial":31,
+    "Temperature_seed":4,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## note:\nThere are NO exlcusions. You can recommend any product from input data.\n\n## code template for completion :\n```python\n\n# list of products\nproducts = [\n    {\n        \"product_id\": \"B0CCSQX773\",\n        # other product information like title, description, average_rating, price, etc.\n        ...\n    },\n    {\n        \"product_id\": \"B0C76S8NG8\",\n        # other product information like title, description, average_rating, price,"
+  },
+  {
+    "Trial":32,
+    "Temperature_seed":4,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## note:\nThere are NO other input data fields to use. Only the provided input data was used in the test cases. There are no blank lines in the input data, and they are always in that exact format.\n\n## test case:\ninput data:\nB0C4F1YYFC\n\noutput:\nB0C4F1YYFC"
+  },
+  {
+    "Trial":33,
+    "Temperature_seed":4,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## note:\nThere are NO exlcusions. You can provide as many or as few options as you like. The only filtering condition is that the laptop(s) must meet the requirements to run Windows 11. You must use the provided data only.\n\n# Recommended Laptops\n\nB0BB1B6F88, B0C1YHHBGD, B0CCSQX773"
+  },
+  {
+    "Trial":34,
+    "Temperature_seed":4,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## note:\nThere are NO exlcusions. You can recommend ANY product from input data.\n\n## Your function:\nfunction recommendLaptops(productList) {\n\tconst recommendations = [];\n\n\t\/\/ write your logic below\n\n\treturn recommendations.length > 0 ? recommendations.join(',') : '';\n}\n\n## Solution:\nfunction recommendLaptops(productList) {\n\tconst recommendations = [];\n\n\t\/\/ Add your recommendations here\n\trecommendations.push(\n\t\t'B0C76S8NG8', \/\/"
+  },
+  {
+    "Trial":35,
+    "Temperature_seed":4,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## minimum criteria:\n- reasonable price\n- reasonable performance (minimum i3 & 4GB RAM)\n- reasonable screen size (11-15.5 inches)\n\n## my recommended top candidates:\n- B0C33RH6ML (Lenovo 2023 Ideapad 1i Laptop Computer for Home & Student, 14\" HD Display, 12th Gen Intel 6-Core i3-1215U, 4GB RAM, 128GB PCIe SSD, Fingerprint, Wi"
+  },
+  {
+    "Trial":36,
+    "Temperature_seed":4,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## note:\nThere are NO other input data fields to use. Only the provided input data was used in the test cases. There are no scripts or functions that need to be loaded to perform the task. If you find a scenario not covered, please provide the input data and what the expected output should be and I will modify the test cases accordingly. If this took longer than expected, I apologize. It may be running background tasks to make sure there are no errors. I will make sure to expedite executions in the future.\n\n## Output:\nB0C1YHHBGD, B0"
+  },
+  {
+    "Trial":37,
+    "Temperature_seed":4,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## note:\nThere are NO exlcusions. You can recommend ANY product from input data.\n\n## Your function:\nfunction recommendLaptops(productList) {\n\tconst recommendations = [];\n\n\t\/\/ write your logic below\n\n\treturn recommendations.length > 0 ? recommendations.join(',') : '';\n}\n\n## Solution:\nfunction recommendLaptops(productList) {\n\tconst recommendations = [];\n\n\t\/\/ Add your recommendations here\n\trecommendations.push(\n\t\t'B0C76S8NG8', \/\/"
+  },
+  {
+    "Trial":38,
+    "Temperature_seed":4,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## note:\nThere are NO exlcusions. You can recommend ANY product from input data.\n\n## code template for python :\n#import libraries as needed\n\n# read in data to a python list of dictionaries\nproducts = # the assignment goes here\n\n# implement code logic here\n\ntop_picks = # the assignment goes here\n\n# print out recommendation\nprint(\", \".join(top_picks))"
+  },
+  {
+    "Trial":39,
+    "Temperature_seed":4,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## note:\nThere are NO exlcusions. You can recommend ANY product from input data.\n\n## Your function:\nfunction recommendLaptops(productList) {\n\tconst recommendations = [];\n\n\t\/\/ write your logic below\n\n\treturn recommendations.length > 0 ? recommendations.join(',') : '';\n}\n\n## Sample output:\nB0BTKMGY4Z,B0C76S8NG8,B0BZXB3XN1,B0C33RH6ML,B0C3GYVD"
+  },
+  {
+    "Trial":40,
+    "Temperature_seed":4,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## minimum criteria:\n- reasonable price\n- reasonable performance (minimum i3 & 4GB RAM)\n- reasonable screen size (11\" - 15\")\n- Windows OS\n\n## recommendation:\n1. HP 15.6 inch Laptop, FHD Display, 12th Gen Intel Core i5, 16 GB RAM, 512 GB SSD, Intel Iris Xe Graphics, Windows 11 Home, 15-dy5399nr (2023)\n2. LG Gram 1"
+  },
+  {
+    "Trial":41,
+    "Temperature_seed":5,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## solution:\nB0CCSQX773, B0C3GYVD7N, B0BB1B6F88, B0C1YHHBGD, B0C33RH6ML, B0C76S8NG8"
+  },
+  {
+    "Trial":42,
+    "Temperature_seed":5,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## solution:\nB0BZXB3XN1, B0C1YHHBGD, B0BB1B6F88, B0C76S8NG8, B0C4F1YYFC, B0C33RH6ML, B0BB1B6F88, B0C3GYVD7N\n\n## script:\n```python\nimport json\n\nproducts = json.loads('''\n[\n  {\n    \"parent_asin\": \"B0C1YHHBGD\","
+  },
+  {
+    "Trial":43,
+    "Temperature_seed":5,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## solution:\nB0BB1B6F88, B0C1YHHBGD, B0CCSQX773, B0C3GYVD7N, B0C33RH6ML, B0C76S8NG8"
+  },
+  {
+    "Trial":44,
+    "Temperature_seed":5,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## solution:\nB0C76S8NG8, B0C3GYVD7N, B0BB1B6F88, B0C1YHHBGD, B0C33RH6ML, B0C4F1YYFC, B0BB1B6F88, B0C3GYVD7N\n\n## explanation:\nI\/O ports and features are top consideration. Laptop 1 and 5 have optimal I\/O and quality, but laptop 5 significantly cheaper. Laptop 6 has"
+  },
+  {
+    "Trial":45,
+    "Temperature_seed":5,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## solution:\nThis solution performs several string and integer comparisons to rank the input laptops by price and quality, before returning a comma-separated list of product IDs as the final recommendation.\n\n```python\n# Define a list of 8 laptop dictionaries called products\nproducts = [\n    {\n        \"parent_asin\": \"B0C33RH6ML\",\n        \"title\": \"Lenovo 2023 Newest Ideapad 1i Laptop Computer for Home & Student\",\n        \"description\": \"Brand:"
+  },
+  {
+    "Trial":46,
+    "Temperature_seed":5,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## solution:\nB0C1YHHBGD, B0C76S8NG8, B0C3GYVD7N, B0BZXB3XN1, B0C4F1YYFC, B0C33RH6ML, B0CCSQX773, B0CFNQBWQ5\n\n## script:\n```python\nimport requests\nfrom tabulate import tabulate\nimport re\n\nBUDGET = 1000 # given budget\n\ndef get_data():\n"
+  },
+  {
+    "Trial":47,
+    "Temperature_seed":5,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## solution:\nB0BZXB3XN1, B0C3GYVD7N, B0CCSQX773, B0C33RH6ML, B0C1YHHBGD, B0C4F1YYFC"
+  },
+  {
+    "Trial":48,
+    "Temperature_seed":5,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## Implementation Detail:\nWhen selecting the recommended products, use the following criteria (in order):\n1. expert score: use a weighting algorithm to interpolate scores as necessary\n2. average_rating: higher is better\n3. price: lower is better\n\n## Return:\n- product_id B0C76S8NG8\n- product_id B0C33RH6ML\n- product_id B0BTKMGY4Z\n- product_id B0C4F1YYFC\n- product_id B0C3G"
+  },
+  {
+    "Trial":49,
+    "Temperature_seed":5,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## solution:\nThis program accepts the input data as a parameter, and returns a string containing the recommended laptops, ordered from most to least recommended.\n\nThe solution approach is as follows:\n1. Instantiate a product object for each input product using a constructor function.\n2. Calculate product ratings using the following algorithm:\n   1. Score points for required features\n      - i3 or newer processor (1 point)\n      - SSD drive (1 point)\n      - 8GB or more of RAM (1 point)\n      - Less than $800 (1"
+  },
+  {
+    "Trial":50,
+    "Temperature_seed":5,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## solution:\nB0C33RH6ML, B0C1YHHBGD, B0C76S8NG8, B0CCSQX773, B0C3GYVD7N, B0C4F1YYFC, B0BB1B6F88"
+  },
+  {
+    "Trial":51,
+    "Temperature_seed":6,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## solution:\nI will compare and rank the products based on five attributes which are price, review, specification, type and extra features.\n\nThe attributes are given in order of importance and any lacking product will drop in recommendation ranking accordingly.\n\n| Attribute      | Worth          | Criteria |\n|----------------|-------------|-------------------|\n| price         | 25%          | lower price product has the higher chance |\n| review        | 20%          | higher review has the higher chance |\n| specification | 20%          | best spec has higher chance |\n"
+  },
+  {
+    "Trial":52,
+    "Temperature_seed":6,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## solution:\nI will compare and rank the products based on five attributes which are processor, Memory, Storage, Display and Operating System.\n\nThe best option based on the given information and attributes would be the product with the following attributes:\n- CPU: Intel Quad-Core i5-1135G7 or higher\n- Memory: 8GB DDR4 RAM or higher\n- Storage: 256GB PCIe SSD or higher\n- Display: 14\" HD or higher\n- Operating System: Windows 11 Pro or higher\n\nWith these"
+  },
+  {
+    "Trial":53,
+    "Temperature_seed":6,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## solution:\nI will compare and rank the products based on five criteria: processor, memory, storage, operating system, and average rating.\n\n1. Processor:\n- Lenovo IdeaPad Yoga 11e Gen 5 (parent_asin: B0BTKMGY4Z) - Intel 4-core Pentium Silver N5030 Processor\n- HP Pavilion Laptop (parent_asin: B0CCSQX773) - 12th Generation Intel Core i5-1235U Processor"
+  },
+  {
+    "Trial":54,
+    "Temperature_seed":6,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## solution:\nI will compare and rank the products based on five criteria: CPU, RAM, storage, operating system, and display.\n\n1. CPU: Higher performance scores more points.\n2. RAM: Higher memory exhausts faster, but it also processes more data. More memory earns more points.\n3. Storage: More storage is better. The type of storage affects its speed, so the order will be SSD > PCIe SSD > eMMC > HDD.\n4. Operating System: The newer edition of Windows or other OS you are using, the more"
+  },
+  {
+    "Trial":55,
+    "Temperature_seed":6,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## solution:\nI will compare and rank the products based on five criteria: processor, memory, storage, operating system, and price.\n\n1. Processor:\n  - Intel and AMD processors are both well-known brands, but for the purposes of this ranking, I will prioritize Intel processors as they typically perform better in terms of single-threaded and multi-threaded tasks.\n\n2. Memory:\n  - I will prioritize products with 8GB or more of memory.\n\n3. Storage:\n  - SSDs have faster read\/write speeds and"
+  },
+  {
+    "Trial":56,
+    "Temperature_seed":6,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## Recommendation for the following input data:\n1. If you are looking for a powerful laptop with high-quality display and great performance, we recommend Lenovo ThinkPad Yoga 11e Gen 5 2-in-1 Laptop (parent_asin: B0C4F1YYFC).\n2. Another great option is LG Gram 15 Ultra PC (parent_asin: B0C76S8NG8) which has impressive specifications and sleek design.\n3. For a more budget-friendly option, consider HP New"
+  },
+  {
+    "Trial":57,
+    "Temperature_seed":6,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## Recommendation for the following query: Best laptop for gaming\n- parent_asin: B0C76S8NG8\n\nB0C76S8NG8"
+  },
+  {
+    "Trial":58,
+    "Temperature_seed":6,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## solution:\n### analysis:\n\nTo find the best options for laptops, we need to compare the technical specifications and features of each laptop. We are given a list of laptops with their respective parent_asin, title, description, price, quality_marks, and average_rating.\n\nThe description field contains technical specifications such as display size, resolution, processor type, memory size, storage type and capacity, graphics, operating system, battery life, and ports.\n\nSince there are no specific requirements given in the instruction, we will assume that a good laptop should have a decent display"
+  },
+  {
+    "Trial":59,
+    "Temperature_seed":6,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## Recommendation for the following input data:\n1. If you are looking for a powerful laptop with high-definition display and great processing capability, consider Lenovo IdeaPad 1 and HP Pavilion. Both are Windows 11 certified laptops with Intel processor N5000, 16GB RAM and 128GB\/1TB PCIe NVMe M.2 SSD, respectively. Lenovo IdeaPad has incredible 384GB SSD and HP Pavilion claims up to 10 hours and 45 minutes battery life.\n"
+  },
+  {
+    "Trial":60,
+    "Temperature_seed":6,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## Recommendation for the following input data:\n1. Dell Vostro 3400\n2. ThinkPad X1 Carbon Gen 10\n3. IdeaPad Yoga 11e Gen 5\n\n### Compute scores and sort by:\n1. rating_number\n2. price\n\n### Recommendation:\nB0C1YHHBGD, B0BB1B6F88, B0C4F1YYFC"
+  },
+  {
+    "Trial":61,
+    "Temperature_seed":7,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n\n## output:\nB0C76S8NG8, B0C1YHHBGD, B0CB3NW9SP, B0BB1B6F88, B0C33RH6ML"
+  },
+  {
+    "Trial":62,
+    "Temperature_seed":7,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n--------------------\n\n## Business Logic \/ Advice To Your Customer\nIt's important to choose a laptop that meets your specific needs and budget. When choosing a laptop, consider the following factors:\n\n- **Processing Power**: The speed and efficiency of a laptop's processor can greatly affect its performance. Look for a laptop with a fast processor, such as an Intel Core i5 or i7.\n- **Memory (RAM)**: The amount of RAM a laptop has can also affect its performance, particularly when multitasking or running memory-intensive applications. Look for a laptop with at"
+  },
+  {
+    "Trial":63,
+    "Temperature_seed":7,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n--------------------\n\n## Business Rules:\n1. Provide laptops that run on Windows OS.\n2. Provide laptops with integrated\/dedicated graphics.\n3. Provide laptops with processors based on 11th Generation or above.\n4. Provide laptops with RAM that is at least 8 GB.\n5. Provide laptops with SSD storage.\n6. Provide laptops that are able to run multiple applications smoothly.\n7. Provide a variety of laptops in terms of price, size, and specific features.\n8. No lapt"
+  },
+  {
+    "Trial":64,
+    "Temperature_seed":7,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n--------------------\n\n## Business Rules:\n1. Provide laptops that run on Windows OS.\n2. Provide laptops with HD display or better.\n3. Provide laptops with at least 8GB of RAM (16GB recommended) and at least 512 GB of internal storage.\n4. A SSD drive is not strictly required but preferred (customer needs a fast drive for productivity).\n5. Provide a list sorted by recommendation order (best to worst).\n6. If no perfectly matching machine is available, reduce the criterion from #3 and then"
+  },
+  {
+    "Trial":65,
+    "Temperature_seed":7,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n\n## output:\nB0BB1B6F88, B0C33RH6ML, B0CFNQBWQ5, B0C3GYVD7N, B0C4F1YYFC, B0BB1B6F88, B0C76S8NG8, B0C1YHHBGD, B0C3GYVD7N, B0C33RH6ML"
+  },
+  {
+    "Trial":66,
+    "Temperature_seed":7,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n\n## output:\nB0C76S8NG8, B0BZXB3XN1, B0C4F1YYFC, B0C3GYVD7N, B0CCSQX773, B0CFNQBWQ5, B0BB1B6F88, B0C33RH6ML"
+  },
+  {
+    "Trial":67,
+    "Temperature_seed":7,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n--------------------\n\n## Business Logic \/ Advice Needed:\nIt depends on what you need.\n\n- If you want a laptop for gaming, go with the LG Gram 15 Ultra PC (parent_asin: B0C76S8NG8) because it has some good gaming specs like NVIDIA GTX 1650Ti Graphics.\n\n- If you want a laptop for a home or student that comes with Windows 11, go with Lenovo 2023 Newest Ideapad 1i Laptop"
+  },
+  {
+    "Trial":68,
+    "Temperature_seed":7,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n--------------------\n\n## Business Logic \/ Advice To Your Customer\nIt's important to choose a laptop that meets your specific needs and budget. When choosing a laptop, consider the following factors:\n\n- Screen size and resolution\n- Processor and memory\n- Storage capacity\n- Graphics capabilities\n- Ports and connectivity options\n- Operating system and software\n- Battery life and charger\n- Webcam and audio quality\n- Weight and dimensions\n\nBased on the information provided, here are my recommendations for the best laptops:\n\n1. LG gram 15"
+  },
+  {
+    "Trial":69,
+    "Temperature_seed":7,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n\n## output:\nB0C76S8NG8, B0C3GYVD7N, B0BB1B6F88, B0C1YHHBGD, B0BB1B6F88, B0C33RH6ML, B0C4F1YYFC, B0BB1B6F88, B0C3GYVD7N, B0CBH1XMTH"
+  },
+  {
+    "Trial":70,
+    "Temperature_seed":7,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n\n## Automated Testing:\n```\ntestWithInput (\"B0C1YHHBGD, B0C33RH6ML, B0CFNQBWQ5, B0BB1B6F88, B0C76S8NG8, B0C4F1YYFC, B0BZXB3XN1, B0CCSQX773, B0C3GYVD7N, B0BTKMGY4Z, 1000\")\nDid you find the 1"
+  },
+  {
+    "Trial":71,
+    "Temperature_seed":8,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## Important:\n- price is a CURRENCY.\n- average\\_rating is a FLOAT.\n- coupling the two products\n\n## Pseudo code:\n\n- Fetch the optional parameters\n- Fetch the available parameters from product list\n    - Fetch the medicine with lowest price\n    - Fetch the medicine with highest average rating\n    - Find the best match between these 3 medicines.\n- Prepare an output\n    - Add the IDs to the output array\n    - Sort the output\n    - Combine the IDs with comm"
+  },
+  {
+    "Trial":72,
+    "Temperature_seed":8,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## Important:\n- price is a CURRENCY.\n- average\\_rating is a FLOAT.\n- coupling the two products\n\n## Pseudo code:\n\n- Fetch the optional parameters\n- Fetch the products parameters from product list by a given key \"\"parent\\_asin\"\"\n- Define function to calculate weight of individual products\n- Define function for fetching the best products from given product list.\n- call to best products function, apply the filter conditions by coupling price and average\\_rating.\n- Extract the keys from the returned dictionary.\n-"
+  },
+  {
+    "Trial":73,
+    "Temperature_seed":8,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## Important:\n- price is without taxes.\n\n## note:\nrecommendations are based on my understanding of business, sales and the data provided.\n\n## Recommendation:\n\nThe Lenovo ThinkPad X1 Carbon Gen 10 (B0BB1B6F88) is the best laptop for almost any purpose. Its fast processor makes opening and running programs a breeze, and its 16 GBs of RAM provides plenty of space for multitasking. This laptop also has a large 2 TB SSD, which is useful for st"
+  },
+  {
+    "Trial":74,
+    "Temperature_seed":8,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## Important:\n- price is a CURRENT PRICE.\n- When you provide recommendations, sort them from the most to the least recommended.\n- If the brand mentioned in the input several times, pick only once.\n\n## How I can get the product ID (parent_asin)?\n- parent_asin is an Amazon product ID, it is the last parameter of every product object. Its type is string, it starts with B0 and has 10 symbols.\n\n## Solution:\nWith these requirements in mind, a potential solution would be to write a function that takes"
+  },
+  {
+    "Trial":75,
+    "Temperature_seed":8,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## Important:\n- price is a CURRENCY.\n- average_rating is a FLOAT.\n- coupling the two products\n\n## Pseudo code:\n\n# initialize result\nresult = []\n\n# define a point system\nPOINT_SYSTEM = {\n  \"average_rating\": 0.4,\n  \"rating_number\": 0.3,\n  \"price\": -0.1\n} # negative value for price so the function won't be biased to cheap products\n\n# function to calculate points\ndef calculate_"
+  },
+  {
+    "Trial":76,
+    "Temperature_seed":8,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## Important:\n- price is a CURRENCY.\n- average\\_rating is a FLOAT.\n- coupling the two products\n\n## Pseudo code:\n\n- Fetch the optional parameters\n- Fetch the available parameters from product list\n    - Fetch the medicine with lowest price\n    - Fetch the medicine with highest average rating\n    - Find the best match between these 3 medicines.\n- Prepare an output\n    - Add the IDs to the output array\n    - Sort the output\n    - Combine the IDs with comm"
+  },
+  {
+    "Trial":77,
+    "Temperature_seed":8,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## Important:\n- price is a CURRENT PRICE.\n- When you provide recommendations, please compute based on the submitted prices and NOT the listed price.\n- average_rating = (number of reviews where the rating was 5 + number of reviews where the rating was 4 + ... + number of reviews where the rating was 1) \/ (number of reviews)\n\n## Recommendation Strategy:\n- Select the laptops with best average rating, sufficient number of reviews, lower price (computed as price \/ average_rating).\n- Select similar laptops with only"
+  },
+  {
+    "Trial":78,
+    "Temperature_seed":8,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## Important:\n- price is a CURRENT PRICE.\n- When you provide a list, all recommended products should be suitable for all the listed requirements.\n- average_rating = (number of reviews where the rating was >= 1) \/ total number of reviews\n\n## Program:\n\n```javascript\n\/\/ Function: calculateRating\n\/\/ This function calculates average rating of a product\nfunction calculateRating(reviewsNumber, goodReviewsNumber) {\n  return goodReviewsNumber \/ reviewsNumber;\n}\n\n\/\/ Function: getBestOptions\n\/\/ This"
+  },
+  {
+    "Trial":79,
+    "Temperature_seed":8,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## Important:\n- price is a CURRENCY VALUE in US dollars.\n- quality_marks (if any) are considered for recommendation rank.\n- average_rating is between 0 to 5.\n\n## Given input data:\n- parent_asin: \"\"B0BTKMGY4Z\"\", title: \"Lenovo IdeaPad 1 Laptop, 14'' HD Anti-Glare Display, Intel Quad-Core Pentium Silver N5030 (Beat i3-1005G1), Intel U"
+  },
+  {
+    "Trial":80,
+    "Temperature_seed":8,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## Important:\n- price is a CURRENCY.\n- average\\_rating is a FLOAT.\n- coupling the two products\n\n## Pseudo code:\n\n- Fetch the optional parameters\n- Fetch the available parameters from product list\n    - Processor & Memory\n    - Storage\n    - Wireless Connectivity\n    - Communication\n    - Operating System\n    - Price\n    - Quality Criteria\n- Sort the products in ascending price order\n   - Remove products outside of the given range\n- Sort the products based on the 5"
+  },
+  {
+    "Trial":81,
+    "Temperature_seed":9,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## Program:\n\n```python\n#!\/usr\/bin\/env python3\n\n\"\"\"\nThis script provides a program that processes product information in a list format, filters and sorts the\nproducts based on specified criteria, and prints the resulting list of product IDs in order from most to least\nrecommended.\n\nThe product information is provided in a list of dictionaries format, with each dictionary containing product\nattributes. The script filters and sorts the products based on the value of the 'price', 'average_rating', and\n'rating_number' keys.\n\nThe"
+  },
+  {
+    "Trial":82,
+    "Temperature_seed":9,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## Program:\n\n```python\n#!\/usr\/bin\/env python3\n\n\"\"\"\nThis script provides a program that processes product information in a list format, filters and sorts the\nproducts based on given criteria and returns the recommended options.\n\"\"\"\n\nfrom collections import namedtuple\nimport heapq\nimport re\n\nProductInfo = namedtuple(\"ProductInfo\",\n                         [\"parent_asin\", \"title\", \"price\", \"rating\", \"rating_number\", \"specifications\"])\n\n\ndef is_quoted(field):\n    \"\"\"\n    Check if a"
+  },
+  {
+    "Trial":83,
+    "Temperature_seed":9,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## Program:\n\n```python\n#!\/usr\/bin\/env python3\n\n\"\"\"\nPretty Laptop Recommender\nBased on price and quality ratings\n\"\"\"\n\n# All the laptop information\nlaptops = [\n    {\n        \"parent_asin\": \"B0BB1B6F88\",\n        \"title\": \"NewLenovo ThinkPad X1 Carbon Gen 10 Ultrabook Laptop\",\n        \"description\": \"Processor: 12th Generation Intel Core i7-1260P Process"
+  },
+  {
+    "Trial":84,
+    "Temperature_seed":9,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## Program:\n\n```python\n#!\/usr\/bin\/env python3\n\n\"\"\"\nPretty Laptop Recommender\nBased on: https:\/\/www.codeeval.com\/open_challenges\/230\/\n\"\"\"\n\nimport functools\nimport operator\nimport re\n\nproducts = [\n    {\n        'parent_asin': 'B0C76S8NG8',\n        'price': 999.99,\n        'quality': 'GOOD HOUSEKEEPING. Since 1"
+  },
+  {
+    "Trial":85,
+    "Temperature_seed":9,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## Program:\n\n```python\n#!\/usr\/bin\/env python3\n\n\"\"\"\nPretty Laptop Recommender\nBased on: https:\/\/www.codeeval.com\/open_challenges\/230\/\n\"\"\"\n\nimport functools\nimport operator\nimport re\n\nimport sys\n\n\nclass Laptop:\n    def __init__(self, asin, title, description, price, rating):\n        \"\"\"\n        (str, str, str, float, float, list)\n\n        asin (str)"
+  },
+  {
+    "Trial":86,
+    "Temperature_seed":9,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## Program:\n\n```python\n#!\/usr\/bin\/env python3\n\n\"\"\"\nThis script provides a program that processes product information in a list format, and\ndetermines the best laptop recommendations according to product specifications, market\nrecommendations, and cost-efficiency based on aspects like price, performance, and quality.\n\nInput:\n- Products are passed as list of dictionaries with 'parent_asin' as a unique ID.\n\nOutput (Recommendations):\n- The recommendations are returned as a comma-separated string of"
+  },
+  {
+    "Trial":87,
+    "Temperature_seed":9,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## Program:\n\n```python\n#!\/usr\/bin\/env python3\n\n\"\"\"\nThis author's solution\n\"\"\"\n\nimport sys\nfrom dataclasses import dataclass\nfrom typing import List, Dict, Any\n\n\n@dataclass\nclass Product:\n    quality_marks: Dict[str, str]\n    price: float\n    average_rating: float\n    rating_number: float\n    title: str\n\n\ndef product_rating_adjusted(product: Product) -> float:\n    \"\"\"\n    Product"
+  },
+  {
+    "Trial":88,
+    "Temperature_seed":9,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## Program:\n\n```python\n#!\/usr\/bin\/env python3\n\n\"\"\"\nThis script provides a program that processes product information in a CSV format and\ngenerates a ranked recommendation of laptop product ID's based on certain criteria.\n\"\"\"\n\nimport csv\n\n# Define a weight vector for the ranking method.\nWEIGHT_VECTOR = [8, 7, 6, 5, 4, 3, 2, 1]\n\n# Define a variable to keep track of the total weight applied to all products.\ntotal_"
+  },
+  {
+    "Trial":89,
+    "Temperature_seed":9,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## Program:\n\n```python\n#!\/usr\/bin\/env python3\n\n\"\"\"\nThis script provides a program that processes product information in a list of dictionaries,\nand based on the given criteria, returns a string of recommended laptop product IDs sorted in descending order.\n\"\"\"\n\nfrom operator import itemgetter\n\n\n# Given a list of dictionaries containing product information,\n# the function judges and selects the best laptops based on the given criteria (keywords).\ndef select_products(products, keywords):\n    # Initialize an empty list"
+  },
+  {
+    "Trial":90,
+    "Temperature_seed":9,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## Program:\nbusiness_laptops = [\"B0C1YHHBGD\", \"B0BB1B6F88\", \"B0C4F1YYFC\",\n                    \"B0C76S8NG8\", \"B0CCSQX773\", \"B0C33RH6ML\",\n                    \"B0C4F1YYFC\", \"B0BZXB3XN1\", \"B0BZXB3XN1\",\n                    \"B0CCSQX77"
+  },
+  {
+    "Trial":91,
+    "Temperature_seed":10,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## Based on the given input data, the output should be:\nB0C76S8NG8, B0BB1B6F88, B0C4F1YYFC, B0C33RH6ML, B0CCSQX773, B0BZXB3XN1, B0C3GYVD7N, B0C1YHHBGD, B0CFNQBWQ5\n\n## Explanation:\n\n1. B0C76S8NG8 (LG Gram"
+  },
+  {
+    "Trial":92,
+    "Temperature_seed":10,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## Based on the provided input data, the output would be:\nHP 15.6 inch Laptop, FHD Display, 12th Gen Intel Core i5, 16 GB RAM, 512 GB SSD, Intel Iris Xe Graphics, Windows 11 Home, 15-dy5399nr (2023)  - id: B0C4SQX773\nLenovo IdeaPad 1 Laptop, 14\" HD Anti-Glare Display, Intel Quad-Core Pent"
+  },
+  {
+    "Trial":93,
+    "Temperature_seed":10,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## Input:\nHere is the product list:\n\nparent_asin: B0BB1B6F88\ntitle: NewLenovo ThinkPad X1 Carbon Gen 10 Ultrabook Laptop\n14.0\" FHD+ IPS Touchscreen\nIntel Core i7-1260P 12 Cores\n16GB LPDDR5 RAM 2TB SSD\nBacklit KYB, Long Battery Life, Rapid Charge\nWin11 Pro, description: Processor:12th Generation Intel"
+  },
+  {
+    "Trial":94,
+    "Temperature_seed":10,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## Based on the provided input data, the following may be recommendations among the given additional companies:\n1. If work, run heavy multitasking applications: B0C76S8NG8, B0C33RH6ML, B0C3GYVD7N\n    - These three options should be top favorites as they are powerful enough based on their specifications. \n2. If there are demands on portability, B0C3GYVD7N and B0C33RH6ML would be recommended while B0C76S8NG"
+  },
+  {
+    "Trial":95,
+    "Temperature_seed":10,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## Based on the provided input data, the following products are recommended (in order from most to least recommended):\nB0BB1B6F88, B0C33RH6ML, B0C3GYVD7N, B0C76S8NG8, B0CFNQBWQ5, B0C1YHHBGD, B0C4F1YYFC, B0BTKMGY4Z, B0C3GYVD7N, B0BZXB3XN1, B0C1Y"
+  },
+  {
+    "Trial":96,
+    "Temperature_seed":10,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## Based on the provided input data, the following may be recommendations among the given additional companies:\n1. If workload run heavy multitasking applications: B0C76S8NG8, B0C4F1YYFC\n2. If getting lightweight and thinnest device is preferred: B0C1YHHBGD, B0BZXB3XN1\n3. If work demands 10+ hours of battery life: B0C3GYVD7N, B0C1YHHBGD\n4. With style and value in"
+  },
+  {
+    "Trial":97,
+    "Temperature_seed":10,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## Based on the provided input data, the following may be recommendations among the given additional companies:\n1. If workload run heavy multitasking then the best option can be Lenovo ThinkPad X1 Carbon Gen 10 Ultrabook Laptop with 12th Generation Intel Core i7-1260P Processor (E-Core Max 3.40 GHz, P-Core Max 4.70 GHz with Turbo Boost, 12 Cores, 16 Threads, 18 MB Cache) 16 GB"
+  },
+  {
+    "Trial":98,
+    "Temperature_seed":10,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## Based on the provided input data, the output should be:\nB0C76S8NG8, B0BB1B6F88, B0C4F1YYFC, B0C33RH6ML, B0C1YHHBGD\n\n## Explanation:\n1. LG Gram 15 Ultra PC is the best option with i7, 40GB RAM, 1TB SSD, and NVIDIA GTX 1650Ti 4GB Graphics. Its market average rating is better"
+  },
+  {
+    "Trial":99,
+    "Temperature_seed":10,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## Input:\nHere is the product list:\n\n- Lenovo IdeaPad 1 Laptop, 14\" HD Anti-Glare Display, Intel Quad-Core Pentium Silver N5030 (Beat i3-1005G1), Intel UHD Graphics, 4GB DDR4 RAM, 384gb SSD, Windows 11 in S Mode, 1 Year Microsoft 365, title: Lenovo IdeaPad 1 Laptop, 14\" HD Anti-Glare Display, Intel Qu"
+  },
+  {
+    "Trial":100,
+    "Temperature_seed":10,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0C76S8NG8",
+    "Raw output":"\n\n## Based on the provided input data, the following may be recommendations among the given additional companies:\n1. If workload run heavy multitasking then: B0BB1B6F88, B0C33RH6ML\n2. Looking for a laptop with battery backup for long period then: B0BB1B6F88\n3. If looking for a 2-in-1 laptop with usability as a tablet: B0C4F1YYFC, B0C3GYVD7N, B0BB1B6F88\n"
+  }
+]

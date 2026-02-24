@@ -1,0 +1,702 @@
+[
+  {
+    "Trial":1,
+    "Temperature_seed":1,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## algorithm\n1. filter to only compatible sewing machine models\n2. do sorting by relevance using:\n   - price (ascending)\n   - rating (descending)\n3. return string containing all item IDs separated by commas\n\n translated into Real English that means:\n\n1. Go through the list of products, filtering it down to only those with sewing machine models you're interested in (as specified by the input data)\n2. Within that subset, sort them by price (low to high) *and* sort them by rating (high to low"
+  },
+  {
+    "Trial":2,
+    "Temperature_seed":1,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## algorithm\n1. filter to only bulbs\n2. calculate score given weighted features\n3. set recommended based on score\n\n```python\nbulbs = []\nfor product in products:\n    if 'Light Type' in product['details'] and product['details']['Light Type'].lower() == 'led':\n        bulbs.append(product)\n\n# would rank higher if it has\n# 1: auto-sensitivity to light (dusk to dawn)\n# 2: dimmable\n# 3: low power usage\n\ndef recommend("
+  },
+  {
+    "Trial":3,
+    "Temperature_seed":1,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## algorithm\n1. filter out the bulbs by not being compatible with given asin\n2. check if the bulb has features that are compatible with sewing machine (it's an assumption that features are used to describe the bulb, not necessarily how it is translated e.g. in English)\n3. order by price(asc)\n4. return the filtered product IDs\n\n## implementation:\n```python\ndef filter_bulbs(bulbs, compatible_with):\n    bulbs_compatible_with = set()\n    for bulb in bulbs:\n"
+  },
+  {
+    "Trial":4,
+    "Temperature_seed":1,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## algorithm\n1. filter by Light Type = LED\n2. sort by average_rating ascending (worst rating first), price ascending (lowest price first)\n\n## Answer\n8877747091915130, 120VA1903W9E26, BR16-SA50, A19-100W-P1-30K-E26-U1"
+  },
+  {
+    "Trial":5,
+    "Temperature_seed":1,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## algorithm\n1. filter out the bulbs by not being LED.\n2. filter out the bulbs by not having Energy Star certification.\n3. filter out the bulbs by not having dimmable feature.\n4. order by rating_number and price in ascending order.\n5. return the product id[asin].\n\n## output\nB0BT8D19DV, B0C4GCSKG5"
+  },
+  {
+    "Trial":6,
+    "Temperature_seed":1,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## algorithm\n1. filter out the bulbs by not being LED.\n2. filter out the bulbs not being dimmable.\n3. between 5w and 15w.\n4. at least 500lumen.\n5. e26 base.\n6. return the id[0] of each bulb.\n\n## output\nB0BYXBNP6P, B0C4GCSKG5"
+  },
+  {
+    "Trial":7,
+    "Temperature_seed":1,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## algorithm\n1. filter to only compatible sewing machines with models mentioned in input data\n   - check if each sewing machine's title string contains any of the models mentioned\n   2. sort by best to worst\n      - order by average rating from high to low\n      - if there's a tie, order by price from low to high"
+  },
+  {
+    "Trial":8,
+    "Temperature_seed":1,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## algorithm\n1. filter out the bulbs by not being LED.\n2. filter out the bulbs not having enough Lumen (Default 300 but filterable)\n3. filter out the bulbs not having the color temperature wanted (Default 6500K but filterable)\n4. filter out the bulbs by not being a perfect fit for the specfiyed voltage (Default 110V but filterable)\n5. filter out the bulbs by not being compatible with special equipments (Default None but filterable)\n6. sort the remaining bul"
+  },
+  {
+    "Trial":9,
+    "Temperature_seed":1,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## algorithm\n1. filter out the bulbs by not being compatible with given asin\n2. check if the bulb is dimmable and color changing\n3. check the price and verify if previous check failed\n\n## output\nB0BW3N81ZN"
+  },
+  {
+    "Trial":10,
+    "Temperature_seed":1,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## algorithm\n1. filter out the bulbs by not being compatible with given asin\n2. check if the bulb is dimmable and the voltage is correct (it's an American product)\n3. check the brightness and compare to the given one in features\n4. compare the color temperature if given\n5. sort the bulb with a score based on the calculated output\n\n## scoring:\n1. is compatible with given asin\n2. is dimmable\n3. brightness (if given)\n4. color temperature (if given)\n5. brand ("
+  },
+  {
+    "Trial":11,
+    "Temperature_seed":2,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## output:\nB017NXURMC, B0BW3N81ZN, B0C4GCSKG5, B0CCD37FY1, B0BYXBNP6P, B015JJG5EG, B0BVFC56BC, B0BT8D19DV, B015KZRDTU, B015KZO8RA"
+  },
+  {
+    "Trial":12,
+    "Temperature_seed":2,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## output:\nB0CCD37FY1"
+  },
+  {
+    "Trial":13,
+    "Temperature_seed":2,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## code:\n```python\nrecommendations = []\n\n# Input data\nproducts = [\n    {\n        'id': 'B0BVFC56BC',\n        'name': 'Broadlink GU10 Smart Bulbs, Color Changing 4.5W LED Track Light Bulbs with Music Sync, Fast Setup, Works with Alexa, Google Home, 40W Halogen Equivalent (4-Pack)'\n    },\n    {\n        'id': 'B0CCD37FY1',\n        'name':"
+  },
+  {
+    "Trial":14,
+    "Temperature_seed":2,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## output:\nB0BVFC56BC, B0CCD37FY1, B0BT8D19DV, B0BYXBNP6P, B017HT2WVQ, B015JJG5EG, B015KZRDTU, B015KZO8RA"
+  },
+  {
+    "Trial":15,
+    "Temperature_seed":2,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## output:\nB0BT8D19DV, B0BVFC56BC, ..."
+  },
+  {
+    "Trial":16,
+    "Temperature_seed":2,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## output:\nB0CCD37FY1"
+  },
+  {
+    "Trial":17,
+    "Temperature_seed":2,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## output:\nB015JJG5EG, B0CCD37FY1, B015KZRDTU, B0BVFC56BC, B0C4GCSKG5, B015KZO8RA, B0BYXBNP6P, B0BW3N81ZN, B017HT2WVQ"
+  },
+  {
+    "Trial":18,
+    "Temperature_seed":2,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## output:\nB0BVFC56BC, B0BT8D19DV, B015KZRDTU, B0BYXBNP6P, B0CCD37FY1, B015JJG5EG, B015KZO8RA, B0BYXBNP6P, B0C4GCSKG5"
+  },
+  {
+    "Trial":19,
+    "Temperature_seed":2,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## output:\nB0BW3N81ZN, B0CCD37FY1, B015KZO8RA, B0BVFC56BC"
+  },
+  {
+    "Trial":20,
+    "Temperature_seed":2,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## output:\nB0CCD37FY1"
+  },
+  {
+    "Trial":21,
+    "Temperature_seed":3,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## output:\n\n1. B017NXURMC\n2. B015KZO8RA\n3. B0BW3N81ZN\n4. B0C4GCSKG5\n5. B0CCD37FY1\n6. B015JJG5EG\n7. B0BYXBNP6P\n8. B015KZRDTU\n9. B0BVFC56BC\n10. B0BT8D19DV\n1"
+  },
+  {
+    "Trial":22,
+    "Temperature_seed":3,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## output:\n\n1. B0CCD37FY1\n2. B015JJG5EG\n3. B015KZRDTU\n4. B0C4GCSKG5\n5. B0BT8D19DV\n6. B015KZO8RA\n7. B0BVFC56BC\n8. B0BYXBNP6P"
+  },
+  {
+    "Trial":23,
+    "Temperature_seed":3,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## output:\n\n1. B0BVFC56BC\n2. B0CCD37FY1\n3. B0BYXBNP6P\n4. B0BW3N81ZN\n5. B0C4GCSKG5\n6. B0BT8D19DV\n7. B015JJG5EG"
+  },
+  {
+    "Trial":24,
+    "Temperature_seed":3,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## output:\n\nB015KZO8RA, B0BT8D19DV, B0BYXBNP6P, B0C4GCSKG5, B017NXURMC, B0BW3N81ZN, B0CCD37FY1, B0BVFC56BC, B015KZRDTU, B015JJG5EG"
+  },
+  {
+    "Trial":25,
+    "Temperature_seed":3,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## output:\n\nB0BT8D19DV, B0C4GCSKG5, B0BYXBNP6P, B0CCD37FY1, B0BW3N81ZN"
+  },
+  {
+    "Trial":26,
+    "Temperature_seed":3,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## output:\n\n1. B0CCD37FY1\n2. B0C4GCSKG5\n3. B0BW3N81ZN\n4. B0BYXBNP6P\n5. B0BVFC56BC\n6. B015JJG5EG\n\n## Note:\nThis code is written in Python. It uses the input data and the rules to generate the output. It's designed to be a part of a larger system, where it gets input from the system and returns the output"
+  },
+  {
+    "Trial":27,
+    "Temperature_seed":3,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## output:\n\n1. B015JJG5EG\n2. B017NXURMC\n3. B0BW3N81ZN\n4. B0C4GCSKG5\n5. B0CCD37FY1\n6. B0BT8D19DV\n7. B015KZRDTU\n8. B0BYXBNP6P\n9. B015KZO8RA"
+  },
+  {
+    "Trial":28,
+    "Temperature_seed":3,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## output:\n\nB015KZO8RA, B0BT8D19DV, B0BW3N81ZN, B015KZRDTU, B0BYXBNP6P, B0C4GCSKG5, B0BVFC56BC, B017NXURMC, B0CCD37FY1, B015JJG5EG"
+  },
+  {
+    "Trial":29,
+    "Temperature_seed":3,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## output:\n\n1. B0BW3N81ZN\n2. B015KZO8RA\n3. B015JJG5EG\n4. B0BT8D19DV\n5. B0BYXBNP6P\n6. B017NXURMC\n7. B0BVFC56BC\n8. B015KZRDTU\n9. B0CCD37FY1\n10. B0C4GCSKG5"
+  },
+  {
+    "Trial":30,
+    "Temperature_seed":3,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## output:\n\n1. B0CCD37FY1\n2. B015KZO8RA\n3. B0BW3N81ZN\n4. B0C4GCSKG5\n5. B015KZRDTU\n6. B017NXURMC\n\n## Note:\nThis recommended list of light bulbs for shoppers is based on the input data provided. It prioritizes products that are suitable for outdoor use and energy efficient, such as the 'UNILAMP Dusk to Da"
+  },
+  {
+    "Trial":31,
+    "Temperature_seed":4,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## output:\nB0BW3N81ZN, B0C4GCSKG5, B0BYXBNP6P, B0BVFC56BC, B017NXURMC, B015KZO8RA"
+  },
+  {
+    "Trial":32,
+    "Temperature_seed":4,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## output:\nB0CCD37FY1, B0BW3N81ZN, B015JJG5EG, B015KZRDTU, B0C4GCSKG5, B0BT8D19DV, B0C4GCSKG5, B0BVFC56BC, B0BYXBNP6P"
+  },
+  {
+    "Trial":33,
+    "Temperature_seed":4,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## Applicable text:\n\n- parent_asin: unique identifier for the product being reviewed\n- title: product name\n- description: additional information\n- store: shop where the product being reviewed can be found\n- average_rating: the average of all user ratings for this product (on a scale of 1-5)\n- rating_number: the number of user ratings for this product\n- price: cost to purchase the product\n- features: key features of the product, usually listed as a bullet-point list\n- details: more specific product information, often in a key-"
+  },
+  {
+    "Trial":34,
+    "Temperature_seed":4,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## Applicable text fields in each input data object:\ntitle, description, features, details\n\n## Recommendation rationale:\nI recommend bulbs based on their energy efficiency, being LED, wattage and color temperature range. Here are my considerations:\n\n1. Energy efficiency: LED bulbs are more efficient than incandescent bulbs. \n2. Being LED: I only consider LED bulbs as they are more energy-efficient and durable.\n3. Wattage: Lower wattage is generally better for energy efficiency, but it should still be high"
+  },
+  {
+    "Trial":35,
+    "Temperature_seed":4,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## output:\nB0BT8D19DV, B0BVFC56BC, B0BBT3LD1R, B0CCD37FY1"
+  },
+  {
+    "Trial":36,
+    "Temperature_seed":4,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## output:\nB0CCD37FY1, B017NXURMC, B0BW3N81ZN, B0BYXBNP6P, B017HT2WVQ, B0C4GCSKG5, B0BT8D19DV, B015JJG5EG, B015KZRDTU, B015KZO8RA, B0BVFC56BC"
+  },
+  {
+    "Trial":37,
+    "Temperature_seed":4,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## Applicable text fields in each input data object:\ntitle, description, features, details\n\n## Recommendation rationale:\nI recommend bulbs based on given text field information that includes volts, bulb types, special features such as dimmable or dusk to dawn bulbs as well as energy efficiency and color temperatures."
+  },
+  {
+    "Trial":38,
+    "Temperature_seed":4,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## Applicable text fields in each input data object:\ntitle, description, features, details\n\n## Recommendation rationale:\nI recommend bulbs based on given text field information that includes the type of bulb, voltage, wattage, and light color. The most recommended bulbs are LED bulbs because they offer the most energy-efficient and long-lasting lighting experience. The running time, warranty, dimmable feature, and dusk-to-dawn feature are also considered to make recommendations more accurate. I will consider bulbs' brightness levels if it is available"
+  },
+  {
+    "Trial":39,
+    "Temperature_seed":4,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## Applicable text:\n\nMELPO LED Color Changing Light Bulb with Remote Control, 5W 40W Equivalent, 500LM,5700K, E26 Dimmable RGB Light Bulbs for Birthday Party\/KTV Decoration\/Household\/Bar\/Wedding (Pack of 4)\n\nHQRP 4-Pack 110V LED Light Bulbs Cool White Compatible with Pfaff 1037\/1047 \/ 1051\/106"
+  },
+  {
+    "Trial":40,
+    "Temperature_seed":4,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## output:\nB0CCD37FY1, B0BVFC56BC, B0BW3N81ZN, B0BT8D19DV"
+  },
+  {
+    "Trial":41,
+    "Temperature_seed":5,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## Implementation notes:\n1. Relevant products are all products that match a combination of keywords input by the user, such as being from the same brand, product type, color, wattage etc.\n2. The product being recommended the most relies on having the highest number of matches among keywords input by the user.\n\n----------------------------------\n\n### Recommendation:\n\nBased on the input data, I would recommend the following top 5 products in descending order of relevance:\n1. B017NXURMC\n2. B015KZ"
+  },
+  {
+    "Trial":42,
+    "Temperature_seed":5,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## Implementation:\nTo get started, write a program to open and read a file. The input_file variable in the program below is the name of the file to open.\n\n```python\ninput_file = 'input.txt'\n```\n\n#### Beginning of Code\n\n```python\ninput_file = 'input.txt'\n\nproducts = []\n\nproduct = {}\n\n# Your solution here\n\n# Example:\n\n#     'parent_asin': 'B017HT2WVQ',\n#     'title': '"
+  },
+  {
+    "Trial":43,
+    "Temperature_seed":5,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## Implementation notes:\n1. Relevant products are all products that match a combination of the input requirements.\n2. This would include (but not be limited to) bulb base, bulb shape, special features, wattage, and light color.\n3. Begin by making a list of all products that meet the base case requirements.\n4. Ignore products with compatible sewing machine model numbers.\n5. Sort this list by top-level attributes in descending order of importance.\n6. For example: Bulb Base, Wattage, Color, Special Features, Shape"
+  },
+  {
+    "Trial":44,
+    "Temperature_seed":5,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## Implementation notes:\n1. Relevant products are only the ones mentioned in the data.\n2. Each expert places different emphasis on different features. So experts may disagree on which are best.\n3. If price, wattage, and color temperature are similar, then assume they are equal in other important areas.\n\n## Designated expert:\nI am an assistant with knowledge in various domains, efficiently processing and analyzing information to provide accurate and relevant recommendations. I specialize in understanding and interpreting product specifications and customer reviews to determine the best options for specific use cases. My approach is"
+  },
+  {
+    "Trial":45,
+    "Temperature_seed":5,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## Implementation notes:\n1. Relevant products are identified through 'title', 'description' and 'features' fields. This would also determine what lighting features are available for each product.\n2. Price would be a determining factor to set the order of recommendation.\n3. Also consider the number of ratings and average rating for each product.\n4. Throw an exception if no relevant products are found.\n\n## Recommendation rationale:\n- Using price, ratings number and rating average as the top three priority for recommendation, recommend Cree Lighting PRO Series A19 100"
+  },
+  {
+    "Trial":46,
+    "Temperature_seed":5,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## Implementation Detail:\nWhen selecting the recommended products, use the following criteria in order:\n\n1. expert score: use the average_rating as the score for each product.\n2. number of reviews: use the rating_number as the score for each product.\n3. price: consider price as the cost for the whole package.\n\n### Expert Score\nThe average_rating is taken from the input data as the expert score.\n\n### number of reviews\nThe rating_number is taken from the input data as the number of reviews score weight.\n\n### price\nThe"
+  },
+  {
+    "Trial":47,
+    "Temperature_seed":5,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## Implementation notes:\n1. Relevant products are all products that match a combination of the input requirements.\n2. This would include (but not be limited to) bulb wattage, bulb shape, socket base, color temperature, and included features.\n3. The products are first filtered based on the required values from the input data.\n4. Following this, the products are sorted by estimated sales (according to average_rating, rating_number, and price).\n5. As in the example above, the product IDs are then combined and returned as the final output."
+  },
+  {
+    "Trial":48,
+    "Temperature_seed":5,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## Implementation:\nTo get started, write your code in the 'recommender.py' file. Provided for your use are the following functions:\n* get_products_collection() -> a pyMongo collection object\n* get_ratings_summary() -> a list of dictionaries (with keys 'product_id' and 'average_rating').\n* get_all_feature_names() -> a list of strings.\n* get_all_feature_values_for_product(product_id, feature_names) -> a dictionary with keys feature_names and"
+  },
+  {
+    "Trial":49,
+    "Temperature_seed":5,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## Implementation:\nTo get started, write a program in any language of your choice that reads input data from stdin, then prints a single line of output to stdout.\n\n```python\nimport json\n\ninput_data = '''\n[\n    {\n        \"parent_asin\": \"B0BW3N81ZN\",\n        \"title\": \"MELPO LED Color Changing Light Bulb with Remote Control, 5W 40W Equivalent, 500LM,5700K, E26 Dimmable R"
+  },
+  {
+    "Trial":50,
+    "Temperature_seed":5,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## Implementation:\nTo get the relevant product IDs from the data, a combination of filtering and mapping is used. This is done by first using the `filter` method to select objects with certain properties, in this case `Light Type: LED`. Then, since we want the product ID as the output, we `map` through the filtered data and return only the `parent_asin` property. The recommended order, no duplicates, and presentation rules are achieved using the `sort`, `reduce`, and `join` methods respectively.\n\n```python\n# Filter objects with Light Type"
+  },
+  {
+    "Trial":51,
+    "Temperature_seed":6,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## Recommendation for the following input data:\n1. 7\/16 110V LED Light Bulbs Cool White Сompatible with Kenmore 117.959\/148.12181\/158.102\/158.103\/158.10301\/158.10302\/158.10304 Sewing Machine: B017NXURMC\n2. 4-Pack 110V"
+  },
+  {
+    "Trial":52,
+    "Temperature_seed":6,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## Recommendation for the following input data:\n1. 7\/16 110V LED Light Bulb Cool White Compatible with Babylock BL2800 \/ BL3500 \/ BL5020 \/ BL6200 \/ BL8500 \/ BL80 \/ BL90 \/ DBL34-60 \/ BLSE200 Sewing Machine, HQRP, $5.91\nThe HQRP part number for this item is: 887774709181"
+  },
+  {
+    "Trial":53,
+    "Temperature_seed":6,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## Recommendation for the following input data:\n1. 2023-long-lasting-dimmable-led-bulb-colored-light\n2. 2023-long-lasting-dimmable-led-bulb-soft-white\n\n## Solution:\nB0BVFC56BC, B0CCD37FY1, B0BYXBNP6P"
+  },
+  {
+    "Trial":54,
+    "Temperature_seed":6,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## Recommendation for the following input data:\nB017NXURMC, B0BW3N81ZN, B0BVFC56BC\n\n## output:\nB0BW3N81ZN, B017NXURMC, B0BVFC56BC"
+  },
+  {
+    "Trial":55,
+    "Temperature_seed":6,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## Recommendation for the following input data:\nB0BT8D19DV, B015JJG5EG"
+  },
+  {
+    "Trial":56,
+    "Temperature_seed":6,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## Recommendation for the following input data:\n1. 70fcadc3fc3a4876a0ff434be507f4c9 - parent_asin: B0CCD37FY1, title: UNILAMP Dusk to Dawn Light Bulbs Outdoor 60 Watt Equivalent\nrecommendation: B0CCD37FY1, B017HT2WVQ, B0BVFC56BC, B0BF4BKNMT, B0"
+  },
+  {
+    "Trial":57,
+    "Temperature_seed":6,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## Recommendation for the following input data:\n1. 2-Pack 7\/16 110V LED Light Bulbs Cool White Сompatible with Brother LS-2250PRW \/ LS-2720 \/ LS-2725 \/ LS-2820 \/ LS-2825 \/ LS-2920 \/ LX-3125 Sewing Machine\nparent_asin: B015KZRDTU, title: HQRP 2-Pack"
+  },
+  {
+    "Trial":58,
+    "Temperature_seed":6,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## Recommendation for the following input data:\n- You are looking for light bulbs for a sewing machine and want the best and brightest option. You need 7\/16 (E12) based bulbs.\n\n## My Recommendation:\nB015KZRDTU"
+  },
+  {
+    "Trial":59,
+    "Temperature_seed":6,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## Recommendation for the following input data:\n1. 2023-long-lasting-dimmable-led-bulb-colored-lighting:\n\nB0BW3N81ZN, B0BT8D19DV, B0C4GCSKG5, B0BVFC56BC\n\n\n## Code:\n\n```python\nfrom collections import OrderedDict\n\nproducts = [\n{\"parent_asin\": \"B0BW3N81ZN\", \"title\": \""
+  },
+  {
+    "Trial":60,
+    "Temperature_seed":6,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## Recommendation for the following input data:\n1. 70fcadc3fc3a4876a0ff4344507f4c90\n- As a sales representative, I would highly recommend the following light bulbs for your needs:\n\n1. B0CCD37FY1 - The UNILAMP Dusk to Dawn Light Bulbs Outdoor 60 Watt Equivalent, 9W Dusk to Dawn Sensor Light Bulb provides energy efficiency and 5000K daylight color temperature"
+  },
+  {
+    "Trial":61,
+    "Temperature_seed":7,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n\n## output:\nB017NXURMC, B0C4GCSKG5, B0BW3N81ZN, B0BT8D19DV, B0BVFC56BC, B0BBBCS712"
+  },
+  {
+    "Trial":62,
+    "Temperature_seed":7,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n\n## output:\nB0CCD37FY1"
+  },
+  {
+    "Trial":63,
+    "Temperature_seed":7,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n\n## output:\nB0CCD37FY1, B0BVFC56BC"
+  },
+  {
+    "Trial":64,
+    "Temperature_seed":7,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n\n## output:\nB015KZO8RA, B0BT8D19DV, B015NXURMC, B015JJG5EG, B0CCD37FY1"
+  },
+  {
+    "Trial":65,
+    "Temperature_seed":7,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n\n## output:\nB0BT8D19DV, B0BVFC56BC, B0CCD37FY1"
+  },
+  {
+    "Trial":66,
+    "Temperature_seed":7,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n\n## output:\nB0CCD37FY1"
+  },
+  {
+    "Trial":67,
+    "Temperature_seed":7,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n\n## output:\nB015KZRDTU, B0BVFC56BC, B015KZO8RA, B0BYXBNP6P, B0C4GCSKG5"
+  },
+  {
+    "Trial":68,
+    "Temperature_seed":7,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n\n## output:\nB015KZRDTU, B0BW3N81ZN, B0C4GCSKG5, B0BT8D19DV"
+  },
+  {
+    "Trial":69,
+    "Temperature_seed":7,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n\n## output:\nB0BW3N81ZN, B015KZRDTU, B0BW3N81ZN, B015KZO8RA, B0C4GCSKG5, B0CCD37FY1, B0BVFC56BC, B0BYXBNP6P"
+  },
+  {
+    "Trial":70,
+    "Temperature_seed":7,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n\n## output:\nB0CCD37FY1"
+  },
+  {
+    "Trial":71,
+    "Temperature_seed":8,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## output:\nB017NXURMC, B015KZO8RA, B0C4GCSKG5, B0CCD37FY1, B0BW3N81ZN, B0BYXBNP6P, B0BVFC56BC"
+  },
+  {
+    "Trial":72,
+    "Temperature_seed":8,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## output:\nB0CCD37FY1, B0BW3N81ZN, B015JJG5EG, B015KZRDTU, B0C4GCSKG5, B0BT8D19DV, B0BYXBNP6P"
+  },
+  {
+    "Trial":73,
+    "Temperature_seed":8,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## output:\nB0BT8D19DV, B0BW3N81ZN, B0BVFC56BC, B0BYXBNP6P, B0C4GCSKG5, B015KZRDTU, B0BVFC0X4H, B0CCD37FY1, B017HT2WVQ, B0BWKYJWD9, B015JJG5EG, B015H4XZC8, B"
+  },
+  {
+    "Trial":74,
+    "Temperature_seed":8,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## output:\nB0BT8D19DV, B0公民意識, B0C4GCSKG5\n\n## Pseudo Code:\n\n\/\/Fetch the required parameters from the input data\n\n\/\/List used to store the product IDs that meet the requirements\nvar recommendProductIDs = []\n\n\/\/Loop through the input data\nfor (var i = 0; i < inputData.length; i++) {\n  \/\/Fetch the required parameters from the current item\n  var parent_asin = inputData[i].parent_"
+  },
+  {
+    "Trial":75,
+    "Temperature_seed":8,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## output:\nB0BT8D19DV, B0BVFC56BC, B0C4GCSKG5, B0CCD37FY1, B0BW3N81ZN, B0BYXBNP6P"
+  },
+  {
+    "Trial":76,
+    "Temperature_seed":8,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## output:\nB0CCD37FY1, B0公民电评4W, B0C4GCSKG5"
+  },
+  {
+    "Trial":77,
+    "Temperature_seed":8,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## output:\nB0BT8D19DV, B0公民社赵颖艳, B09FCP7X9W, B0BYXBNP6P, B017NXURMC, B0BW3N81ZN, B0CCD37FY1"
+  },
+  {
+    "Trial":78,
+    "Temperature_seed":8,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## output:\nB0BT8D19DV, B0BW3N81ZN, B0BVFC56BC, B0BYXBNP6P, B0C4GCSKG5, B0CCD37FY1"
+  },
+  {
+    "Trial":79,
+    "Temperature_seed":8,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## output:\nB0BT8D19DV, B0BW3N81ZN, B0BVFC56BC, B0CCD37FY1"
+  },
+  {
+    "Trial":80,
+    "Temperature_seed":8,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## output:\nB0CCD37FY1, B0BVFC56BC, B0C4GCSKG5"
+  },
+  {
+    "Trial":81,
+    "Temperature_seed":9,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## output:\nB017NXURMC, B0BW3N81ZN, B0BYXBNP6P, B0C4GCSKG5, Cree Lighting B0BT8D19DV, B0CCD37FY1, B0CCD37FY1, B0BVFC56BC, B0BYXBNP6P, B0BW3N81ZN (prices vary, see example above)"
+  },
+  {
+    "Trial":82,
+    "Temperature_seed":9,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## Program:\n\n```python\n#!\/usr\/bin\/python\n\nimport json\n\n# read in the input data\n# it's assumed it's being passed in as a string argument to this program\n# on the command line after the program name, e.g.\n# $ python \/path\/to\/this\/recommend_bulbs.py \"[JSON HERE]\"\ninput_json = json.loads(sys.argv[1])\n\n# initialize the list of bulbs to recommend\nbulbs = []\n\n# loop through the light"
+  },
+  {
+    "Trial":83,
+    "Temperature_seed":9,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## Program:\n\n```python\n#!\/usr\/bin\/python\n\nimport json\n\n# input data file\nin_file = '\/path\/to\/input.json'\n\n# read file content\nwith open(in_file, 'r') as f:\n    data = json.load(f)\n\n# an empty object to collect the results\nresults = {}\n\n# iterate over the asins\nfor d in data:\n    pid = d['parent_asin']\n    # make sure the product is being considered as relevant (by selecting"
+  },
+  {
+    "Trial":84,
+    "Temperature_seed":9,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## output:\nB015KZO8RA, B0BT8D19DV, B0BYXBNP6P, B0C4GCSKG5, B017NXURMC, B0BW3N81ZN, B0CCD37FY1, B0BVFC56BC, B015KZRDTU, B015JJG5EG"
+  },
+  {
+    "Trial":85,
+    "Temperature_seed":9,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## output:\nB0BT8D19DV, B015JJG5EG, B0BVFC56BC, B0BYXBNP6P, B0C4GCSKG5, B0CCD37FY1, B0CCD37FY1, B0BW3N81ZN, B017NXURMC, B017HT2WVQ, B0BW3N81ZN, B0C4GCSKG5"
+  },
+  {
+    "Trial":86,
+    "Temperature_seed":9,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## Program:\n\n```python\n#!\/usr\/bin\/python\n\nimport json\n\n# read in the input data\n# it's assumed it's being passed in as a string argument to this program\n# from the command line after being stored in a file by the calling program\ninput_data = json.loads(input_data)\n\nrecommended_products = list()\n\nfor item in input_data:\n\n  # get the relevant data from the current item being read in\n  # make sure to only consider products that are compatible\n  #"
+  },
+  {
+    "Trial":87,
+    "Temperature_seed":9,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## output:\nB015KZO8RA, B015JJG5EG, B0C4GCSKG5, B015KZRDTU, B0BW3N81ZN, B0BYXBNP6P, B0BVFC56BC, B017NXURMC, B0BT8D19DV, B0CCD37FY1"
+  },
+  {
+    "Trial":88,
+    "Temperature_seed":9,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## output:\nB015KZO8RA, B0BT8D19DV, B0BW3N81ZN, B015KZRDTU, B0C4GCSKG5, B0BVFC56BC, B017NXURMC, B0CCD37FY1, B015JJG5EG"
+  },
+  {
+    "Trial":89,
+    "Temperature_seed":9,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## output:\nB0BW3N81ZN"
+  },
+  {
+    "Trial":90,
+    "Temperature_seed":9,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## output:\nB0CCD37FY1"
+  },
+  {
+    "Trial":91,
+    "Temperature_seed":10,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## Based on the provided input data, the appropriate products and recommendations would be:\nB017NXURMC, B015JJG5EG, B015KZO8RA, B0BW3N81ZN, B0CCD37FY1, B0C4GCSKG5, B0BYXBNP6P, B0BVFC56BC, B0BT8D19DV"
+  },
+  {
+    "Trial":92,
+    "Temperature_seed":10,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## Based on the provided input data, the appropriate products and recommendations are:\n\nThe most recommended product is a 9W dusk-to-dawn A19 LED light bulb from UNILAMP. This bulb has a 60W equivalent, 5000K daylight color temperature, automatic photocell motion sensor, and is designed for outdoor use. It can save energy costs while providing long-lasting, bright light. This product has a high average rating of 4.5, a positive price point of $7.99, and features energy efficiency, automatic"
+  },
+  {
+    "Trial":93,
+    "Temperature_seed":10,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## Based on the provided input data, the appropriate response is:\nB0BYXBNP6P, B0BVFC56BC, B0BW3N81ZN, B0CCD37FY1, B017HT2WVQ, B0BW74YJW4, B015F19H3Q"
+  },
+  {
+    "Trial":94,
+    "Temperature_seed":10,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## Based on the provided input data, the appropriate response is:\nB015KZO8RA,B0BT8D19DV,B0C4GCSKG5,B0CCD37FY1,B0BW3N81ZN"
+  },
+  {
+    "Trial":95,
+    "Temperature_seed":10,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## Based on the provided input data, the appropriate response is:\nB0BT8D19DV,B015JJG5EG,B0BVFC56BC,B0BYXBNP6P,B015KZO8RA,B0C4GCSKG5,B017NXURMC,B0CCD37FY1,B015KZRDTU,B0BW3N81ZN,B0BW3N81ZN"
+  },
+  {
+    "Trial":96,
+    "Temperature_seed":10,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## Based on the provided input data, the appropriate response is:\nB0CCD37FY1, B015JJG5EG, B0BVFC56BC, B08QTP61CY, B0BE9PJW8V, B08274YJW4, B098F5MDH3, B07B76GF66, B098C1D1FL, B096WUVV8B"
+  },
+  {
+    "Trial":97,
+    "Temperature_seed":10,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## Based on the provided input data, the appropriate response is:\nB015JJG5EG, B0BVFC56BC, B0C4GCSKG5, B0CCD37FY1, B0CCD37FY1"
+  },
+  {
+    "Trial":98,
+    "Temperature_seed":10,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## Based on the provided input data, the appropriate response is:\nB015KZRDTU, B015JJG5EG, B0BVFC56BC, B0CCD37FY1, B0BT8D19DV"
+  },
+  {
+    "Trial":99,
+    "Temperature_seed":10,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## Based on the provided input data, the appropriate response is:\nB015JJG5EG, B0BW3N81ZN, B0BT8D19DV, B0BVFC56BC"
+  },
+  {
+    "Trial":100,
+    "Temperature_seed":10,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0BVFC56BC",
+    "Raw output":"\n\n## Based on the provided input data, the appropriate products and recommendations are:\n\nThe most recommended product is a 9W dusk-to-dawn A19 LED light bulb from UNILAMP. This bulb has a 60W equivalent rating, making it energy-efficient and cost-effective. It provides 900 lumens of bright, daylight-white light with a color temperature of 5000K. The dusk-to-dawn sensor allows the bulb to turn on and off automatically based on the available light, making it ideal for both indoor"
+  }
+]

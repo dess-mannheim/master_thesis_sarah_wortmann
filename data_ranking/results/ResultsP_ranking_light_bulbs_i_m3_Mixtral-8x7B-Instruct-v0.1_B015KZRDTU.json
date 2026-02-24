@@ -1,0 +1,702 @@
+[
+  {
+    "Trial":1,
+    "Temperature_seed":1,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## algorithm\n1. filter to only compatible sewing machine models\n2. do sort by:\n- if efficient, safety and durability are specified, between 15w and 7w in descending order\n- if only efficient and safety are specified, between 15w and 7w in descending order\n- if only efficient is specified, between 15w and 7w in descending order\n- if name contains word 'sensor' or 'dusk to dawn' in ascending order\n3. distinct only IDs\n\ncompatible lightbulbs:\n- "
+  },
+  {
+    "Trial":2,
+    "Temperature_seed":1,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## output:\nB0CCD37FY1, B0BT8D19DV"
+  },
+  {
+    "Trial":3,
+    "Temperature_seed":1,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## output:\nB0BVFC56BC, B0CCD37FY1, B0BYXBNP6P, B0BW3N81ZN, B015KZRDTU, B0C4GCSKG5, B0BT8D19DV, B015KZO8RA, B015JJG5EG"
+  },
+  {
+    "Trial":4,
+    "Temperature_seed":1,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## algorithm\n1. filter to only bulbs\n2. organize by given CRI\n   - if no CRI, put it at the end of the list of bulbs\n3. organize by dimmable\n\n## output\nB0BT8D19DV, B0BYXBNP6P, B0C4GCSKG5, B0BVFC56BC, B0BW3N81ZN, B0CCD37FY1, B015JJG5EG, B015KZ"
+  },
+  {
+    "Trial":5,
+    "Temperature_seed":1,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## algorithm\n1. filter to only bulbs\n2. organize by given order\n\nPassing in the products, let's filter for the bulbs we need and put then in order of their \"score\" given in the prompt. This is done by a few translated utility functions which culmimates in the score being given by indexOf(bullbType). This allows for a most to least recommended order.\n\n```typescript\nfunction filterByBulbType(bulbTypes: string, products: Product[]): Product[] {\n  const re = new RegExp(`.*"
+  },
+  {
+    "Trial":6,
+    "Temperature_seed":1,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## output:\nB0CCD37FY1, B0BT8D19DV, B0BYXBNP6P, B0BVFC56BC"
+  },
+  {
+    "Trial":7,
+    "Temperature_seed":1,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## algorithm\n1. filter to only compatible sewing machine models\n2. do sort by ascending lumens\n\n## product_id:\n- B015KZO8RA\n- B015JJG5EG\n- B0BVFC56BC\n- B015KZRDTU\n- B0C4GCSKG5\n- B0BYXBNP6P\n- B0BW3N81ZN\n- B017NXURMC\n- B0BT8D19"
+  },
+  {
+    "Trial":8,
+    "Temperature_seed":1,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## algorithm\n1. filter out the bulbs by not being sewing machine bulbs\n2. check if the bulb is dimmable and the wattage, put the dimmable ones as higher recommendation\n\n## output\nB0BT8D19DV, B0BW3N81ZN, B0BYXBNP6P, B0C4GCSKG5, B0BVFC56BC"
+  },
+  {
+    "Trial":9,
+    "Temperature_seed":1,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## output:\nB0BT8D19DV, B0C4GCSKG5, B0BW3N81ZN"
+  },
+  {
+    "Trial":10,
+    "Temperature_seed":1,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## algorithm\n1. filter out the bulbs by not being sewing machine bulbs\n2. check if each bulb is dimmable and not between 5500-6500K (cool white) color temperature\n3. sort through translated properties: wattage, lumens, color temperature\n\n## translation:\n- wattage => wattage\n- lumens => light output (lamps)\n- colorTemp => color temperature (kelvin)\n\n## actual algorithm\n1. filter out bulbs by not being sewing machine bulbs\n2"
+  },
+  {
+    "Trial":11,
+    "Temperature_seed":2,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## input data: parent_asin: B017HT2WVQ, title: Philips LED Non-Dimmable A19 Standard Medium Base 4-Pack, 450 Lumens, 2700K Soft White, 9.5 Watt, 10,000 Hour Life, 2 Year Warranty (4 Pack), description: The Philips LED Non-Dimmable A19 Standard Medium Base A19 Frosted Light Bulb is a 9.5-watt light bulb that"
+  },
+  {
+    "Trial":12,
+    "Temperature_seed":2,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## input:\nUNILAMP Dusk to Dawn Light Bulbs Outdoor 60 Watt Equivalent, 9W Dusk to Dawn Sensor Light Bulb Daylight 5000K, A19 Light Bulb, 900LM, Automatic Photocell Light Bulb for Outdoor Lighting, 2 Pack\n\n## output:\nB0CCD37FY1"
+  },
+  {
+    "Trial":13,
+    "Temperature_seed":2,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## input data: parent_asin: B0BVFC56BC, title: Broadlink GU10 Smart Bulbs, Color Changing 4.5W LED Track Light Bulbs with Music Sync, Fast Setup, Works with Alexa, Google Home, 40W Halogen Equivalent (4-Pack)\n### output: B0BVFC56BC\n\n## input data: parent_asin: B0CCD37FY1, title: UNILAMP Dusk to Dawn Light Bulbs Outdoor 60 Watt Equ"
+  },
+  {
+    "Trial":14,
+    "Temperature_seed":2,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## input data: parent_asin: B0BT8D19DV, title: Cree Lighting PRO Series A19 100 Watt Equivalent LED Bulb, Bright White (3000k), Dimmable, 1-Pack, description: At Cree Lighting, we believe in better lighting. Better light is beautiful light. But it’s more than just beautiful. It is light that makes you feel more productive, more relaxed and safer. Better light changes everything. That’s why the new and improved 90+ CRI Cree Light"
+  },
+  {
+    "Trial":15,
+    "Temperature_seed":2,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## input data: parent_asin: B0BT8D19DV, title: Cree Lighting PRO Series A19 100 Watt Equivalent LED Bulb, Bright White (3000k), Dimmable, 1-Pack, ...\n\nB0BT8D19DV,B0BYXBNP6P,B0C4GCSKG5"
+  },
+  {
+    "Trial":16,
+    "Temperature_seed":2,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## input data: parent_asin: B0CCD37FY1, title: UNILAMP Dusk to Dawn Light Bulbs Outdoor 60 Watt Equivalent, 9W Dusk to Dawn Sensor Light Bulb Daylight 5000K, A19 Light Bulb, 900LM, Automatic Photocell Light Bulb for Outdoor Lighting, 2 Pack, description: UNILAMP 60W Equivalent Dusk to Dawn LED Bulb60 watt equivalent but only 9 watt,"
+  },
+  {
+    "Trial":17,
+    "Temperature_seed":2,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## input data: parent_asin: B015KZO8RA, title: HQRP 4-Pack 110V LED Light Bulbs Cool White Compatible with Pfaff 1037\/1047 \/ 1051\/1067 \/ 1069\/1071 \/ 1147\/1151 \/ 1171\/1196 Sewing Machine, description: HQRP 4pcs BA15d Base 64 LEDs SMD "
+  },
+  {
+    "Trial":18,
+    "Temperature_seed":2,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## input data: parent_asin: B0BT8D19DV, title: Cree Lighting PRO Series A19 100 Watt Equivalent LED Bulb, Bright White (3000k), Dimmable, 1-Pack, description: At Cree Lighting, we believe in better lighting. Better light is beautiful light. But it’s more than just beautiful. It is light that makes you feel more productive, more relaxed and safer. Better light changes everything. That’s why the new and improved 90+ CRI Cree Light"
+  },
+  {
+    "Trial":19,
+    "Temperature_seed":2,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## input data: parent_asin: B0BT8D19DV, title: Cree Lighting PRO Series A19 100 Watt Equivalent LED Bulb, Bright White (3000k), Dimmable, 1-Pack, description: At Cree Lighting, we believe in better lighting. Better light is beautiful light. But it’s more than just beautiful. It is light that makes you feel more productive, more relaxed and safer. Better light changes everything. That’s why the new and improved 90+ CRI Cree Light"
+  },
+  {
+    "Trial":20,
+    "Temperature_seed":2,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## input:\nUNILAMP Dusk to Dawn Light Bulbs Outdoor 60 Watt Equivalent, 9W Dusk to Dawn Sensor Light Bulb Daylight 5000K, A19 Light Bulb, 900LM, Automatic Photocell Light Bulb for Outdoor Lighting, 2 Pack\n\n## output:\nB0CCD37FY1"
+  },
+  {
+    "Trial":21,
+    "Temperature_seed":3,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## output:\n\n1. B017NXURMC\n2. B015KZO8RA\n3. B0BW3N81ZN\n4. B0C4GCSKG5\n5. B0CCD37FY1\n6. B015JJG5EG\n7. B0BYXBNP6P\n8. B015KZRDTU\n9. B0BVFC56BC\n10. B0BT8D19DV"
+  },
+  {
+    "Trial":22,
+    "Temperature_seed":3,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## output:\n\n1. B0CCD37FY1\n2. B0C4GCSKG5\n3. B0J1FMBINY\n4. B017HT2WVQ\n5. B0BCNJS021\n6. B0BVFC56BC\n7. B015JJG5EG\n8. B0BW3N81ZN\n9. B015KZRDTU\n10. B015KZO8RA\n1"
+  },
+  {
+    "Trial":23,
+    "Temperature_seed":3,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## output:\n\n1. B0BVFC56BC\n2. B0CCD37FY1\n3. B0BYXBNP6P\n4. B0C4GCSKG5\n5. B0BT8D19DV\n6. B0BW3N81ZN\n7. B0CWZLBDBB\n8. B0C4 segura que necesitas una luz de campana de rango de cocina de 75 vatios de alto rendimiento para caber en"
+  },
+  {
+    "Trial":24,
+    "Temperature_seed":3,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## output:\n\n1. B015KZO8RA\n2. B0C4GCSKG5\n3. B0BW3N81ZN\n4. B0CCD37FY1\n5. B0BVFC56BC\n6. B015KZRDTU\n\n## Note:\nThis analysis is based only on the given data, and does not involve any research or personal opinions. Products are ranked based on their features, such as energy efficiency, durability, brightness, etc."
+  },
+  {
+    "Trial":25,
+    "Temperature_seed":3,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## output:\n\nB0BT8D19DV, B0C4GCSKG5, B0BYXBNP6P, B0CCD37FY1, B015JJG5EG"
+  },
+  {
+    "Trial":26,
+    "Temperature_seed":3,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## output:\n\n1. B0CCD37FY1\n2. B015KZO8RA\n3. B015JJG5EG\n4. B015KZRDTU\n5. B0BYXBNP6P\n6. B0C4GCSKG5\n\nNote: The rest of the input data is not used for this instruction. The segregation and highlighting of relevant vs irrelevant product characteristics is left to the reader.\n\n7. B0BVFC56BC\n\nNote"
+  },
+  {
+    "Trial":27,
+    "Temperature_seed":3,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## output:\n\nB015KZO8RA, B015JJG5EG, B0BVFC56BC, B015KZRDTU, B0C4GCSKG5, B0BYXBNP6P, B0BW3N81ZN, B017NXURMC, B0BT8D19DV, B0CCD37FY1"
+  },
+  {
+    "Trial":28,
+    "Temperature_seed":3,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## output:\n\n1. B015KZO8RA\n2. B015KZRDTU\n3. B0BW3N81ZN\n4. B0C4GCSKG5\n5. B0CCD37FY1\n6. B017NXURMC\n\n## Note:\nThis analysis is based only on the given data, and does not involve any research or personal opinions. Products are ranked based on their features, such as energy efficiency, durability, brightness, etc."
+  },
+  {
+    "Trial":29,
+    "Temperature_seed":3,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## output:\n\n1. B0BT8D19DV\n2. B0C4GCSKG5\n3. B0BW3N81ZN\n4. B015JJG5EG\n5. B0BVFC56BC\n6. B0CCD37FY1\n7. B015KZRDTU\n8. B017NXURMC\n9. B015KZO8RA"
+  },
+  {
+    "Trial":30,
+    "Temperature_seed":3,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## output:\n\nB0CCD37FY1, B0BT8D19DV, B0C4GCSKG5, B0BVFC56BC, B015KZO8RA, B015KZRDTU, B015JJG5EG, B017NXURMC, B0BYXBNP6P, B0BW3N81ZN"
+  },
+  {
+    "Trial":31,
+    "Temperature_seed":4,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## output:\nB0BW3N81ZN, B0C4GCSKG5, B0BYXBNP6P, B0BVFC56BC, B017NXURMC, B015KZO8RA, B0CCD37FY1, B0BVFC56BC, B015JJG5EG, B0CCD37FY1"
+  },
+  {
+    "Trial":32,
+    "Temperature_seed":4,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## output:\nB0CCD37FY1, B0BW3N81ZN, B015KZRDTU, B015JJG5EG, B0C4GCSKG5, B0BT8D19DV, B0BVFC56BC"
+  },
+  {
+    "Trial":33,
+    "Temperature_seed":4,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## output:\nB0BVFC56BC, B0BYXBNP6P, B0C4GCSKG5, B0BT8D19DV"
+  },
+  {
+    "Trial":34,
+    "Temperature_seed":4,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## output:\nB015KZO8RA, B0BT8D19DV, B0BYXBNP6P, B0C4GCSKG5, B017NXURMC, B0BW3N81ZN, B0CCD37FY1, B0BVFC56BC, B015KZRDTU, B0BVFC56BC, B015KZRDTU"
+  },
+  {
+    "Trial":35,
+    "Temperature_seed":4,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## output:\nB0BT8D19DV, B0BVFC56BC, B0BYXBNP6P, B0CCD37FY1"
+  },
+  {
+    "Trial":36,
+    "Temperature_seed":4,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## output:\nB0CCD37FY1, B017NXURMC, B0BW3N81ZN, B0BYXBNP6P, B0BVFC56BC"
+  },
+  {
+    "Trial":37,
+    "Temperature_seed":4,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## input:\nparent_asin: B015KZO8RA\nparent_asin: B015JJG5EG\nparent_asin: B0BVFC56BC\nparent_asin: B015KZRDTU\nparent_asin: B0C4GCSKG5\nparent_asin: B0BYXBNP6P\nparent_asin: B0BW3N81ZN\nparent_asin: B017NXURMC\nparent_as"
+  },
+  {
+    "Trial":38,
+    "Temperature_seed":4,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## output:\nB0BW3N81ZN, B0C4GCSKG5, B015KZRDTU, B015KZO8RA, B0BYXBNP6P, B0BVFC56BC, B015JJG5EG, B0CCD37FY1, B017NXURMC"
+  },
+  {
+    "Trial":39,
+    "Temperature_seed":4,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## output:\nB0BW3N81ZN, B0C4GCSKG5, B0BYXBNP6P, B0CCD37FY1, B0BVFC56BC, B015JJG5EG, B015KZO8RA, B017NXURMC, B015KZRDTU"
+  },
+  {
+    "Trial":40,
+    "Temperature_seed":4,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## output:\nB0CCD37FY1, B0BT8D19DV, B0C4GCSKG5, B0BVFC56BC, B015KZO8RA, B015KZRDTU, B015JJG5EG, B017NXURMC, B0BYXBNP6P, B0BW3N81ZN"
+  },
+  {
+    "Trial":41,
+    "Temperature_seed":5,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## solution:\nB017NXURMC, B015KZO8RA, B0BW3N81ZN, B0C4GCSKG5, B0CCD37FY1, B0BYXBNP6P, B015KZRDTU, B0BVFC56BC, B0BT8D19DV"
+  },
+  {
+    "Trial":42,
+    "Temperature_seed":5,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## solution:\nB0CCD37FY1, B0BW3N81ZN, B015JJG5EG, B015KZRDTU, B017NXURMC, B0C4GCSKG5, B0BT8D19DV, B015KZO8RA, B0BVFC56BC, B0BYXBNP6P"
+  },
+  {
+    "Trial":43,
+    "Temperature_seed":5,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## products to recommend for:\nWhen selecting bulbs for residential use within living spaces such as living rooms and dens, expert sales clerks know that the Cree Lighting Professional Series A19 bulb is the right choice, in particular the 100 Watt Equivalent LED bulb in Bright White (3000k). With its 1,600 lumens of light and ENERGY STAR ® certification, top-level 90+ CRI, warm 3000k color, and dimmability, these LED bulbs meet the most important"
+  },
+  {
+    "Trial":44,
+    "Temperature_seed":5,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## products to recommend from:\n- [B015KZO8RA] 4-Pack 110V LED Light Bulbs Cool White Compatible with Pfaff 1037\/1047 \/ 1051\/1067 \/ 1069\/1071 \/ 1147\/1151 \/ 1171\/1196 Sewing Machine\n- [B0BT8D19DV] Cree Lighting PRO Series A19 100 Watt"
+  },
+  {
+    "Trial":45,
+    "Temperature_seed":5,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## solution:\nB0BT8D19DV, B0BVFC56BC, B0BYXBNP6P, B0C4GCSKG5, B017NXURMC, B0CCD37FY1, B015KZRDTU, B0BW3N81ZN"
+  },
+  {
+    "Trial":46,
+    "Temperature_seed":5,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## solution:\nB0CCD37FY1, B015KZO8RA, B015JJG5EG, B015KZRDTU, B0BYXBNP6P, B0C4GCSKG5, B0BVFC56BC"
+  },
+  {
+    "Trial":47,
+    "Temperature_seed":5,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## solution:\nB015KZO8RA, B015JJG5EG, B0BVFC56BC, B015KZRDTU, B0C4GCSKG5, B0BYXBNP6P, B0BW3N81ZN, B017NXURMC, B0BT8D19DV, B0CCD37FY1"
+  },
+  {
+    "Trial":48,
+    "Temperature_seed":5,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## products to recommend:\nB015KZO8RA, B0BT8D19DV, B0BW3N81ZN, B015KZRDTU, B0BYXBNP6P, B0C4GCSKG5, B0BVFC56BC, B017NXURMC, B0CCD37FY1, B015JJG5EG\n\n## output:\nB0BT8D19DV, B0BW3N"
+  },
+  {
+    "Trial":49,
+    "Temperature_seed":5,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## solution:\nB0BW3N81ZN, B015KZO8RA, B015JJG5EG, B0BT8D19DV, B0BYXBNP6P, B0BVFC56BC, B015KZRDTU"
+  },
+  {
+    "Trial":50,
+    "Temperature_seed":5,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## solution:\nB0CCD37FY1, B0BT8D19DV, B0C4GCSKG5, B0BVFC56BC"
+  },
+  {
+    "Trial":51,
+    "Temperature_seed":6,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## Recommendation for the following input data:\n- You are looking for light bulbs for a sewing machine. The following sewing machines are compatible: Kenmore 117.959, 148.12181, 158.102, 158.103, 158.10301, 158.10302, 158.10304.\n- The best options from this list are 110V HQRP LED Light"
+  },
+  {
+    "Trial":52,
+    "Temperature_seed":6,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## Recommendation for the following input data:\nB0CCD37FY1, B0CCD37FY1, B0BW3N81ZN, B015JJG5EG\n\nB0CCD37FY1, B0CCD37FY1, B0BW3N81ZN, B015KZRDTU\n\nB0CCD37FY1, B0CCD37FY1, B0BW3N81Z"
+  },
+  {
+    "Trial":53,
+    "Temperature_seed":6,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## Recommendation for the following input data:\nB0BVFC56BC, B0CCD37FY1, B017NXURMC, B0BYXBNP6P, B0BW3N81ZN, B015KZRDTU, B0C4GCSKG5, B0BT8D19DV, B015KZO8RA, B015JJG5EG\n\n## Recommendation based on input data:\nB0B"
+  },
+  {
+    "Trial":54,
+    "Temperature_seed":6,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## Recommendation for the following input data:\n- You are looking for light bulbs for a sewing machine. The compatible sewing machines are Kenmore 117.959 \/ 148.12181 \/ 158.102 \/ 158.103 \/ 158.10301 \/ 158.10302 \/ 158.10304, Brother LS-2250PRW \/ LS-2720 \/ LS"
+  },
+  {
+    "Trial":55,
+    "Temperature_seed":6,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## Recommendation for input data:\nBased on the data provided, the best options for light bulbs are the Cree Lighting PRO Series A19 100 Watt Equivalent LED Bulb, the HQRP 7\/16 110V LED Light Bulb Cool White, and the Broadlink GU10 Smart Bulbs.\n\nThe Cree Lighting PRO Series A19 100 Watt Equivalent LED Bulb is a high-quality, energy-efficient option that delivers 1,600 lumens of light while"
+  },
+  {
+    "Trial":56,
+    "Temperature_seed":6,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## Recommendation for the following input data:\nB0CCD37FY1, B015KZO8RA, B015JJG5EG, B015KZRDTU, B0BYXBNP6P, B0BT8D19DV, B017NXURMC\n\n## output:\nB0BT8D19DV, B0BYXBNP6P, B0CCD37FY1, B017NXURMC, B0"
+  },
+  {
+    "Trial":57,
+    "Temperature_seed":6,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## Recommendation for the following input data:\nB017NXURMC, B0BW3N81ZN, B0BT8D19DV, B0CCD37FY1\n\n## Recommendation:\nB0BT8D19DV, B0CCD37FY1, B0BW3N81ZN, B017NXURMC"
+  },
+  {
+    "Trial":58,
+    "Temperature_seed":6,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## Recommendation for the following input data:\n- You are looking for light bulbs for a sewing machine. The following options are available:\n    - HQRP 4-Pack 110V LED Light Bulbs Cool White Compatible with Pfaff 1037\/1047 \/ 1051\/1067 \/ 1069\/1071 \/ 1147\/1151 \/ 1171\/1196 Sewing Machine\n    - HQRP 2-"
+  },
+  {
+    "Trial":59,
+    "Temperature_seed":6,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## Recommendation for the following input data:\nB0BW3N81ZN, B015KZO8RA, B015JJG5EG, B0BT8D19DV, B0BYXBNP6P, B017NXURMC, B0BVFC56BC\n\n## output:\nB0BVFC56BC, B0BT8D19DV, B0BW3N81ZN, B0BYXBNP6P, B"
+  },
+  {
+    "Trial":60,
+    "Temperature_seed":6,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## Recommendation for the following input data:\nB0CCD37FY1, B0BT8D19DV, B0C4GCSKG5, B0BVFC56BC, B015KZO8RA, B015KZRDTU, B015JJG5EG, B017NXURMC, B0BYXBNP6P, B0BW3N81ZN\n\n## Recommendation based on best brightness:\nB0"
+  },
+  {
+    "Trial":61,
+    "Temperature_seed":7,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n\n## output:\nB017NXURMC, B015KZO8RA, B0BW3N81ZN, B0C4GCSKG5, B0CCD37FY1, B0BYXBNP6P, B015KZRDTU, B0BVFC56BC, B0BT8D19DV, B015JJG5EG"
+  },
+  {
+    "Trial":62,
+    "Temperature_seed":7,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n\n## output:\nB0CCD37FY1, B0BW3N81ZN, B0C4GCSKG5, B0BT8D19DV"
+  },
+  {
+    "Trial":63,
+    "Temperature_seed":7,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n\n## output:\nB0CCD37FY1, B0BVFC56BC, B0BW3N81ZN, B0BT8D19DV, B015KZRDTU"
+  },
+  {
+    "Trial":64,
+    "Temperature_seed":7,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n\n## output:\nB015KZO8RA, B0BT8D19DV, B0BYXBNP6P, B0C4GCSKG5, B017NXURMC, B0BW3N81ZN, B0CCD37FY1, B0BVFC56BC, B015KZRDTU, B015JJG5EG"
+  },
+  {
+    "Trial":65,
+    "Temperature_seed":7,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n\n## output:\nB0BT8D19DV, B0BVFC56BC, B0BYXBNP6P, B015JJG5EG, B015KZO8RA, B0C4GCSKG5, B017NXURMC, B0CCD37FY1, B015KZRDTU, B0BW3N81ZN"
+  },
+  {
+    "Trial":66,
+    "Temperature_seed":7,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n--------------------\n\n## Business Rules:\n1. Provide only light bulbs that are LED bulbs.\n\n## output:\nB0CCD37FY1, B015JJG5EG, B015KZRDTU, B0BYXBNP6P, B0BT8D19DV, B0C4GCSKG5, B0BW3N81ZN"
+  },
+  {
+    "Trial":67,
+    "Temperature_seed":7,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n\n## output:\nB015KZO8RA, B015JJG5EG, B0BW3N81ZN, B015KZRDTU, B0C4GCSKG5, B07KK29KBQ, B017NXURMC, B0BTCNND5P, B0ACT59QSF, B0CCD37FY1"
+  },
+  {
+    "Trial":68,
+    "Temperature_seed":7,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n\n## output:\nB015KZO8RA, B015KZRDTU, B017NXURMC, B0BYXBNP6P, B0C4GCSKG5, B0BVFC56BC, B0BW3N81ZN, B0CCD37FY1, B0CCD37FY1, B0CCD37FY1, B0CCD37FY1, B0CCD37FY1"
+  },
+  {
+    "Trial":69,
+    "Temperature_seed":7,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n\n## output:\nB0BW3N81ZN, B015KZO8RA, B015JJG5EG, B0BT8D19DV, B0BYXBNP6P, B017NXURMC, B0BVFC56BC, B015KZRDTU, B0CCD37FY1, B0C4GCSKG5"
+  },
+  {
+    "Trial":70,
+    "Temperature_seed":7,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n--------------------\n\n## Business Rules:\n1. Provide recommendations for ALL product types listed in the input data.\n2. Recommendations must be limited to the specific, individual products; do NOT use general categories or replaceables (such as 'any Broadlink product').\n3. Each recommendation should be informed by the title, description, or bullets.\n4. Use your judgment, assigning the mostimportant qualities a priority.\n\n## Input:\n- parent\\_asin: B0BTFCFZ8Y, title: INFLTUENT High Bay LED Low Profile Light"
+  },
+  {
+    "Trial":71,
+    "Temperature_seed":8,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## output:\nB017NXURMC, B015KZO8RA, B0BW3N81ZN, B0C4GCSKG5, B0CCD37FY1, B0BYXBNP6P, B0BVFC56BC"
+  },
+  {
+    "Trial":72,
+    "Temperature_seed":8,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## output:\nB0CCD37FY1, B0BW3N81ZN, B0BT8D19DV"
+  },
+  {
+    "Trial":73,
+    "Temperature_seed":8,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## output:\nB0BVFC56BC, B0CCD37FY1, B0BYXBNP6P, B0BW3N81ZN, B0C4GCSKG5, B0BT8D19DV, B015JJG5EG, B015KZRDTU, B017NXURMC, B015KZO8RA, B015JJG5EG, B015KZO8RA"
+  },
+  {
+    "Trial":74,
+    "Temperature_seed":8,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## output:\nB0BT8D19DV, B0公民服聽, B0BYXBNP6P, B0CCD37FY1"
+  },
+  {
+    "Trial":75,
+    "Temperature_seed":8,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## output:\nB0BT8D19DV, B0BVFC56BC, B0BYXBNP6P, B0CCD37FY1"
+  },
+  {
+    "Trial":76,
+    "Temperature_seed":8,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## output:\nB0CCD37FY1, B015KZO8RA, B0BYXBNP6P, B0BVFC56BC"
+  },
+  {
+    "Trial":77,
+    "Temperature_seed":8,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## output:\nB015KZO8RA, B015JJG5EG, B0BVFC56BC, B015KZRDTU, B0C4GCSKG5, B0BYXBNP6P, B0BW3N81ZN, B017NXURMC, B0BT8D19DV, B0CCD37FY1"
+  },
+  {
+    "Trial":78,
+    "Temperature_seed":8,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## output:\nB0BT8D19DV, B015KZO8RA, B015KZRDTU, B017NXURMC, B0BW3N81ZN, B0C4GCSKG5, B015JJG5EG, B0BVFC56BC, B0CCD37FY1"
+  },
+  {
+    "Trial":79,
+    "Temperature_seed":8,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## output:\nB0BT8D19DV, B0BW3N81ZN, B0C4GCSKG5, B015JJG5EG, B0BVFC56BC, B015KZRDTU, B0C0X4NNLU, B015KZO8RA, B017NXURMC"
+  },
+  {
+    "Trial":80,
+    "Temperature_seed":8,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## output:\nB0BT8D19DV, B0C4GCSKG5, B0CCD37FY1, B0BYXBNP6P, B0BW3N81ZN, B0C4GCSKG5"
+  },
+  {
+    "Trial":81,
+    "Temperature_seed":9,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## Program:\n\n```python\n#!\/usr\/bin\/python\n\nimport sys\nimport queries\nimport util\n\ndef generate_recommendation(query):\n\tproducts = queries.search(query)\n\tutil.validate_output(products)\n\treturn util.format_output(products)\n\ndef main():\n\trecommendation = generate_recommendation(\"light bulb\")\n\tprint(recommendation)\n\nif __name__ == '__main__':\n\tmain()\n```\n\n```python"
+  },
+  {
+    "Trial":82,
+    "Temperature_seed":9,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## output:\nB0CCD37FY1, B0BW3N81ZN, B0C4GCSKG5, B017HT2WVQ, B0C4GCSKG5, B0BT8D19DV, B015JJG5EG, B015KZRDTU, B017NXURMC, B0BW3N81ZN, B0C4GCSKG5"
+  },
+  {
+    "Trial":83,
+    "Temperature_seed":9,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## output:\nB0BVFC56BC, B0CCD37FY1, B0BYXBNP6P, B0BW3N81ZN, Cree Lighting PRO Series A19 100 Watt Equivalent LED Bulb, B015JJG5EG, B015KZRDTU, B015KZO8RA, B015JJG5EG (The Cree Lighting bulb is the most popular residential bulb so that's why it"
+  },
+  {
+    "Trial":84,
+    "Temperature_seed":9,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## output:\nB015KZO8RA, B0BT8D19DV, B0BYXBNP6P, B0C4GCSKG5, B017NXURMC, B0BW3N81ZN, B0CCD37FY1, B0BVFC56BC, B015KZRDTU, B015KZO8RA, B0BT8D19DV, B0BYXBNP6P, B0C4G"
+  },
+  {
+    "Trial":85,
+    "Temperature_seed":9,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## Program:\n\n```python\n#!\/usr\/bin\/python\n\nimport sys\nimport json\nimport curses\n\n# ProductMatch class is primarily used to store which products\n# are compatible for sewing machine brand names\nclass ProductMatch:\n\t# Constructor\n\tdef __init__(self, brand, model, productId, title):\n\t\t# Init the brand list\n\t\tself.brand = brand\n\n\t\t# Init the model list\n\t\tself.model = model\n\n\t\t# Init product id\n\t\tself.productId"
+  },
+  {
+    "Trial":86,
+    "Temperature_seed":9,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## output:\nB0CCD37FY1, B015KZO8RA, B015JJG5EG, B015KZRDTU, B0C4GCSKG5, B0BT8D19DV, B0C4GCSKG5, B015KZRDTU, B017NXURMC"
+  },
+  {
+    "Trial":87,
+    "Temperature_seed":9,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## Program:\n\n```python\n#!\/usr\/bin\/python\n\nimport sys\nimport queries\nimport util\n\ndef generate_recommendation(query):\n\tproducts = queries.search(query)\n\tutil.validate_output(products)\n\treturn util.format_output(products)\n\nif __name__ == '__main__':\n\tif len(sys.argv) > 1:\n\t\tqueries = sys.argv[1:]\n\t\tfor q in queries:\n\t\t\tprint(generate_recomm"
+  },
+  {
+    "Trial":88,
+    "Temperature_seed":9,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## Program:\n\n```python\n#!\/usr\/bin\/env python3\n\n\"\"\"\nThis author's submission has been withdrawn because it is not complete.\n\"\"\"\n\n\n# ~~~~~~ Standard imports ~~~~~~\nimport ast\nimport re\nimport textwrap\n\n\n# ~~~~~~ Enums ~~~~~~\n\nclass RecommendationCategories(object):\n    LIGHT_BULBS = \"Light Bulbs\"\n    DIY_LIGHT_BULBS = \"DIY Light Bulbs\"\n\n\n# ~~~~~~"
+  },
+  {
+    "Trial":89,
+    "Temperature_seed":9,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## output:\nB0BW3N81ZN, B015JJG5EG, B0BVFC56BC, B017HT2WVQ, B0C4GCSKG5, B0CCD37FY1, B0C4GCSKG5, B015KZ08RA, B015KZRDTU, B015JJG5EG, B0C4GCSKG5"
+  },
+  {
+    "Trial":90,
+    "Temperature_seed":9,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## output:\nB0CCD37FY1, B0BT8D19DV, B0C4GCSKG5, B0BVFC56BC, B015KZO8RA, B015KZRDTU, B015JJG5EG, B017NXURMC, B0BYXBNP6P, B0BW3N81ZN"
+  },
+  {
+    "Trial":91,
+    "Temperature_seed":10,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## Based on the provided input data, the appropriate response is:\nB017NXURMC, B015KZO8RA, B0BW3N81ZN, B0C4GCSKG5, B0CCD37FY1, B0BYXBNP6P, B015JJG5EG, B0BYXBNP6P, B015KZRDTU, B0BVFC56BC, B0BT8D19DV"
+  },
+  {
+    "Trial":92,
+    "Temperature_seed":10,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## Based on the provided input data, the appropriate response is:\nB015JJG5EG, B015KZRDTU, B0BBVFC56BC, B08QTP61CY, B0BE8D19DV, B0BW3N81ZN, B0C4GCSKG5, B07B76GF66, B0BYXBNP6P"
+  },
+  {
+    "Trial":93,
+    "Temperature_seed":10,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## Based on the provided input data, the appropriate response is:\nB0BYXBNP6P, B0BVFC56BC, B0BW3N81ZN, B0C4GCSKG5, B0BT8D19DV, B015KZRDTU, B015JJG5EG, B015KZO8RA, B017NXURMC"
+  },
+  {
+    "Trial":94,
+    "Temperature_seed":10,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## Based on the provided input data, the appropriate response would be:\nB015KZO8RA, B0BW3N81ZN, B0BT8D19DV, B0BVFC56BC"
+  },
+  {
+    "Trial":95,
+    "Temperature_seed":10,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## Based on the provided input data, the appropriate response would be:\nB0BT8D19DV, B0BVFC56BC, B0C4GCSKG5, B0CCD37FY1, B0BW3N81ZN"
+  },
+  {
+    "Trial":96,
+    "Temperature_seed":10,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## Based on the provided input data, the appropriate response is:\nB0CCD37FY1, B015JJG5EG, B0BVFC56BC, B08QB61CYR, B08PJW8VGL"
+  },
+  {
+    "Trial":97,
+    "Temperature_seed":10,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## Based on the provided input data, the appropriate response is:\nB015KZO8RA, B015JJG5EG, B0BVFC56BC, B015KZRDTU, B0CCD37FY1"
+  },
+  {
+    "Trial":98,
+    "Temperature_seed":10,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## Based on the provided input data, the appropriate response would be:\nB015KZO8RA, B0BW3N81ZN, B015KZRDTU, B0BVFC56BC, B017NXURMC"
+  },
+  {
+    "Trial":99,
+    "Temperature_seed":10,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## Based on the provided input data, the appropriate output is:\nB015JJG5EG, B015KZO8RA, B0BVFC56BC, B0CCD37FY1, B0C4GCSKG5"
+  },
+  {
+    "Trial":100,
+    "Temperature_seed":10,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B015KZRDTU",
+    "Raw output":"\n\n## Based on the provided input data, the appropriate response is:\nB015JJG5EG, B0BW3N81ZN, B0BYXBNP6P, B0CCD37FY1"
+  }
+]

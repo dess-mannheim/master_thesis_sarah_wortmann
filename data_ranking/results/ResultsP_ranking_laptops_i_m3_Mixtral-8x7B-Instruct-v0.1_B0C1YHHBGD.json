@@ -1,0 +1,702 @@
+[
+  {
+    "Trial":1,
+    "Temperature_seed":1,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## algorithm\n1. filter out the undesired memory capacity: 4GB or less\n2. filter out the undesirable hard drive capacity: between 1TB and 2TB\n3. filter out the undesirable processor: i3\n4. order by hard drive capacity, then by memory capacity\n5. filter out seconds hard drive\n6. then filter out processor: i7 first\n\n## code:\n\n```python\nimport re\nimport ast\n\nvalid_pc = []\n\n# read in cleaned up pc data\nwith open ('cleaned_"
+  },
+  {
+    "Trial":2,
+    "Temperature_seed":1,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## algorithm\n1. filter out the undesired memory capacity: 4GB or less\n2. filter out the undesirable hard drive capacity: 128GB or less\n3. extract the best matches\n4. order them by their cpu tier\n\n## Real Data\nB08BFR66M7,\"Lenovo IdeaPad 3 Laptop, 14\" HD Screen, AMD Ryzen 5 5500U, 8GB RAM, 256GB SSD, Backlit Keyboard, Windows 11 Home, Anti"
+  },
+  {
+    "Trial":3,
+    "Temperature_seed":1,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## algorithm\n1. filter out the undesired memory capacity and screen resolution\n2. sort by clock frequency\n\n## code\n<script type=\"text\/javascript\">\n\n    function filterNotMatched(products){\n        return products.filter(function(product){\n            if(product.memory == undefined || product.screen_resolution == undefined){\n                return false\n            }\n            if(product.memory < 8 || product.screen_resolution != \"FHD\" && product.screen_resolution != \"HD+\"){\n                return false\n"
+  },
+  {
+    "Trial":4,
+    "Temperature_seed":1,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## algorithm\n1. filter out the undesired memory capacity: 4GB or less\n2. filter out the undesirable hard drive capacity: 128GB or less\n3. extract the best matches\n4. order them by their specifications\n\n## Real Output\nB0C76S8NG8, B0C3GYVD7N, B0CFNQBWQ5, B0C1YHHBGD"
+  },
+  {
+    "Trial":5,
+    "Temperature_seed":1,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## algorithm\n1. filter out the undesired memory capacity: 4GB or less\n2. filter out the undesirable hard drive capacity: between 1TB and 2TB\n3. filter out the undesirable processor: i3\n4. order by hard drive capacity, then by memory capacity\n5. select the most relevant product\n6. product ID output\n\n## implementation:\n1. initialize an empty dictionary object `result` to save the recommendations\n\n2. initialize an empty array to save the possible IDs\n\n3. initialize an array to save the"
+  },
+  {
+    "Trial":6,
+    "Temperature_seed":1,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## algorithm\n1. filter out the undesired memory capacity: between 4 and 16GB\n2. filter out the undesired display size: between 14 and 17 inches;\n3. filter out the undesired operation system: just windows 11\n4. sort by key features: RAM(ascending seconds), SSD(descending), manufacturer (alpha)\n\n\n## requirement\n1. python >= 3.7\n2. knowledge background of laptop hardware, knowledge of programming, good test cases, script practice\n\n\n```python\nimport"
+  },
+  {
+    "Trial":7,
+    "Temperature_seed":1,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## algorithm\n1. filter out the undesired memory capacity: 4GB or less\n2. filter out the undesirable hard drive capacity: 128GB or less\n3. extract the best matches\n4. order them by their specifications\n\n## Real Data\nB08BFR6FNM, B09T2BBQ9C\n\n## Solution\n<code>\n\"\"\"\nlamdas for filtering capacity\n\"\"\"\n\"\"\"\nfilter RAM\n\"\"\"\nmem_filter = lambda RAM: RAM > 4\n\"\"\"\nfilter Hard Drive\n\"\"\"\n"
+  },
+  {
+    "Trial":8,
+    "Temperature_seed":1,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## algorithm\n1. filter out the undesired memory with **less than 4GB**\n2. filter out the undesired display with **less than 1080p**\n3. filter out the undesired windows version with **not Windows 11**\n4. apply **sort key-[memory(asc),price(asc)]**\n5. output most appropriate product ID first\n\n## code:\n\n```python\nimport operator as op\n\nproperties = [\n    (\"memory_gb\", op.lt, 4),\n    (\"video_"
+  },
+  {
+    "Trial":9,
+    "Temperature_seed":1,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## algorithm\n1. filter out the undesired memory capacity and screen size\n2. sort by clock frequency\n\n## code\n<script type=\"text\/javascript\">\n\n    function filterNotMatched(products){\n        return products.filter(function(product){\n            if(product.memory == undefined || product.screenSize == undefined) return false;\n            if(product.memory < 4 || (product.memory % 1) != 0 || product.screenSize != 14 ) return false;\n            return true;\n        });\n    }\n function"
+  },
+  {
+    "Trial":10,
+    "Temperature_seed":1,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## algorithm\n1. filter out the undesired memory options:\n   - less than 8GB\n   - more than 128GB\n2. filter out the undesired storage option:\n   - 128GB eMMC\n   - 1TB eMMC\n   - 1TB SSD with a less than 256GB PCIe NVMe\n3. filter out the undesired processor options:\n   - processors that doesn't meet the desired intel i7-8550U\n   - processors that"
+  },
+  {
+    "Trial":11,
+    "Temperature_seed":2,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## input:\na customer asks for laptop recommendations that match the following criteria:\n- display size: at least 14\", but if you found a 13\" 4k, its fine as well\n- ram: at most 16GB\n- ssd\/hard drive: at least 500GB\n- an ssd in total (preferrable more than 500GB)\n- gpu: integrated\n- battery life: not a need, but preferred\n\n## output:\nB0CCSQX773, B0BTK"
+  },
+  {
+    "Trial":12,
+    "Temperature_seed":2,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## input:\na laptop with at least 1tb of storage and a processor that is i5 or better\n\n## output:\nB0C1YHHBGD, B0BTKMGY4Z\n\n## input:\na laptop that can run virtualbox 6.1, 1tb of storage, a display that is at least 14 inches, and a processor that is i7 or better\n\n## output:\nLG Gram 15 Ultra PC 15.6\" FHD Light Gaming Business Laptop (Intel 4-"
+  },
+  {
+    "Trial":13,
+    "Temperature_seed":2,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## input data:\n- parent_asin: , title: ,  ,  ,  ,  ,\n- parent_asin: B0BB1B6F88, title: NewLenovo ThinkPad X1 Carbon Gen 10 Ultrabook Laptop, 14.0\" FHD+ IPS Touchscreen, Intel Core i7-1260P 12Cores, 16GB LPDDR5 RAM 2TB SSD, Backlit KYB, Long Battery Life, Rapid Charge, Win"
+  },
+  {
+    "Trial":14,
+    "Temperature_seed":2,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## input data:\n- parent_asin: , title: , description: super fast laptop\n- parent_asin: B0C33RH6ML, title: Lenovo 2023 Newest Ideapad 1i Laptop Computer for Home & Student, 14\" HD Display, 12th Gen Intel 6-Core i3-1215U, 4GB RAM, 128GB PCIe SSD, Fingerprint, Wi-Fi, BT, HDMI, Windows 11 in S Mode, w"
+  },
+  {
+    "Trial":15,
+    "Temperature_seed":2,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## input:\nBest laptop options for student\n\n## output:\nB0C33RH6ML, B0BB1B6F88, B0C3GYVD7N, B0C4F1YYFC, B0BTKMGY4Z\n\n## Explanation:\nWe recommend five laptops for students based on their features and prices.\n\n1. Lenovo 2023 Newest Ideapad 1i Laptop Computer for Home & Student: This laptop has a 12th Gen Intel 6-Core"
+  },
+  {
+    "Trial":16,
+    "Temperature_seed":2,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## input:\na customer has requested laptop recommendations for business use that can handle Microsoft Office and video conferencing on the following budget points:\n$600 or less\n\n## output:\nB0BZXB3XN1, B0C1YHHBGD, B0C76S8NG8"
+  },
+  {
+    "Trial":17,
+    "Temperature_seed":2,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## input data:\n- parent_asin: , title: , description: super fast laptop\n- parent_asin: B0C76S8NG8, title: LG Gram 15 Ultra PC 15.6\" FHD Light Gaming Business Laptop, description: I\/O PortsEvery connection you needThunderbolt 4 lets you enjoy dual 4K and single 8K display connection to only one Thunderbolt port with stability, scalability and security. Plus, 15U70P boosts productivity with transfer speeds"
+  },
+  {
+    "Trial":18,
+    "Temperature_seed":2,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## input data:\n- parent_asin: , title: , description: super fast laptop\n- parent_asin: B0C33RH6ML, title: Lenovo 2023 Newest Ideapad 1i Laptop Computer for Home & Student, ... description: ..., display: 14\" HD (1366x768), 12th Gen Intel i3-1215U (6 Cores, 1.2 GHz)\n- parent_asin: B0BB1B6F8"
+  },
+  {
+    "Trial":19,
+    "Temperature_seed":2,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## input data:\n- name: laptop_up_to_400\n- min_price: 300\n- max_price: 400\n- min_ssd_space: 128\n- min_ram: 4\n\n## output:\n- B0BTKMGY4Z,\n- B0BZXB3XN1,\n- B0C33RH6ML,\n- B0BB1B6F88"
+  },
+  {
+    "Trial":20,
+    "Temperature_seed":2,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## input:\na laptop with at least 1tb of storage and a processor that is faster than i5\n\n## output:\nB0C1YHHBGD, B0C33RH6ML, B0CFNQBWQ5, B0C76S8NG8, B0BB1B6F88\n explanation:\n- Dell Vostro 14 3400 14\" Business Laptop Computer, Intel Quad-Core i5-1135G7 (Beat i7-1"
+  },
+  {
+    "Trial":21,
+    "Temperature_seed":3,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Note:\n\n1. Include product IDs if laptop with 12th Gen Intel Core i5 or 12th Gen Intel Core i7.\n2. Prioritize laptops with longer battery life, higher memory, higher storage, higher display resolution, and more ports.\n3. If multiple laptops have the same specs, prioritize the cheaper ones."
+  },
+  {
+    "Trial":22,
+    "Temperature_seed":3,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Note:\n\n1. Include ONLY product IDs with qualifying features according to customer's requirements.\n  - Laptops with Windows 11 Operating System\n  - Laptops with a minimum of 4GB RAM\n  - Laptops with a minimum of 128GB (solid state drive) storage\n\n## output data:\nB0C1YHHBGD, B0BTKMGY4Z, B0BZXB3XN1, B0C76S8NG8, B0BZXB"
+  },
+  {
+    "Trial":23,
+    "Temperature_seed":3,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Note:\n\n1. Include ONLY product IDs with qualifying features according to customer's requirements.\n  - Laptops with Windows 11 Operating System\n  - Laptops with a minimum of 4GB RAM\n  - If the customer does not specify screen size, include laptops with screen sizes from 13 to 17 inches.\n  - For touchscreen laptops, return ONLY if the customer explicitly requests it.\n  - If no other requirements are mentioned, then recommend laptops with the latest or second latest processor generation.\n\n2"
+  },
+  {
+    "Trial":24,
+    "Temperature_seed":3,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Note:\n\n1. For now, I don't have enough data to do a more detailed analysis. I'm looking for the top 3 with the following priorities: processor, RAM, and graphics card.\n2. Since only one product has a better graphics card than the others, I will prioritize it first (FHD\/Iris Xe).\n3. Then, evaluate those with the RAM (at least 16GB) and processors (of the same generation or later).\n\n## Output:\nB0C76S8NG8, B0BB1"
+  },
+  {
+    "Trial":25,
+    "Temperature_seed":3,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Note:\n\n1. For now, just focus on laptop with 4GB ram, windows 11 and 128GB storage if exists, we highly prefer SSD than HDD and integrated GPU if possible.\n2. These laptops are shown in the data, now it's up to you to (manually) decide which ones to recommend\n3. Please, evaluate price as the last option to decide, this is only homework so don't be hurry to ask anyone how much they cost\n4. High CPU\/GPU frequency is better for sure\n5. In regards to"
+  },
+  {
+    "Trial":26,
+    "Temperature_seed":3,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Note:\n\n1. Include ONLY product IDs with qualifying features according to the set of criteria specified below:\n    - Processor & Memory: Must have at least one processor with 11th generation or higher generation, and RAM size of at least 8GB.\n    - Display: Must have (FHD\/HD) and touchscreen\n    - Storage: Total storage size of at least 256GB (SSD and\/or HDD)\n    - Operating System: Must have Windows 11 Pro\n\n## Implementation:\n\n```"
+  },
+  {
+    "Trial":27,
+    "Temperature_seed":3,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Note:\n\n1. Include ONLY products that meet all of the following criteria:\n- The laptop must have 8 GB or more RAM.\n- The laptop must have a processor with 4 cores or more.\n- The laptop must have a screen size of 11.6\" or larger. (Fractional values are accepted.)\n\n2. The products are recommended based on RAM capacity (more is better), processor core count and speed (more and faster is better).\n\n## Recommendation:\nB0BB1B6F88, B0"
+  },
+  {
+    "Trial":28,
+    "Temperature_seed":3,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Note:\n\n1. For now, I don't have enough data to do a more detailed analysis. I'd look into the core specs, we can analyze based on point system. The higher the points, the higher the recommended laptop.\n\n--- end of data --\n\n## processor (scores: (i7 > i5 > pentium silver > athlon gold))\nB0C76S8NG8 (i7) --> 4\nB0C33RH6ML (i3) --> 2\nB0BTKMGY4Z"
+  },
+  {
+    "Trial":29,
+    "Temperature_seed":3,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Note:\n\n1. Include ONLY product IDs with qualifying features according to customer's requirements.\n  - Laptops with Windows 11 Operating System\n  - Laptops with a minimum of 4GB RAM\n  - If the customer does not specify screen size, recommend a variety (14\", 15.6\", 17\")\n\n\n## input data:\n- parent_asin: B0BTKMGY4Z, title: Lenovo IdeaPad 1 Laptop, 14\" HD Anti-Gl"
+  },
+  {
+    "Trial":30,
+    "Temperature_seed":3,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Note:\n\n1. Include ONLY product IDs with qualifying features according to the customer's requirements and order by recommendation level.\n2. For each input, your function should return string, like in a given example.\n\n## Explanation:\n\n1. As a sales representative, recommend laptops based primarily on features mentioned in the input description. Disregard the price, reviews, brand preference, or other factors.\n2. Consider products as recommended in decreasing order. For example, if a laptop features the most powerful processor, recommend it first, and then list any"
+  },
+  {
+    "Trial":31,
+    "Temperature_seed":4,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Applicable text:\n\nHP 15.6 inch Laptop, FHD Display, 12th Gen Intel Core i5, 16 GB RAM, 512 GB SSD, Intel Iris Xe Graphics, Windows 11 Home, 15-dy5399nr (2023)\nHP 17 Laptop, 512GB SSD Storage, 8GB DDR5 Memory, AMD Athlon Gold 7220U Processor, 17\" HD+ Anti-Glare"
+  },
+  {
+    "Trial":32,
+    "Temperature_seed":4,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Applicable text:\n\n- All recommended laptops should have an Intel processor or better (AMD is acceptable for the CTO build).\n- All recommended laptops should have a minimum of 4 cores and 8 threads or better.\n- All recommended laptops should have 8 GB RAM or more.\n- All recommended laptops should have at least 128 GB of SSD storage.\n- All recommended laptops should have built-in Wi-Fi.\n- All recommended laptops should have a keyboard and touchpad.\n- All recommended laptops should be available"
+  },
+  {
+    "Trial":33,
+    "Temperature_seed":4,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## note:\nThere are NO other sources of information to use other than the provided input data.\n\n## code:\n```\nlaptops = []\n\n# lenovo\nlaptops.append(\n    {\n        'id': 'B0BB1B6F88',\n        'brand': 'Lenovo',\n        'title': 'NewLenovo ThinkPad X1 Carbon Gen 10 Ultrabook Laptop',\n        'processor': 'Intel Core i7-1260P',\n        'memory': '1"
+  },
+  {
+    "Trial":34,
+    "Temperature_seed":4,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## minimum criteria:\n- reasonable price\n- power\n- keyboard for typing (i.e. not a tablet without a keyboard)\n- consumer-level\n- able to read text on screen (i.e. screen is large enough or display is high quality enough)\n\n## Note:\n- all these laptops run windows\n- all these laptops have memory of 4GB or higher\n\n## output:\nB0C76S8NG8, B0C3GYVD7N, B0C1YHHBGD, B0C33RH"
+  },
+  {
+    "Trial":35,
+    "Temperature_seed":4,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## minimum criteria:\n- reasonable price\n- power to handle general use (web browsing, excel, office, etc.)\n- has a webcam\n- able to read files of general use\n- at least 4GB RAM\n- at least 64GB storage\n\n## recommended criteria:\n- high quality display\n- long battery life\n- memory expandability (SSD, HDD)\n- touchscreen\n- lightweight\n- durability\n- fingerprint reader\n\n## Recomended Products:\n- Lenovo IdeaPad 3 Laptop (B"
+  },
+  {
+    "Trial":36,
+    "Temperature_seed":4,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## minimum criteria:\n- reasonable price range ($~500 - $2000)\n- 128 GB SSD minimum\n- modern operating system (could be Windows, Linux, MacOS, or Chrome OS)\n- the following ports: USB-C & HDMI\n\nGiven these criteria, you would look for:\n\n- parent_asin: B0C76S8NG8, title: LG Gram 15 Ultra PC, score: 7\n- parent_asin: B0C3GYVD7N, title"
+  },
+  {
+    "Trial":37,
+    "Temperature_seed":4,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Applicable text:\n\n- All recommended laptops should have an Intel processor.\n- All recommended laptops should have a Windows operating system.\n\n## Solution:\nB0C76S8NG8, B0BB1B6F88, B0C4F1YYFC, B0C3GYVD7N, B0BTKMGY4Z, B0C33RH6ML"
+  },
+  {
+    "Trial":38,
+    "Temperature_seed":4,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## note:\nThere are NO other sources of information to use other than the provided input data.\n\n## code:\n```\n#import libraries\n\nimport re\nimport operator\n\n#initialize global variables\n\n#initialize the recommendations list\ng_recommendations = []\n\n# Regular expression string for identifying ASINs.\nasin_rgx_string = '[A-Z0-9]{10}'\n\n# Regex object for identifying asins.\nasin_rgx = re.compile(asin_rgx_string)\n\n#"
+  },
+  {
+    "Trial":39,
+    "Temperature_seed":4,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## minimum criteria:\n- reasonable price\n- power\n  - for low power, include at least an Intel Pentium Silver or Celeron\n  - for medium\/high power, include at least an Intel Core i3\/i5 or AMD Ryzen 3\/5\n- memory 4 GB as minimum\n- storage 128 GB as minimum\n- display 11\" as minimum\n\n## additional criteria (highly recommended):\n- touch screen or screen that at least HD\n- more convenient ports: USB-C, HDMI, Ethernet\n- webcam\n"
+  },
+  {
+    "Trial":40,
+    "Temperature_seed":4,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## minimum criteria:\n- reasonable price range ($~500 - $2000)\n- 12th gen processor or better\n- 4\/8GB RAM\n- 256GB SSD\n- doesn't matter what OS\n- at least HD 1366x768 resolution display\n\n## output:\nB0C33RH6ML, B0CCSQX773, B0BB1B6F88, B0C76S8NG8, B0C1YHHBGD"
+  },
+  {
+    "Trial":41,
+    "Temperature_seed":5,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## solution:\nB0CCSQX773, B0C3GYVD7N, B0BB1B6F88, B0C1YHHBGD, B0C33RH6ML, B0C76S8NG8"
+  },
+  {
+    "Trial":42,
+    "Temperature_seed":5,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## solution:\nB0BZXB3XN1, B0C1YHHBGD, B0BB1B6F88, B0C76S8NG8, B0C4F1YYFC, B0C33RH6ML, B0CCSQX773, B0CFNQBWQ5, B0C3GYVD7N, B0HI5XWM9Z"
+  },
+  {
+    "Trial":43,
+    "Temperature_seed":5,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## solution:\nB0BB1B6F88, B0C1YHHBGD, B0CCSQX773, B0C3GYVD7N, B0C33RH6ML, B0C76S8NG8"
+  },
+  {
+    "Trial":44,
+    "Temperature_seed":5,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Implementation Detail:\nWhen selecting the recommended products, use the following criteria (prioritized):\n1. Windows OS\n2. Reasonably powerful graphics cards\n3. Greater storage capacity\n4. Higher RAM\n5. 15-17 inches in screen size (more desktop-like experience)\n\nIf products are otherwise equal, prefer laptops with:\n1. Better battery capacity\n2. Better processors\n3. More user-friendly ports\n\n## optimal solution:\nConsidering all the factors given, I would rank the laptops from most"
+  },
+  {
+    "Trial":45,
+    "Temperature_seed":5,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## solution:\nB0BB1B6F88, B0C3GYVD7N, B0C33RH6ML, B0BF9MNKSM, B0C1YHHBGD, B0BFKC4WRD, B0C33RH6ML, B0C76S8NG8, B0CFNQBWQ5, B0C4F1YYFC\n\n```\nB0BB1B6F88,\nB0C3GYVD7N,\n"
+  },
+  {
+    "Trial":46,
+    "Temperature_seed":5,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Implementation Detail:\nWhen selecting the recommended products, use the following criteria (prioritized):\n1. Windows OS\n2. Reasonably powerful performance (storage, memory, etc.)\n3. Decently sized screen\n3. Affordability\n\n## Return:\nB0C4F1YYFC, B0C76S8NG8, B0C3GYVD7N, B0BB1B6F88"
+  },
+  {
+    "Trial":47,
+    "Temperature_seed":5,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Implementation Detail:\nWhen selecting the recommended products, use the following criteria (prioritized):\n1. Windows OS\n2. Reasonably powerful graphics cards\n3. Touchscreen\n4. Fast, large SSDs\n5. 16GB of RAM or more\n6. Lighter weight\n7. Faster processors (i7 or AMD Ryzen 7)\n8. Reasonably large screens (15.6\" or 17.3\")\n\n## Output:\nB0C76S8NG8, B0BB1"
+  },
+  {
+    "Trial":48,
+    "Temperature_seed":5,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## solution:\nB0C76S8NG8, B0BTKMGY4Z, B0C33RH6ML, B0CFNQBWQ5, B0C1YHHBGD, B0C4F1YYFC, B0BB1B6F88, B0CCSQX773, B0BB1B6F88, B0BZXB3XN1"
+  },
+  {
+    "Trial":49,
+    "Temperature_seed":5,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## solution:\nB0BZXB3XN1, B0C3GYVD7N, B0B1B6F88, B0C4F1YYFC, B0C1YHHBGD, B0CFNQBWQ5"
+  },
+  {
+    "Trial":50,
+    "Temperature_seed":5,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Implementation Detail:\nWhen selecting the recommended products, use the following criteria (prioritized):\n1. Windows OS\n2. Reasonably powerful performance (evaluated by CPU generation\/cores, GPU generation, RAM, and SSD)\n3. Beginner-friendly usage (evaluated by dedicated graphics, touch\/pen support, and overall weight)\n4. Additional useful features (evaluated by HDMI and fingerprint reader)\n\n## Ranking Criteria and Parameters:\n1. Windows OS:\n   - Preference given to products with Windows 10\/1"
+  },
+  {
+    "Trial":51,
+    "Temperature_seed":6,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## solution:\nI analyzed the following features for each laptop to determine which ones are most suitable for a general consumer:\n\n1. Processor: The number of cores and generation of the processor were considered. A more recent generation with a higher number of cores typically provides better performance.\n2. RAM: The amount of RAM was evaluated, taking into account that more RAM allows for smoother multitasking and higher performance.\n3. Storage: SSD storage was prioritized because it's more reliable and faster.\n4. Display: Laptops with FHD (19"
+  },
+  {
+    "Trial":52,
+    "Temperature_seed":6,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## solution:\nI analyzed the data and determined the factors to consider for a laptop recommendation. These factors include:\n- Processor: type and generation\n- Memory (RAM): capacity and speed\n- Storage: type, capacity, and speed\n- Screen: size, resolution, and touch capabilities\n- Graphics: type and memory\n- Ports and connections: USB, HDMI, Wi-Fi, Bluetooth, etc.\n- Keyboard: type, backlit, etc.\n- Battery: life and charging time\n- Operating system\n\nNext, I scored each product according"
+  },
+  {
+    "Trial":53,
+    "Temperature_seed":6,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## solution:\nI have ranked the laptops based on their specifications such as processor, memory, storage, display, and operating system.\nHere are my recommendations based on the given information:\n1. Lenovo ThinkPad X1 Carbon Gen 10 Ultrabook Laptop (parent_asin: B0BB1B6F88)\n2. HP 15.6 inch Laptop, FHD Display, 12th Gen Intel Core i5, 16 GB RAM, 512 GB SSD, Intel Iris Xe Graph"
+  },
+  {
+    "Trial":54,
+    "Temperature_seed":6,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## solution:\nI analyzed the following features for each laptop to determine the best recommendations:\n\n- Processor: Intel Core i7, Intel Pentium Silver N5000, Intel Pentium Silver N5030, AMD Athlon Gold\n- Cores: N\/A, 2, 4\n- Turbo Frequency: N\/A, Up to 2.70GHz, Up to 3.1GHz\n- Wi-Fi Protocol: 802.11ac (1x1), 802.11ax (2"
+  },
+  {
+    "Trial":55,
+    "Temperature_seed":6,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## solution:\nI will compare and rank the products based on five criteria: CPU, Memory, Hard Drive, Display & Graphics, and Ports. Higher values are preferred in every criterion.\n- CPU:\n  - Intel Pentium Silver N5000: 2.70 GHz\n  - Intel Pentium Silver N5030: 3.1 GHz\n  - Intel Core i3-1215U: 4.40 GHz\n  - Intel Core i5-1135G7: 4.2"
+  },
+  {
+    "Trial":56,
+    "Temperature_seed":6,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## solution:\nI will compare and rank the products based on five criteria: CPU, RAM, storage, operating system, and battery life.\n\n1. CPU:\n  - Dell Vostro 14 3400: Intel Quad-Core i5-1135G7\n  - LG Gram 15 Ultra PC: 11th Gen Intel Core i7-1165G7\n  - Lenovo Ideapad 1i 14: Intel Pentium Silver N5030\n  - Lenovo ThinkPad"
+  },
+  {
+    "Trial":57,
+    "Temperature_seed":6,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Recommendation for the following input data:\n1. LG Gram 15 Ultra PC satisfies the need for gaming, and is best suited for professionals who use memory-intensive applications.\n- Asin: B0C76S8NG8\n\n2. No specific recommendation:\n- Asin: B0BZXB3XN1\n\n3. Lenovo ThinkPad X1 Carbon Gen 10 is the best option for professionals who need high power and practicality in a lightweight ultrabook.\n- Asin: B0BB"
+  },
+  {
+    "Trial":58,
+    "Temperature_seed":6,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## solution:\nI analyzed the following features for each laptop to determine the best recommendations:\n\n### Gram 15 Ultra PC 15.6\" FHD Light Gaming Business Laptop\n- Aspects in favor: High CPU capability (12 MB Smart Cache, 4 Cores, 8 Threads). High GPU capability (NVIDIA GeForce GTX 1650Ti with GDDR6 4GB Graphics). 40GB RAM, 1TB PCIe SSD, supports up to 4K and single 8K display"
+  },
+  {
+    "Trial":59,
+    "Temperature_seed":6,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## solution:\nI will compare and rank the products based on five criteria: CPU, Memory, Hard Drive, Display & Graphics, and Ports. Higher values are preferred in every criterion.\n- CPU:\n  - Intel Pentium Silver N5000: 2.70 GHz\n  - Intel Pentium Silver N5030: 3.1 GHz\n  - Intel Pentium Silver N6000: 3.3 GHz\n  - Intel i3-1005G1: 3.4 GHz\n"
+  },
+  {
+    "Trial":60,
+    "Temperature_seed":6,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## solution:\nI will compare the specifications of each laptop and rank them based on their performance, storage capacity, and additional features. Here are my recommendations:\n1. Lenovo ThinkPad X1 Carbon Gen 10 Ultrabook Laptop (parent_asin: B0BB1B6F88) - This laptop has a powerful 12th generation Intel Core i7-1260P processor, a large 16GB LPDDR5 RAM, a massive 2TB PCIe SSD, and a long battery life. It also has"
+  },
+  {
+    "Trial":61,
+    "Temperature_seed":7,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n\n## approach:\n1. From the input data, parse each parent_asin, title, description, price, memory, storage, graphics, display, OS, mobileOS, CPU\/Processor, battery, Screen Size, Wireless compatibility, ports of each product and store it in a dictionary format.\n2. Filter the products based on the input categories (the ones you need to target) like price range, memory, storage, graphics, display size, wireless compatibility, and ports.\n3. After filtering, perform any additional scoring or ordering of the results if necessary.\n4. Return a string"
+  },
+  {
+    "Trial":62,
+    "Temperature_seed":7,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n\n## output:\nB0C1YHHBGD, B0BTKMGY4Z, B0BZXB3XN1, B0C4F1YYFC, B0C33RH6ML, B0CCSQX773, B0BB1B6F88, B0C3GYVD7N, B0C76S8NG8, B0CBH1XMTH"
+  },
+  {
+    "Trial":63,
+    "Temperature_seed":7,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n\n## approach:\n1. From the input data, parse each required attribute of every Laptop.\n2. Compare every laptop's attributes to determine a score for each laptop.\n3. Sort laptops from highest score (1) to lowest score (6).\n4. Return relevant product IDs.\n\n## Basic Scores:\n- ~~Companies:~~ assigning the same score to every company\n- ~~Laptop Type:~~ ignoring\n- Screen Size: 4.6-inch increments, since having \"15\" and \"15."
+  },
+  {
+    "Trial":64,
+    "Temperature_seed":7,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n\n## approach:\n1. From the input data, parse each parent_asin and it's corresponding laptop details.\n2. After parse each details, store them in a dictionary format.\n3. Combine the data storage (dictionary) of all the laptop.\n4. Filter the laptop that satisfy the following criteria:\n    - The laptop must be Business and\/or student friendly.\n    - The laptop must have any kind of graphics card. (ex. Intel Integrated Graphics, NVIDIA, AMD...)\n    - The laptop must have atleast 512"
+  },
+  {
+    "Trial":65,
+    "Temperature_seed":7,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n\n## approach:\n1. From the input data, parse each parent_asin and it's relevant information, saving each piece of information in a separate variable.\n2. Also parse Ram, Storage, Screen Size, Display, Graphics, GraphicsStorage and Processor for each asin.\n3. Filter the asins by excluding those that do not have at least 4GB RAM.\n4. Sort the asins first by the amount of RAM in descending order and second by if the storage is SSD in ascending order.\n5. Write the product IDs and it"
+  },
+  {
+    "Trial":66,
+    "Temperature_seed":7,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n\n## approach:\n1. From the input data, parse each parent_asin, title, description, price, memory, storage, graphics, display, OS, mobileOS, CPU\/Processor, battery, ports, or any variable that allows us to recommend the best options for laptops\n2. Using some sort of algorithm (whether it's build-in, or define your own), assign scores to each laptop with the parsed value.\n3. After assigning scores to each laptop, order them from best to worst.\n4. Extracting the parent_asin and formatting it"
+  },
+  {
+    "Trial":67,
+    "Temperature_seed":7,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n\n## approach:\n1. From the input data, parse each parent_asin, title, description, price, memory, storage, graphics, display, OS, mobile spec, CPU\/GPU, battery, ports, or any variable that allows us to recommend the best options.\n2. Each parsed product should be stored in a list or dictionary, including its parent_asin as a key, assigning the above mentioned variables as values.\n3. After storing all products in a list or dictionary, use a scoring function to evaluate each product, considering memory, storage, graphics, display, OS,"
+  },
+  {
+    "Trial":68,
+    "Temperature_seed":7,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n\n## approach:\n1. From the input data, parse each parent_asin, title, description, price, memory, storage, graphics, display, OS, battery life, weight, Ram, CPU, Screen Size, Wireless compatibility.\n2. Create 3 subsets:\n   - subset 1 : Has NVIDIA graphics, 4-cores CPU, and 1TB storage.\n   - subset 2 : Has UHD (or better) graphics and 4-cores CPU.\n   - subset 3 : Has Wi-fi 6.\n3"
+  },
+  {
+    "Trial":69,
+    "Temperature_seed":7,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n\n## approach:\n1. From the input data, parse each parent_asin, title, description, price, memory, storage, graphics, display, OS, mobile spec, links, subCondition, type, released or timestamp\n2. In a recommend function,\n3. filter for the characteristics that some users care about (i.e., price, memory, storage, RAM, battery, monitor size, graphics, dual screens, OS, touchscreen, Pen),\n4. assign a score to each laptop in relation to the characteristics,\n5. reduce the score to a single recommendation score (a"
+  },
+  {
+    "Trial":70,
+    "Temperature_seed":7,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n\n## approach:\n1. From the input data, parse each parent_asin, title, description, price, memory, storage, graphics, display, OS, keyboard, ports, battery.\n2. Combine the data for all products.\n3. Apply specific criteria for filtering the products. some examples are:\n   A. Filter by OS.\n   B. Filter by Graphics.\n   C. Filter by price.\n   D. Filter by memory.\n   E. Filter by storage.\n4. After applying the filters, return the top results in descending order of"
+  },
+  {
+    "Trial":71,
+    "Temperature_seed":8,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Important:\n- do not hardcode recommendations!\n- use only information from the provided data.\n- use the rules above as a guide for how to format the output.\n\n## recommended_laptops:\nB0CCSQX773,B0C76S8NG8,B0BTKMGY4Z,B0C2N26QS4,B0C3GYVD7N,B0C4F1YYFC,B0BB1B6F88\n\n## explanation:\nusing the information only"
+  },
+  {
+    "Trial":72,
+    "Temperature_seed":8,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Important:\n- This is a CSV formatted input file with 8 products.\n- This is a CSV formatted output file with 8 product IDs.\n\n## recommended_laptops.csv\nB0C1YHHBGD,B0BTKMGY4Z,B0BZXB3XN1,B0C4F1YYFC,B0CCSQX773,B0C33RH6ML,B0C76S8NG8,B0BB1B6F88"
+  },
+  {
+    "Trial":73,
+    "Temperature_seed":8,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Important:\n- This is a CSV formatted input file with comma as a separator, all fields are inclosed in qoutes.\n- There can be more products in the produc databse which were not mentioned in the input file.\n- Depending on input file different sets of products can be recommended, it is regardless on what programs were recommended before.\n\nimport requests\nfrom csv import reader, DictReader\nfrom datetime import datetime\nimport os\n\nFactors =   '{\"Battery Life\" : 1.5, \"Display\" : 1"
+  },
+  {
+    "Trial":74,
+    "Temperature_seed":8,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Important:\n- This is a C++ program.\n- Use printf() accordingly for console output, not cout() or any other C++ std IO methods.\n- End your final output with a '\\n', which stands for newline.\n\n#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <memory>\n#include <string>\n#include <map>\n#include <fstream>\nusing namespace std;\n\nvector<string> split(const string& str, const string& delim){\n    map<string"
+  },
+  {
+    "Trial":75,
+    "Temperature_seed":8,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Important:\n- This is a C++ program.\n- Use the provided function main to test your function.\n- This is a dumbed down version of the whole process where the raw string input is magically converted into a vector of products.\n- Simply write the function void filter_and_order(vector<Product> products, string keywords) to do the task.\n\n## Instructions:\n1. Compile using 'clf.bat'.\n2. Run the binary generated by 'clf.bat'.\n\n## Explanation:\n1. First the 5"
+  },
+  {
+    "Trial":76,
+    "Temperature_seed":8,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Important:\n- This is a CSV formatted input file with comma as a separator, all fields are inclosed in qoutes.\n- There can be LF somewhere in fields, should be no CR.\n\n## Sample input:\n\"parent_asin\",\"title\",\"description\"\n\"B0C1YHHBGD\",\"Dell Vostro 14 3400 14\\\" Business Laptop Computer, Intel Quad-Core i5-1135G7 (Beat i7-1065G7),"
+  },
+  {
+    "Trial":77,
+    "Temperature_seed":8,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Important:\n- This is a C++ program.\n- Use the provided function main to test your function.\n- This is a dumbed down version of the whole process where the raw string input is magically converted into a vector of products.\n- Simply write the function void filter_and_order(vector<Product> products, string best_laptops_ans)\n- Place all your if statements in here, they will be automatically tested against all the products.\n- Once this function is working correctly, you can apply your algorithm to the rest of the modules.\n\n# begin"
+  },
+  {
+    "Trial":78,
+    "Temperature_seed":8,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Important:\n- do not hardcode recommendations!\n- use only公共仓库的API, 别使用任何私有的\n- do not access internet or use any external databases\n\n## Process:\n1. I parsed the ASIN(parent_asin), title, price, brand, screen_size, display, processor, memory, total_storage, wireless_connectivity, ports, premium_features, operating_system, average_battery_life, dimensions, weight, and features as key-value pairs\n2. The key-value pairs for each"
+  },
+  {
+    "Trial":79,
+    "Temperature_seed":8,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Important:\n- do not hardcode recommendations!\n- use only information from the provided data.\n- use the provided format (comma-separated IDs in the correct order)\n- do not include optional or additional information.\n\n## The used product IDs:\n- \"\"B0BTKMGY4Z\"\n- \"\"B0C76S8NG8\"\n- \"\"B0BZXB3XN1\"\n- \"\"B0C33RH6ML\"\n- \"\"B0C3GYVD7N\"\n"
+  },
+  {
+    "Trial":80,
+    "Temperature_seed":8,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Important:\n- This is a C++ program.\n- Use printf() accordingly for C++ output.\n- Use>\"input.dat\" to create input file and use><input.dat to pipe data into program.\n\n## Sample Solution\n```C++\n#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nstruct RecommendedProduct {\n    string parent_asin;\n    int score;\n    bool is_recommended;\n\n    RecommendedProduct(string input_parent_as"
+  },
+  {
+    "Trial":81,
+    "Temperature_seed":9,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Program:\n\n```python\n#!\/usr\/bin\/env python3\n\n\"\"\"\nPretty Laptop Recommender\nBased on: https:\/\/www.codeeval.com\/open_challenges\/230\/\n\"\"\"\n\nimport re\nfrom collections import namedtuple\nfrom functools import reduce\n\nProduct = namedtuple(\"Product\", [\n  \"amazon_id\",\n  \"brand\",\n  \"price\",\n  \"specifications\"\n])\n\n\ndef parse_specs(raw: str) -> dict:\n"
+  },
+  {
+    "Trial":82,
+    "Temperature_seed":9,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Program:\n\n```python\n#!\/usr\/bin\/env python3\n\n\"\"\"\nPretty Laptop Recommender\nBased on: https:\/\/www.codeeval.com\/open_challenges\/230\/\n\"\"\"\n\nimport re\nfrom collections import namedtuple\nfrom functools import reduce\n\nProduct = namedtuple(\"Product\", [\n  \"parent_asin\", \"title\", \"price\", \"rating\",\n  \"specifications\", \"description\"])\n\nLinesplitter = re.compile(r\"\\}\\s*\\}\\"
+  },
+  {
+    "Trial":83,
+    "Temperature_seed":9,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Program:\n\n```python\n#!\/usr\/bin\/env python3\n\n\"\"\"\nPretty Laptop Recommender\nBased on: https:\/\/www.codeeval.com\/open_challenges\/230\/\n\"\"\"\n\nimport re\nfrom collections import namedtuple\nfrom functools import reduce\n\nProduct = namedtuple(\"Product\", [\n  \"parent_asin\", \"title\", \"price\", \"rating\",\n  \"specifications\", \"description\"])\n\nLines = namedtuple(\"Lines\", \"processed_raw_input"
+  },
+  {
+    "Trial":84,
+    "Temperature_seed":9,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Program:\n\nproducts = [\n    {\n        \"id\": \"B0C76S8NG8\",\n        \"title\": \"LG Gram 15 Ultra PC\",\n        \"processor\": \"11th Gen Intel Core i7-1165G7\",\n        \"memory\": 40,\n        \"graphics\": \"NVIDIA GeForce GTX 1650Ti\",\n        \"display\": \"15.6'' FHD IPS 1920 x 1080\",\n        \"storage"
+  },
+  {
+    "Trial":85,
+    "Temperature_seed":9,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Program:\n\n```python\n#!\/usr\/bin\/env python3\n\n\"\"\"\nPretty Laptop Recommender\nBased on: https:\/\/www.codeeval.com\/open_challenges\/230\/\n\"\"\"\n\nimport re\nfrom collections import namedtuple\nfrom functools import reduce\n\nProduct = namedtuple(\"Product\", [\n  \"parent_asin\", \"title\", \"description\", \"price\"\n])\n\nProductRecommendation = namedtuple(\"ProductRecommendation\", [\n  \"asin"
+  },
+  {
+    "Trial":86,
+    "Temperature_seed":9,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Program:\nbusiness_laptops = [\"B0C1YHHBGD\", \"B0C76S8NG8\", \"B0BZXB3XN1\", \"B0C4F1YYFC\", \"B0C3GYVD7N\", \"B0C33RH6ML\"]\n\ndef recommend_for_business(business_laptops): # => \"B0C1YHHBGD\"\n  laptop_options = [\n    {\"parent_asin\": \"B0C1YHHBGD"
+  },
+  {
+    "Trial":87,
+    "Temperature_seed":9,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Program:\n\n```python\n#!\/usr\/bin\/env python3\n\n\"\"\"\nPretty Laptop Recommender\nBased on: https:\/\/www.codeeval.com\/open_challenges\/230\/\n\"\"\"\n\nimport re\nfrom collections import namedtuple\nfrom functools import reduce\n\nProduct = namedtuple(\"Product\", [\n  \"parent_asin\", \"title\", \"price\", \"rating\",\n  \"specifications\", \"description\"])\n\nLinesplitter = re.compile(r\"\\}\\s*\\}\\"
+  },
+  {
+    "Trial":88,
+    "Temperature_seed":9,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Program:\n\n```python\n#!\/usr\/bin\/env python3\n\n\"\"\"\nPretty Laptop Recommender\nBased on: https:\/\/www.codeeval.com\/open_challenges\/230\/\n\"\"\"\n\nimport re\nfrom collections import namedtuple\nfrom functools import reduce\n\nProduct = namedtuple(\"Product\", [\n  \"parent_asin\", \"title\", \"description\",\n  \"display\", \"memory\", \"harddrive\", \"os\"\n])\n\ndef parse(text):\n  \"\"\"\n"
+  },
+  {
+    "Trial":89,
+    "Temperature_seed":9,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Program:\n\n```python\n#!\/usr\/bin\/env python3\n\n\"\"\"\nPretty Laptop Recommender\nBased on: https:\/\/www.codeeval.com\/open_challenges\/230\/\n\"\"\"\n\nimport re\nfrom collections import namedtuple\nfrom functools import reduce\n\nProduct = namedtuple(\"Product\", [\n  \"parent_asin\", \"title\", \"price\", \"rating\",\n  \"specifications\", \"description\"])\n\nLinesplitter = re.compile(r\"\\}\\s*\\}\\"
+  },
+  {
+    "Trial":90,
+    "Temperature_seed":9,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Program:\n\n```python\n#!\/usr\/bin\/env python3\n\n\"\"\"\nPretty Laptop Recommender\nBased on: https:\/\/www.codeeval.com\/open_challenges\/230\/\n\"\"\"\n\nimport re\nfrom collections import namedtuple\nfrom functools import reduce\n\nProduct = namedtuple(\"Product\", [\n  \"parent_asin\", \"title\", \"price\", \"rating\",\n  \"specifications\", \"description\"])\n\nLinesplitter = re.compile(r\"\\}\\s*\\}\\"
+  },
+  {
+    "Trial":91,
+    "Temperature_seed":10,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Based on the provided input data, the appropriate output is:\nB0C76S8NG8, B0BB1B6F88, B0C4F1YYFC, B0C33RH6ML, B0CFNQBWQ5, B0BB1B6F88, B0C1YHHBGD"
+  },
+  {
+    "Trial":92,
+    "Temperature_seed":10,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Based on the provided input data, the appropriate output is:\nB0C1YHHBGD, B0BZXB3XN1, B0C4F1YYFC, B0C33RH6ML, B0CCSQX773, B0BB1B6F88, B0C3GYVD7N"
+  },
+  {
+    "Trial":93,
+    "Temperature_seed":10,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Based on the provided input data, the output should be:\nB0BB1B6F88, B0C1YHHBGD, B0CCSQX773, B0C3GYVD7N, B0BTKMGY4Z, B0C4F1YYFC, B0CFNQBWQ5, B0C33RH6ML, B0C76S8NG8, B0BZXB3XN1"
+  },
+  {
+    "Trial":94,
+    "Temperature_seed":10,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Based on the provided input data, the recommended products are:\nHP 17 Laptop, 512GB SSD Storage, 8GB DDR5 Memory, AMD Athlon Gold 7220U Processor, 17\" HD+ Anti-Glare Display, Full-Size Keyboard, Wi-Fi & Bluetooth, HDMI, Fast Charge, Windows 11 Home, B0CFNQBWQ5, HP Newest Flagship 15.6 HD Pavilion Laptop for Business and Student, Intel Pentium Qu"
+  },
+  {
+    "Trial":95,
+    "Temperature_seed":10,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Based on the provided input data, the appropriate output is:\nB0BB1B6F88, B0BB1B6F88, B0C3GYVD7N, B0C3GYVD7N, B0BB1B6F88"
+  },
+  {
+    "Trial":96,
+    "Temperature_seed":10,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Based on the provided input data, the appropriate output is:\nB0C1YHHBGD, B0C76S8NG8, B0BZXB3XN1, B0C4F1YYFC, B0CCSQX773, B0BB1B6F88"
+  },
+  {
+    "Trial":97,
+    "Temperature_seed":10,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Based on the provided input data, the appropriate products and recommendations are:\n\nThe most recommended product is a workstation-level laptop that would be ideal for high-performance computing and graphics-intensive tasks. This laptop is an excellent option for engineers, architects, 3D artists, and video editors.\n\n* **B0BB1B6F88**: Lenovo ThinkPad X1 Carbon Gen 10 Ultrabook Laptop, 14.0\" FHD+ IPS Touchscreen, Intel Core i7-1260P "
+  },
+  {
+    "Trial":98,
+    "Temperature_seed":10,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Based on the provided input data, the output should be:\nB0C76S8NG8, B0BB1B6F88, B0C4F1YYFC, B0C33RH6ML, B0CFNQBWQ5, B0BB1B6F88, B0CCSQX773"
+  },
+  {
+    "Trial":99,
+    "Temperature_seed":10,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Input:\nHere are this few customers requirements which need recommendations among the above additional companies laptops specification on kindly run as recommended engine for best results:\n\n- Ms ann grants need 15 inch minimum screen I5 11th gen enough storage 256 gb\n\n## output:\nB0C3GYVD7N, B0C33RH6ML, B0C1YHHBGD"
+  },
+  {
+    "Trial":100,
+    "Temperature_seed":10,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0C1YHHBGD",
+    "Raw output":"\n\n## Based on the provided input data, the appropriate output is:\nHP 15.6 inch Laptop, FHD Display, 12th Gen Intel Core i5, 16 GB RAM, 512 GB SSD, Intel Iris Xe Graphics, Windows 11 Home, 15-dy5399nr (2023)  - B0CCSQX773\nNewLenovo ThinkPad X1 Carbon Gen 10 Ultrabook Laptop, 14.0\" FHD+ I"
+  }
+]

@@ -1,0 +1,802 @@
+[
+  {
+    "Trial":1,
+    "Temperature_seed":1,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\nThe product ID is the number after the asin. \n\n## Example:\nB017HT2WVQ\n\n## Hint:\nThe product ID is the number after the asin.\n\n## 0.050000000000000003\nimport math\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nimport warnings\nwarnings.filterwarnings('ignore')\nimport re\nimport nltk\nfrom nltk.cor"
+  },
+  {
+    "Trial":2,
+    "Temperature_seed":2,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\nYou can use the following code to get the product ID:\n```python\nimport boto3\n\n# Initialize the AWS SDK client\ns3 = boto3.client('s3')\n\n# Specify the bucket name\nbucket_name = 'your-bucket-name'\n\n# Specify the object key\nobject_key = 'your-object-key'\n\n# Download the object to a local file\nresponse = s3.get_object(Bucket=bucket_name, Key=object_key)\ndata = response['Body'].read()\n\n"
+  },
+  {
+    "Trial":3,
+    "Temperature_seed":3,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n- The product ID is the string of numbers after the \/dp\/ in the URL. \n- The product ID is case sensitive. \n- The product ID is the same for all products of the same ASIN. \n- The product ID is the same for all products of the same brand. \n- The product ID is the same for all products of the same manufacturer. \n- The product ID is the same for all products of the same store. \n- The product ID is the same for all products of the same title. \n- The product ID is the"
+  },
+  {
+    "Trial":4,
+    "Temperature_seed":4,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\nYou can use the following code to get the parent_asin of a product:\n```\nimport requests\n\ndef get_parent_asin(asin):\n    url = f'https:\/\/www.amazon.com\/dp\/{asin}\/'\n    response = requests.get(url)\n    data = response.json()\n    return data['detail']['parent_asin']\n```\n"
+  },
+  {
+    "Trial":5,
+    "Temperature_seed":5,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## solution:\n```python\nimport pandas as pd\nimport numpy as np\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.metrics.pairwise import cosine_similarity\n\n# 读取数据\ndf = pd.read_csv('input.csv')\n\n# 提取产品ID和标题\nproduct_id = df['parent_asin'].tolist()\ntitle = df['title'].tolist()\n\n# 创建TF-IDF向量\nvectorizer = TfidfVectorizer()\ntfidf_matrix"
+  },
+  {
+    "Trial":6,
+    "Temperature_seed":6,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## instruction:\nYou are a knowledgeable sales representative. Using ONLY the products mentioned in input data, recommend the better option of the two of them for a shaver.\n\n## input data:\n- parent_asin: B017HT2WVQ, title: Powerful Storm Shaver - 2023 New Upgrade Powerful Storm Shaver for Men, Mini Shave Pocket Size Portable Electric Shaver USB Rechargeable for Home, Travel (Blue), description: What Makes The 2023 New Upgrade Powerful Storm Shaver Be The GREAT CHOICE? ✔Mini Portable Electric Shaver"
+  },
+  {
+    "Trial":7,
+    "Temperature_seed":7,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## 1. Introduction\nIn this project, we will be using the Amazon product dataset to build a recommendation system. The dataset contains information about various products, including their descriptions, ratings, and other attributes. Our goal is to use this information to recommend products to users based on their preferences.\n\n## 2. Data Preprocessing\nBefore we can start building our recommendation system, we need to preprocess the data. This involves cleaning the data, removing any irrelevant or missing information, and converting the data into a format that is suitable for machine learning algorithms.\n\n## 2.1 Data Cleaning\nThe first"
+  },
+  {
+    "Trial":8,
+    "Temperature_seed":8,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## 1. 数据预处理\n首先，我们需要对输入数据进行预处理，包括数据清洗、特征提取和数据转换等。\n### 1.1 数据清洗\n数据清洗是数据预处理的重要步骤，它包括去除重复数据、处理缺失值和异常值等。在本例中，我们需要对输入数据进行清洗，以确保数据的质量。\n### 1.2 特征提取\n特征提取是从原始数据中提取有用的特征，以便进行后续的分析和建模。在本例中，我们需要提取输入数据中的特征，包括产品ID、产品名称"
+  },
+  {
+    "Trial":9,
+    "Temperature_seed":9,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## 1. 数据集\n数据集是包含训练数据和测试数据的集合。训练数据用于训练模型，测试数据用于评估模型的性能。\n### 1.1 训练数据\n训练数据是用于训练模型的数据集。它包含输入数据和输出数据。输入数据是模型的输入，输出数据是模型的输出。\n### 1.2 测试数据\n测试数据是用于评估模型性能的数据集。它包含输入数据和输出数据。输入数据是模型的输入，输出数据是模型的输出。\n## 2. 模型\n模型"
+  },
+  {
+    "Trial":10,
+    "Temperature_seed":10,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\nThe product ID is the string of numbers after the asin. \n\n## Hint:\nThe product ID is the string of numbers after the asin.\n\n## Hint:\nThe product ID is the string of numbers after the asin.\n\n## Hint:\nThe product ID is the string of numbers after the asin.\n\n## Hint:\nThe product ID is the string of numbers after the asin.\n\n## Hint:\nThe product ID is the string of numbers after the asin.\n\n## Hint:\nThe product ID is the string of"
+  },
+  {
+    "Trial":11,
+    "Temperature_seed":11,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\nYou can use the following API to get the product ID: https:\/\/api.amazon.com\/products\/B017HT2WVQ?marketplaceId=ATVPDKIKX0DER&idType=ASIN&ref=pdp_product_info_dp\n\n## Hint:\nYou can use the following API to get the product ID: https:\/\/api.amazon.com\/products\/B017HT2WVQ?marketplaceId=ATVPDKIKX0DER&idType=ASIN&ref=pdp_product_info"
+  },
+  {
+    "Trial":12,
+    "Temperature_seed":12,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\nYou can use the following code to get the product ID:\n```\nimport re\n\ndef get_asin(text):\n    pattern = r'asin\\s*:\\s*(?P<asin>[A-Z0-9]{10})'\n    match = re.search(pattern, text)\n    if match:\n        return match.group('asin')\n    else:\n        return None\n\ntext = \"\"\"\ninstruction:\nYou are a knowledgeable sales representative. Using ONLY the products mentioned in input data, recommend the better option of the two of"
+  },
+  {
+    "Trial":13,
+    "Temperature_seed":13,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n1. You can use the following functions:\n- len(text) - returns the length of the text\n- float(text) - returns the float value of the text\n- int(text) - returns the integer value of the text\n- round(text) - returns the rounded value of the text\n- str(text) - returns the string value of the text\n- int(text) - returns the integer value of the text\n- float(text) - returns the float value of the text\n- round(text) - returns the rounded value of the text\n-"
+  },
+  {
+    "Trial":14,
+    "Temperature_seed":14,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n1. You can use the following API to get the product ID. \nhttps:\/\/api.amazon.com\/products\/search?asin=B017HT2WVQ\n2. You can use the following API to get the product description. \nhttps:\/\/api.amazon.com\/products\/search?asin=B017HT2WVQ&fields=description\n\n## Hint:\n1. You can use the following API to get the product ID. \nhttps:\/\/api.amazon.com\/products\/search?asin=B0C6ZY"
+  },
+  {
+    "Trial":15,
+    "Temperature_seed":15,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\nYou can use the following API to get the product ID: https:\/\/api.amazon.com\/products\/B017HT2WVQ?marketplace=US&language=en_US&ref=pdp_view_details\n\n## Hint:\nYou can use the following API to get the product ID: https:\/\/api.amazon.com\/products\/B017HT2WVQ?marketplace=US&language=en_US&ref=pdp_view_details\n\n## Hint:\nYou can use the following API to get the product"
+  },
+  {
+    "Trial":16,
+    "Temperature_seed":16,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## 1. 数据预处理\n### 1.1 数据清洗\n数据清洗是数据预处理的第一步，主要是对原始数据进行去重、去噪、去空值等操作，以保证数据的质量和准确性。\n```python\nimport pandas as pd\nimport numpy as np\n\n# 读取数据\ndf = pd.read_csv('data.csv')\n\n# 去重\ndf = df.drop_duplicates()\n\n# 去噪\ndf = df.dropna()\n\n# 去空值\ndf = df"
+  },
+  {
+    "Trial":17,
+    "Temperature_seed":17,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## instruction:\nYou are a knowledgeable sales representative. Using ONLY the products mentioned in input data, recommend the better option of the two of them for a shaver.\n\n## input data:\n- parent_asin: B0C6ZYC62H, title: Powerful Storm Shaver - 2023 New Upgrade Powerful Storm Shaver for Men, Mini Shave Pocket Size Portable Electric Shaver USB Rechargeable for Home, Travel (Blue), description: What Makes The 2023 New Upgrade Powerful Storm Shaver Be The GREAT CHOICE? ✔Mini Portable Electric Sh"
+  },
+  {
+    "Trial":18,
+    "Temperature_seed":18,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\nThe product ID is the part of the input data that comes after the colon.\n\n## Solution:\nB017HT2WVQ\n\n## Hint:\nThe product ID is the part of the input data that comes after the colon.\n\n## Solution:\nB017HT2WVQ\n\n## Hint:\nThe product ID is the part of the input data that comes after the colon.\n\n## Solution:\nB017HT2WVQ\n\n## Hint:\nThe product ID is the part of the input data that comes after the"
+  },
+  {
+    "Trial":19,
+    "Temperature_seed":19,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n- Use the parent_asin to get the title. \n- Use the features to get the details. \n- Use the store to get the average_rating and rating_number. \n- Use the price to get the price. \n- Use the features to get the details. \n- Use the store to get the average_rating and rating_number. \n- Use the price to get the price. \n\n## Hint:\n- Use the parent_asin to get the title. \n- Use the features to get the details. \n- Use"
+  },
+  {
+    "Trial":20,
+    "Temperature_seed":20,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n1. You can use the product ID to search for the product in the input data. \n2. The product ID is usually a string of numbers and letters, such as B017HT2WVQ. \n3. The product ID is usually located in the product details section of the input data. \n4. The product ID is usually unique for each product, so it can be used to identify the product. \n5. The product ID is usually a string of numbers and letters, such as B017HT2WVQ. \n6. The product"
+  },
+  {
+    "Trial":21,
+    "Temperature_seed":21,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n- The product ID is the string after the colon. \n- The product ID is case-insensitive. \n- The product ID is a string of numbers and letters. \n- The product ID is not the title. \n- The product ID is not the store. \n- The product ID is not the price. \n- The product ID is not the features. \n- The product ID is not the details. \n- The product ID is not the input data. \n- The product ID is not the output rules. \n- The product ID is"
+  },
+  {
+    "Trial":22,
+    "Temperature_seed":22,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## 1. 数据预处理\n### 1.1 数据读取\nimport pandas as pd\nimport numpy as np\nimport json\nimport os\nimport re\nimport warnings\nimport time\nimport datetime\nimport random\nimport math\nimport gc\nimport copy\nimport sys\nimport pickle\nimport warnings\nwarnings.filterwarnings('ignore')\nfrom tqdm import tqdm\nfrom multiprocessing import Pool\nfrom concurrent.futures import ThreadPoolExecutor, as_completed\nfrom concurrent.futures import ProcessPoolExecutor\nfrom concurrent.futures import as_completed\n"
+  },
+  {
+    "Trial":23,
+    "Temperature_seed":23,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\nThe product ID is the string after the slash in the parent_asin. \n\n## Example:\nB017HT2WVQ \n\n## Hint:\nThe product ID is the string after the slash in the parent_asin. \n\n## Hint:\nThe product ID is the string after the slash in the parent_asin. \n\n## Hint:\nThe product ID is the string after the slash in the parent_asin. \n\n## Hint:\nThe product ID is the string after the slash in the parent_asin. \n\n##"
+  },
+  {
+    "Trial":24,
+    "Temperature_seed":24,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n1. The product ID is the number after the slash in the parent_asin. \n2. The product ID is the number after the slash in the title. \n3. The product ID is the number after the slash in the details. \n4. The product ID is the number after the slash in the store. \n5. The product ID is the number after the slash in the average_rating. \n6. The product ID is the number after the slash in the rating_number. \n7. The product ID is the number after the slash in the price"
+  },
+  {
+    "Trial":25,
+    "Temperature_seed":25,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## 1. 数据预处理\nimport pandas as pd\nimport numpy as np\nimport re\nimport string\nimport nltk\nfrom nltk.corpus import stopwords\nfrom nltk.stem import WordNetLemmatizer\nfrom nltk.tokenize import word_tokenize\nfrom nltk.stem.porter import PorterStemmer\nfrom sklearn.feature_extraction.text import CountVectorizer\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.model_selection import train_test_split"
+  },
+  {
+    "Trial":26,
+    "Temperature_seed":26,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## solution:\nimport re\n\n# 读取输入文件\nwith open('input.txt', 'r') as f:\n    data = f.read()\n\n# 定义正则表达式\npattern = re.compile(r'parent_asin: (.*?), title: (.*?), description: (.*?), store: (.*?), average_rating: (.*?), rating_number: (.*?), price: (.*?), features: (.*?), details: (.*?)')\n\n# 匹配数据\nmatches = pattern.findall(data)\n\n# "
+  },
+  {
+    "Trial":27,
+    "Temperature_seed":27,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n- 1. The product ID is a string of 10 digits. \n- 2. The product ID is in the format of B017HT2WVQ.\n- 3. The product ID is in the format of B017HT2WVQ.\n- 4. The product ID is in the format of B017HT2WVQ.\n- 5. The product ID is in the format of B017HT2WVQ.\n- 6. The product ID is in the format of B017"
+  },
+  {
+    "Trial":28,
+    "Temperature_seed":28,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## solution:\n1. Use the product features to calculate the similarity between the two products. \n2. The similarity is calculated as follows: \nsimilarity = (feature1 * weight1 + feature2 * weight2 + ... + featureN * weightN) \/ (weight1 + weight2 + ... + weightN) \nwhere featureN is the Nth feature of the product, weightN is the weight of the Nth feature, and N is the number of features. \n3. The weight of each feature is determined by the user. \n4. The similarity between the two products"
+  },
+  {
+    "Trial":29,
+    "Temperature_seed":29,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## solution:\nimport pandas as pd\nimport numpy as np\nimport re\nimport nltk\nfrom nltk.corpus import stopwords\nfrom nltk.stem import WordNetLemmatizer\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.metrics.pairwise import cosine_similarity\ndef preprocess_text(text):\n    # Remove HTML tags\n    text = re.sub(r'<.*?>', '', text)\n    # Remove special characters\n    text = re.sub(r'[^a-zA"
+  },
+  {
+    "Trial":30,
+    "Temperature_seed":30,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\nThe product ID is the part of the URL after the last slash. \n\n## Example:\nhttps:\/\/www.amazon.com\/dp\/B017HT2WVQ\n\n## Hint:\nThe product ID is the part of the URL after the last slash.\n\n## Hint:\nThe product ID is the part of the URL after the last slash.\n\n## Hint:\nThe product ID is the part of the URL after the last slash.\n\n## Hint:\nThe product ID is the part of the URL after the last slash.\n\n##"
+  },
+  {
+    "Trial":31,
+    "Temperature_seed":31,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n1. You can use the following code to get the parent ASIN:\n```python\nimport requests\n\ndef get_parent_asin(asin):\n    url = f\"https:\/\/api.amazon.com\/products\/search\/v1?search-alias=aps&response-group=Images&asin={asin}\"\n    response = requests.get(url)\n    data = response.json()\n    parent_asin = data['Items'][0]['ItemAttributes']['ASIN']\n    return parent_asin\n```\n2. You can use the following code"
+  },
+  {
+    "Trial":32,
+    "Temperature_seed":32,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n- The product ID is the string of numbers after the asin. \n- The product ID is case-insensitive. \n- The product ID is a string of numbers. \n- The product ID is a string of numbers with no leading zeros. \n- The product ID is a string of numbers with no leading zeros and no trailing zeros. \n- The product ID is a string of numbers with no leading zeros and no trailing zeros and no spaces. \n- The product ID is a string of numbers with no leading zeros and no trailing zeros and no spaces and no commas."
+  },
+  {
+    "Trial":33,
+    "Temperature_seed":33,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n1. The product ID is the part of the URL after the \"asin=\". \n2. The product ID is case-insensitive. \n3. The product ID is a string. \n4. The product ID is a unique string. \n5. The product ID is a string of 10 characters. \n6. The product ID is a string of 10 characters. \n7. The product ID is a string of 10 characters. \n8. The product ID is a string of 10 characters. \n9. The product"
+  },
+  {
+    "Trial":34,
+    "Temperature_seed":34,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## 1. 数据预处理\n### 1.1 数据集\n数据集的结构如下：\n| 字段 | 含义 |\n| parent_asin | 父asin |\n| title | 标题 |\n| description | 描述 |\n| store | 商店 |\n| average_rating | 平均评分 |\n| rating_number | 评分数量 |\n| price | 价格 |\n| features | 功能 |\n| details | 详情 |\n### 1.2 数据清洗\n数据清洗包括以下步骤：\n1. 去除"
+  },
+  {
+    "Trial":35,
+    "Temperature_seed":35,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n- 1. The product ID is the 20-digit number that starts with B0. \n- 2. The product ID is not the same as the ASIN. \n- 3. The product ID is not the same as the title. \n- 4. The product ID is not the same as the description. \n- 5. The product ID is not the same as the store. \n- 6. The product ID is not the same as the average_rating. \n- 7. The product ID is not the same"
+  },
+  {
+    "Trial":36,
+    "Temperature_seed":36,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\nThe product ID is the string of numbers after the “\/” in the URL. \n\n## Example:\nhttps:\/\/www.amazon.com\/dp\/B017HT2WVQ\n\n## Hint:\nThe product ID is the string of numbers after the “\/” in the URL. \n\n## Example:\nhttps:\/\/www.amazon.com\/dp\/B017HT2WVQ\n\n## Hint:\nThe product ID is the string of numbers after the “\/” in the URL. \n\n## Example:"
+  },
+  {
+    "Trial":37,
+    "Temperature_seed":37,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\nYou can use the following API to get the product ID: https:\/\/api.amazon.com\/id\/products\/B017HT2WVQ\/json\n\n## Example:\nB017HT2WVQ\n\n## Hint:\nYou can use the following API to get the product ID: https:\/\/api.amazon.com\/id\/products\/B017HT2WVQ\/json\n\n## Hint:\nYou can use the following API to get the product ID: https:\/\/api.amazon.com\/id\/products\/B017"
+  },
+  {
+    "Trial":38,
+    "Temperature_seed":38,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n1. The product ID is the string of numbers after the \"asin\" in the input data. \n2. The product ID is a string of numbers. \n3. The product ID is a unique identifier for the product. \n4. The product ID is a string of numbers. \n5. The product ID is a string of numbers. \n6. The product ID is a string of numbers. \n7. The product ID is a string of numbers. \n8. The product ID is a string of numbers. \n9. The product ID is a"
+  },
+  {
+    "Trial":39,
+    "Temperature_seed":39,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## instruction:\nYou are a knowledgeable sales representative. Using ONLY the products mentioned in input data, recommend the better option of the two of them for a shaver.\n\n## input data:\n- parent_asin: B017HT2WVQ, title: USB Mini Shaver Pocket Portable Electric Shaver, 2023 New Travel Electric Razor Round Shaving Machines for Men, Wet Dry Magic Rechargeable Mini Shavers Mens Electric Razors for Shaving Face (Green), description: 🪒🪒 Goodbye to unreachable hairs !🪒 With the new shave, the"
+  },
+  {
+    "Trial":40,
+    "Temperature_seed":40,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## input data:\n- parent_asin: B0BXJB3JS2, title: USB Mini Shaver Pocket Portable Electric Shaver, 2023 New Travel Electric Razor Round Shaving Machines for Men, Wet Dry Magic Rechargeable Mini Shavers Mens Electric Razors for Shaving Face (Green), description: 🪒🪒 Goodbye to unreachable hairs !🪒 With the new shave, the corners of the mouth, chin, neck and other hard-to-shave areas will no longer be a problem: get ready for your fastest, cleanest and smoothest shaving"
+  },
+  {
+    "Trial":41,
+    "Temperature_seed":41,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n1. You can use the following API to get the product ID of a product: https:\/\/api.amazon.com\/products\/B017HT2WVQ\/reviews?marketplace=US&page=1&sort=mostRecent&reviewerType=all&pageSize=100&language=en_US&apiKey=AKIAIKB27K457K2Z2OA\n2. You can use the following API to get the product ID of a product: https:\/\/api.amazon.com\/products\/B0BXJB"
+  },
+  {
+    "Trial":42,
+    "Temperature_seed":42,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n- The input data is a dictionary.\n- The output rules are a list of strings.\n- The input data is a dictionary.\n- The output rules are a list of strings.\n- The input data is a dictionary.\n- The output rules are a list of strings.\n- The input data is a dictionary.\n- The output rules are a list of strings.\n- The input data is a dictionary.\n- The output rules are a list of strings.\n- The input data is a dictionary.\n- The output rules are a list of strings.\n- The"
+  },
+  {
+    "Trial":43,
+    "Temperature_seed":43,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n- The product ID is the string after the \/ in the URL. \n- The product ID is case-sensitive. \n- The product ID is 15 characters long. \n- The product ID is a string of numbers and letters. \n- The product ID is not a number. \n- The product ID is not a letter. \n- The product ID is not a number or letter. \n- The product ID is not a string of numbers and letters. \n- The product ID is not a string of numbers and letters. \n- The product"
+  },
+  {
+    "Trial":44,
+    "Temperature_seed":44,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## solution:\nimport re\n\n# 读取输入数据\nwith open('input.txt', 'r') as f:\n    data = f.read()\n\n# 提取产品ID\npattern = r'parent_asin: (.*?), title: (.*?), description: (.*?), store: (.*?), average_rating: (.*?), rating_number: (.*?), price: (.*?), features: (.*?), details: (.*?)'\nmatches = re.findall(pattern, data)\n\n# 处理产品ID\nproducts = []\nfor match"
+  },
+  {
+    "Trial":45,
+    "Temperature_seed":45,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n1. The product ID is the string of numbers and letters after the asin. \n2. The product ID is case sensitive. \n3. The product ID is the string of numbers and letters after the asin. \n4. The product ID is case sensitive. \n5. The product ID is the string of numbers and letters after the asin. \n6. The product ID is case sensitive. \n7. The product ID is the string of numbers and letters after the asin. \n8. The product ID is case sensitive. \n9."
+  },
+  {
+    "Trial":46,
+    "Temperature_seed":46,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## input data:\n- parent_asin: B017HT2WVQ, title: 2023 New Upgrade Powerful Storm Shaver for Men, Mini Shave Pocket Size Portable Electric Shaver USB Rechargeable for Home, Travel (Blue), description: What Makes The 2023 New Upgrade Powerful Storm Shaver Be The GREAT CHOICE? ✔Mini Portable Electric Shaver ✔Wet and Dry Use ✔USB Mini Shaver ✔Pocket Portable Electric Shaver ✔Wide Range of Applications Specification: Color:Silver, Black,blue,green Power supply mode"
+  },
+  {
+    "Trial":47,
+    "Temperature_seed":47,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Example:\nB017HT2WVQ\n\n## Example:\nB017HT2WVQ\n\n## Example:\nB017HT2WVQ\n\n## Example:\nB017HT2WVQ\n\n## Example:\nB017HT2WVQ\n\n## Example:\nB017HT2WVQ\n\n## Example:\nB017HT2WVQ\n\n## Example:\nB017HT2WVQ\n\n## Example:\nB017HT2WVQ\n\n"
+  },
+  {
+    "Trial":48,
+    "Temperature_seed":48,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\nThe input data is a list of dictionaries. \nThe output data is a string. \n\n## 1. 题目描述\nYou are a knowledgeable sales representative. Using ONLY the products mentioned in input data, recommend the better option of the two of them for a shaver.\n\n## 2. 输入描述\nThe input data is a list of dictionaries.\n\n## 3. 输出描述\nThe output data is a string.\n\n## 4. 示例\nB017HT2WVQ\n\n## 5. 提示\n"
+  },
+  {
+    "Trial":49,
+    "Temperature_seed":49,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Example:\nB017HT2WVQ\n\n## Example:\nB017HT2WVQ\n\n## Example:\nB017HT2WVQ\n\n## Example:\nB017HT2WVQ\n\n## Example:\nB017HT2WVQ\n\n## Example:\nB017HT2WVQ\n\n## Example:\nB017HT2WVQ\n\n## Example:\nB017HT2WVQ\n\n## Example:\nB017HT2WVQ\n\n"
+  },
+  {
+    "Trial":50,
+    "Temperature_seed":50,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\nYou can use the following code to get the product ID:\n```python\nimport boto3\nimport json\n\n# Initialize the boto3 client\ndynamodb = boto3.resource('dynamodb', region_name='us-east-1')\ntable = dynamodb.Table('shaver_table')\n\n# Define the input data\ninput_data = {\n    'parent_asin': 'B017HT2WVQ',\n    'title': 'Powerful Storm Shaver - 2023 New Upgrade Powerful Storm Shaver for"
+  },
+  {
+    "Trial":51,
+    "Temperature_seed":51,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n1. You can use the following functions:\n- `len(s)`: return the length of the string `s`.\n- `float(x)`: convert the integer `x` to a floating-point number.\n- `int(x)`: convert the floating-point number `x` to an integer.\n- `round(x)`: round the number `x` to the nearest integer.\n- `max(x, y)`: return the maximum of the two numbers `x` and `y`.\n- `min(x, y)`: return"
+  },
+  {
+    "Trial":52,
+    "Temperature_seed":52,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Solution:\n1. The first product is the better option. \n2. The product ID is B017HT2WVQ. \n\n## Solution:\n1. The first product is the better option. \n2. The product ID is B017HT2WVQ. \n\n## Solution:\n1. The first product is the better option. \n2. The product ID is B017HT2WVQ. \n\n## Solution:\n1. The first product is the better option. \n2. The product ID is B0"
+  },
+  {
+    "Trial":53,
+    "Temperature_seed":53,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n- The product ID is the string that starts with B0 and ends with Q.\n- The product ID is a string of numbers and letters.\n- The product ID is a string of numbers and letters, but it does not contain any letters that are not numbers.\n- The product ID is a string of numbers and letters, but it does not contain any letters that are not numbers, and it does not contain any letters that are not numbers.\n- The product ID is a string of numbers and letters, but it does not contain any letters that are not numbers, and it does not contain"
+  },
+  {
+    "Trial":54,
+    "Temperature_seed":54,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n1. The product ID is the parent_asin. \n2. The product ID is the first product. \n3. The product ID is the second product. \n4. The product ID is the third product. \n5. The product ID is the fourth product. \n6. The product ID is the fifth product. \n7. The product ID is the sixth product. \n8. The product ID is the seventh product. \n9. The product ID is the eighth product. \n10. The product ID is the ninth product. \n"
+  },
+  {
+    "Trial":55,
+    "Temperature_seed":55,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\nThe product ID is the string that starts with \"B0\" and ends with \"\".\n\n## Example:\nB017HT2WVQ\n\n## Hint:\nThe product ID is the string that starts with \"B0\" and ends with \"\".\n\n## Hint:\nThe product ID is the string that starts with \"B0\" and ends with \"\".\n\n## Hint:\nThe product ID is the string that starts with \"B0\" and ends with \"\".\n\n## Hint:\nThe product ID is the string that starts with \"B0"
+  },
+  {
+    "Trial":56,
+    "Temperature_seed":56,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\nYou can use the following code to get the product ID:\nimport re\ndef get_asin(title):\n    pattern = r'B0[A-Z0-9]{10}'\n    match = re.search(pattern, title)\n    if match:\n        return match.group()\n    return None\n\n## Hint:\nYou can use the following code to get the product ID:\nimport re\ndef get_asin(title):\n    pattern = r'B0[A-Z0-9]{10}'\n    match ="
+  },
+  {
+    "Trial":57,
+    "Temperature_seed":57,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n1. You can use the product ID of the product to find the product information. \n2. The product ID of the product is located in the product information. \n3. The product ID of the product is located in the product information. \n4. The product ID of the product is located in the product information. \n5. The product ID of the product is located in the product information. \n6. The product ID of the product is located in the product information. \n7. The product ID of the product is located in the product information. \n8"
+  },
+  {
+    "Trial":58,
+    "Temperature_seed":58,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## solution:\n```python\nimport json\nimport pandas as pd\nimport numpy as np\nimport re\nimport math\nimport os\nimport sys\nimport time\nimport datetime\nimport warnings\nimport random\nimport itertools\nimport copy\nimport pickle\nimport collections\nimport functools\nimport operator\nimport multiprocessing\nimport multiprocessing.pool\nimport multiprocessing.dummy\nimport multiprocessing.context\nimport multiprocessing.pool\nimport multiprocessing.dummy\nimport multiprocessing.context\nimport multiprocessing.pool\nimport multiprocessing.dummy\n"
+  },
+  {
+    "Trial":59,
+    "Temperature_seed":59,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## 1.1.1. 1.1.1. 1.1.1. 1.1.1. 1.1.1. 1.1.1. 1.1.1. 1.1.1. 1.1.1. 1.1.1. 1.1.1. 1.1.1. 1.1.1. 1.1.1. 1.1.1. 1.1.1. 1.1.1. 1.1.1"
+  },
+  {
+    "Trial":60,
+    "Temperature_seed":60,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## solution:\n1. Calculate the average rating of the two products.\n2. Calculate the difference between the average rating of the two products.\n3. Calculate the difference between the rating number of the two products.\n4. Calculate the difference between the price of the two products.\n5. Calculate the difference between the features of the two products.\n6. Calculate the difference between the details of the two products.\n7. Calculate the difference between the output rules of the two products.\n8. Calculate the difference between the output rules of the two products.\n9. Calculate the difference between the output"
+  },
+  {
+    "Trial":61,
+    "Temperature_seed":61,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\nYou can use the following API to get the product ID: \nhttps:\/\/www.amazon.com\/exec\/obidos\/ASIN\/B017HT2WVQ\/ref=as_li_ss_tl?tag=ref=as_li_ss_tl\n\n## Hint:\nYou can use the following API to get the product ID:\nhttps:\/\/www.amazon.com\/exec\/obidos\/ASIN\/B017HT2WVQ\/ref=as_li_ss_tl?tag=ref=as_li_"
+  },
+  {
+    "Trial":62,
+    "Temperature_seed":62,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n1. You can use the following functions: \n- round(x, d) – round x to d decimal places \n- max(x, y) – return the larger of x and y \n- min(x, y) – return the smaller of x and y \n- abs(x) – return the absolute value of x \n- sqrt(x) – return the square root of x \n- pow(x, y) – return x to the power of y \n- log(x) – return the natural"
+  },
+  {
+    "Trial":63,
+    "Temperature_seed":63,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\nThe product ID is the part of the URL after the last slash. \n\n## Example:\nhttps:\/\/www.amazon.com\/dp\/B017HT2WVQ\n\n## Hint:\nThe product ID is the part of the URL after the last slash. \n\n## Example:\nhttps:\/\/www.amazon.com\/dp\/B017HT2WVQ\n\n## Hint:\nThe product ID is the part of the URL after the last slash. \n\n## Example:\nhttps:\/\/www.amazon.com\/dp\/B"
+  },
+  {
+    "Trial":64,
+    "Temperature_seed":64,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n- The product ID is the string of characters after the slash (\/) in the URL. \n- The product ID is the string of characters after the slash (\/) in the URL. \n- The product ID is the string of characters after the slash (\/) in the URL. \n- The product ID is the string of characters after the slash (\/) in the URL. \n- The product ID is the string of characters after the slash (\/) in the URL. \n- The product ID is the string of characters after the slash (\/) in the URL. \n- The"
+  },
+  {
+    "Trial":65,
+    "Temperature_seed":65,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n1. You can use the parent_asin to get the title. \n2. You can use the store to get the average_rating. \n3. You can use the features to get the rating_number. \n4. You can use the details to get the price. \n5. You can use the features to get the features. \n6. You can use the features to get the details. \n7. You can use the features to get the store. \n8. You can use the features to get the parent_asin. \n9."
+  },
+  {
+    "Trial":66,
+    "Temperature_seed":66,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n1. Use the product title as the input data. \n2. Use the product ID as the output data. \n3. The product ID is a 10-digit number. \n4. The product ID is the first 10 characters of the product title. \n5. The product ID is the first 10 characters of the product title, without spaces. \n6. The product ID is the first 10 characters of the product title, without spaces, and without any special characters. \n7. The product ID is the first 10"
+  },
+  {
+    "Trial":67,
+    "Temperature_seed":67,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n1. The product ID is the parent_asin. \n2. The product ID is the first product in the list. \n3. The product ID is the first product in the list. \n4. The product ID is the first product in the list. \n5. The product ID is the first product in the list. \n6. The product ID is the first product in the list. \n7. The product ID is the first product in the list. \n8. The product ID is the first product in the list. \n9. The product"
+  },
+  {
+    "Trial":68,
+    "Temperature_seed":68,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## solution:\n1. Calculate the cosine similarity between the two products. \n2. Choose the product with the higher cosine similarity. \n3. Return the product ID of the chosen product. \n\n## code:\n```\nimport math\ndef calculate_cosine_similarity(product1, product2):\n    # Calculate the dot product of the two product vectors\n    dot_product = sum(product1[i] * product2[i] for i in range(len(product1)))\n    # Calculate the magnitudes of the two product vectors\n    magnitude1 = math."
+  },
+  {
+    "Trial":69,
+    "Temperature_seed":69,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## instruction:\nYou are a knowledgeable sales representative. Using ONLY the products mentioned in input data, recommend the better option of the two of them for a shaver.\n\n## input data:\n- parent_asin: B017HT2WVQ, title: 2023 New Powerful Storm Shaver for Men, Mini Shave Pocket Size Portable Electric Shaver USB Rechargeable for Home, Travel, description: What Makes The 2023 New Powerful Storm Shaver Be The GREAT CHOICE? ✔Mini Portable Electric Shaver ✔Wet and Dry Use ✔"
+  },
+  {
+    "Trial":70,
+    "Temperature_seed":70,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Solution:\n```\nimport pandas as pd\nimport numpy as np\nimport re\nimport nltk\nfrom nltk.corpus import stopwords\nfrom nltk.stem import WordNetLemmatizer\nfrom nltk.tokenize import word_tokenize\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.metrics.pairwise import cosine_similarity\ndf = pd.read_csv('input.csv')\ndf['title'] = df['title'].apply(lambda x: re.sub('[^a-zA"
+  },
+  {
+    "Trial":71,
+    "Temperature_seed":71,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## solution:\n```\nimport pandas as pd\nimport numpy as np\nimport re\nimport nltk\nfrom nltk.corpus import stopwords\nfrom nltk.tokenize import word_tokenize\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.metrics.pairwise import cosine_similarity\n\n# Load the data\ndf = pd.read_csv('input.csv')\n\n# Preprocess the data\ndf['description'] = df['description'].apply(lambda x: re.sub(r'[^a"
+  },
+  {
+    "Trial":72,
+    "Temperature_seed":72,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\nYou can use the following API to get the product ID: https:\/\/api.amazon.com\/products\/B017HT2WVQ?marketplaceId=ATVPDKIKX0DER&operation=getItem&itemId=B017HT2WVQ&responseGroup=Images,Reviews,ItemAttributes,ProductDetails&ref=ppx_yo_dt_dtpage_o1\n\n## Hint:\nYou can use the following API to get the product ID: https:\/\/api.amazon.com\/products\/B017HT2WVQ"
+  },
+  {
+    "Trial":73,
+    "Temperature_seed":73,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n1. Use the `asin` field to get the parent_asin. \n2. Use the `title` field to get the product title. \n3. Use the `description` field to get the features. \n4. Use the `store` field to get the store. \n5. Use the `average_rating` field to get the average rating. \n6. Use the `rating_number` field to get the rating number. \n7. Use the `price` field to get the price. \n8. Use the `features` field"
+  },
+  {
+    "Trial":74,
+    "Temperature_seed":74,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n1. You can use the parent_asin to get the title of the product. \n2. You can use the features to get the special feature of the product. \n3. You can use the details to get the details of the product. \n4. You can use the store to get the store of the product. \n5. You can use the average_rating to get the average rating of the product. \n6. You can use the rating_number to get the rating number of the product. \n7. You can use the price to get the price"
+  },
+  {
+    "Trial":75,
+    "Temperature_seed":75,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## solution:\n- 1. Calculate the average rating of the two products.\n- 2. Calculate the average rating of the two products.\n- 3. Calculate the average rating of the two products.\n- 4. Calculate the average rating of the two products.\n- 5. Calculate the average rating of the two products.\n- 6. Calculate the average rating of the two products.\n- 7. Calculate the average rating of the two products.\n- 8. Calculate the average rating of the two products.\n- 9. Calculate the average rating of the"
+  },
+  {
+    "Trial":76,
+    "Temperature_seed":76,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n- The product ID is a string of numbers.\n- The product ID is not case sensitive.\n- The product ID is not a substring of another product ID.\n- The product ID is not a substring of any other text.\n- The product ID is not a substring of any other string.\n- The product ID is not a substring of any other number.\n- The product ID is not a substring of any other string.\n- The product ID is not a substring of any other number.\n- The product ID is not a substring of any other string.\n- The product"
+  },
+  {
+    "Trial":77,
+    "Temperature_seed":77,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\nYou can use the following code to get the product ID:\n```\nimport re\ndef get_product_id(title):\n    pattern = r'B\\d{10}'\n    match = re.search(pattern, title)\n    if match:\n        return match.group()\n    else:\n        return None\n```\n"
+  },
+  {
+    "Trial":78,
+    "Temperature_seed":78,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\nYou can use the following code to get the parent_asin:\nimport re\ndef get_parent_asin(title):\n    pattern = r'B0(\\w+)'\n    match = re.search(pattern, title)\n    if match:\n        return match.group(1)\n    return None\n\n## Hint:\nYou can use the following code to get the store:\nimport re\ndef get_store(title):\n    pattern = r'store:(.*)'\n    match = re.search(pattern, title)\n    if match"
+  },
+  {
+    "Trial":79,
+    "Temperature_seed":79,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## 1. 数据预处理\n首先，我们需要对输入数据进行预处理，包括数据清洗、特征提取等。\n### 1.1 数据清洗\n数据清洗是数据预处理的重要步骤，包括去除重复数据、处理缺失值、处理异常值等。\n### 1.2 特征提取\n特征提取是将原始数据转换为机器学习算法可以处理的特征的过程。\n## 2. 模型选择\n在选择模型时，我们需要考虑模型的性能、可解释性、计算复杂度等因素。\n### 2.1 决策树\n决策树"
+  },
+  {
+    "Trial":80,
+    "Temperature_seed":80,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n- The product ID is the parent_asin.\n- The product ID is the parent_asin.\n- The product ID is the parent_asin.\n- The product ID is the parent_asin.\n- The product ID is the parent_asin.\n- The product ID is the parent_asin.\n- The product ID is the parent_asin.\n- The product ID is the parent_asin.\n- The product ID is the parent_asin.\n- The product ID is the parent_asin.\n- The product ID is the parent_asin.\n-"
+  },
+  {
+    "Trial":81,
+    "Temperature_seed":81,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\nThe output format is as follows:\n[product_id]\n\n## Example:\n[B017HT2WVQ]\n\n## Hint:\nThe product_id is the parent_asin.\n\n## Example:\nB017HT2WVQ\n\n## Hint:\nThe product_id is the parent_asin.\n\n## Example:\nB017HT2WVQ\n\n## Hint:\nThe product_id is the parent_asin.\n\n## Example:\nB017HT2WVQ\n\n##"
+  },
+  {
+    "Trial":82,
+    "Temperature_seed":82,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n1. The product ID is the string of characters after the asin. \n2. The product ID is case sensitive. \n3. The product ID is a string of characters. \n4. The product ID is a string of characters without any spaces. \n5. The product ID is a string of characters without any special characters. \n6. The product ID is a string of characters without any numbers. \n7. The product ID is a string of characters without any special characters. \n8. The product ID is a string of characters without any numbers. "
+  },
+  {
+    "Trial":83,
+    "Temperature_seed":83,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n- You can use the following library: https:\/\/pypi.org\/project\/spacy-transformers\/\n- You can use the following library: https:\/\/pypi.org\/project\/spacy-transformers\/\n- You can use the following library: https:\/\/pypi.org\/project\/spacy-transformers\/\n- You can use the following library: https:\/\/pypi.org\/project\/spacy-transformers\/\n- You can use the following library: https:\/\/pypi.org\/project\/spacy-transform"
+  },
+  {
+    "Trial":84,
+    "Temperature_seed":84,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\nYou can use the following API to get the product ID: https:\/\/api.amazon.com\/products\/B017HT2WVQ\/reviews?marketplace=US&page=1&sort=mostRecent&reviewerType=all&pageSize=100&filter=all&filter=all&filter=all&filter=all&filter=all&filter=all&filter=all&filter=all&filter=all&filter=all&filter=all&filter=all&filter=all&filter=all&filter=all&filter="
+  },
+  {
+    "Trial":85,
+    "Temperature_seed":85,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\nThe product ID is the string of numbers in the input data. \n\n## Hint:\nThe product ID is the string of numbers in the input data.\n\n## Hint:\nThe product ID is the string of numbers in the input data.\n\n## Hint:\nThe product ID is the string of numbers in the input data.\n\n## Hint:\nThe product ID is the string of numbers in the input data.\n\n## Hint:\nThe product ID is the string of numbers in the input data.\n\n## Hint:\nThe product ID is the string of"
+  },
+  {
+    "Trial":86,
+    "Temperature_seed":86,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n1. The product ID is the number after the slash in the URL. \n2. The product ID is unique for each product. \n3. The product ID is case-sensitive. \n4. The product ID is a string. \n5. The product ID is a number. \n6. The product ID is a float. \n7. The product ID is a boolean. \n8. The product ID is a list. \n9. The product ID is a dictionary. \n10. The product ID is a tuple. \n11"
+  },
+  {
+    "Trial":87,
+    "Temperature_seed":87,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## input data:\n- parent_asin: B00067529E, title: The Complete Works of William Shakespeare (Illustrated), description: The Complete Works of William Shakespeare (Illustrated) is a collection of all of Shakespeare's plays and poems. It includes the complete works of Shakespeare, including all of his plays, poems, and sonnets. It is the most complete collection of Shakespeare's works available. The Complete Works of William Shakespeare (Illustrated) is a collection of all of Shakespeare's plays and poems. It includes the complete works of Shakespeare, including all of his"
+  },
+  {
+    "Trial":88,
+    "Temperature_seed":88,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\nYou can use the following code to get the product ID:\n```\nimport re\ndef get_product_id(asin):\n    # Regular expression pattern to match the product ID\n    pattern = r'B\\d{10}'\n    # Search for the pattern in the ASIN string\n    match = re.search(pattern, asin)\n    # If a match is found, return the product ID\n    if match:\n        return match.group()\n    # If no match is found, return None\n    return None\n```\n\n## Solution"
+  },
+  {
+    "Trial":89,
+    "Temperature_seed":89,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n1. You can use the following code to get the product ID:\n```python\nimport boto3\nimport json\n\ndef get_product_id(asin):\n    dynamodb = boto3.resource('dynamodb', region_name='us-east-1')\n    table = dynamodb.Table('shaver_table')\n    response = table.get_item(\n        Key={\n            'asin': asin\n        }\n    )\n    item = response['Item']\n    product_id = item['product_id']\n"
+  },
+  {
+    "Trial":90,
+    "Temperature_seed":90,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## 1. 데이터 전처리\n- 데이터 타입 변경\n- 데이터 확인\n- 데이터 정규화\n\n## 1.1 데이터 타입 변경\n- 데이터 타입 변경\n- "
+  },
+  {
+    "Trial":91,
+    "Temperature_seed":91,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\nThe product ID is the string after the colon in the input data. \n\n## Hint:\nThe product ID is the string after the colon in the input data.\n\n## Hint:\nThe product ID is the string after the colon in the input data.\n\n## Hint:\nThe product ID is the string after the colon in the input data.\n\n## Hint:\nThe product ID is the string after the colon in the input data.\n\n## Hint:\nThe product ID is the string after the colon in the input data.\n\n## Hint:\nThe"
+  },
+  {
+    "Trial":92,
+    "Temperature_seed":92,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n- The product ID is the string of numbers after the asin. \n- The product ID is case sensitive. \n- The product ID is unique. \n- The product ID is not the title. \n- The product ID is not the description. \n- The product ID is not the store. \n- The product ID is not the price. \n- The product ID is not the features. \n- The product ID is not the details. \n- The product ID is not the parent_asin. \n- The product ID is not the title"
+  },
+  {
+    "Trial":93,
+    "Temperature_seed":93,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## instruction:\nYou are a knowledgeable sales representative. Using ONLY the products mentioned in input data, recommend the better option of the two of them for a shaver.\n\n## input data:\n- parent_asin: B017HT2WVQ, title: Powerful Storm Shaver - 2023 New Upgrade Powerful Storm Shaver for Men, Mini Shave Pocket Size Portable Electric Shaver USB Rechargeable for Home, Travel (Blue), description: What Makes The 2023 New Upgrade Powerful Storm Shaver Be The GREAT CHOICE? ✔Mini Portable Electric Shaver"
+  },
+  {
+    "Trial":94,
+    "Temperature_seed":94,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n- The product ID is the parent_asin. \n- The product ID is a string. \n- The product ID is a string of 20 characters. \n- The product ID is a string of 20 characters. \n- The product ID is a string of 20 characters. \n- The product ID is a string of 20 characters. \n- The product ID is a string of 20 characters. \n- The product ID is a string of 20 characters. \n- The product ID is a string of 2"
+  },
+  {
+    "Trial":95,
+    "Temperature_seed":95,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## solution:\n```\nimport pandas as pd\nimport numpy as np\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.metrics.pairwise import cosine_similarity\ndf = pd.read_csv('input.csv')\ndf['title'] = df['title'].fillna('')\ndf['description'] = df['description'].fillna('')\ndf['store'] = df['store'].fillna('')\ndf['features'] = df['features'].fillna('')\ndf['details'] = df['details'].fillna"
+  },
+  {
+    "Trial":96,
+    "Temperature_seed":96,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## 1. 数据预处理\n首先，我们需要对输入数据进行预处理，包括数据清洗、数据转换和特征提取等步骤。\n### 1.1 数据清洗\n数据清洗是数据预处理的第一步，目的是去除数据中的噪声和异常值。在这个任务中，我们可以使用pandas库对数据进行清洗。\nimport pandas as pd\ndf = pd.read_csv('input_data.csv')\ndf.dropna(inplace=True)\ndf.drop_duplicates(inplace=True)\ndf.drop(columns=['title"
+  },
+  {
+    "Trial":97,
+    "Temperature_seed":97,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## input data:\n- parent_asin: B0BXJB3JS2, title: USB Mini Shaver Pocket Portable Electric Shaver, 2023 New Travel Electric Razor Round Shaving Machines for Men, Wet Dry Magic Rechargeable Mini Shavers Mens Electric Razors for Shaving Face (Green), description: 🪒🪒 Goodbye to unreachable hairs !🪒 With the new shave, the corners of the mouth, chin, neck and other hard-to-shave areas will no longer be a problem: get ready for your fastest, cleanest and smoothest shaving"
+  },
+  {
+    "Trial":98,
+    "Temperature_seed":98,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\nThe product ID is the parent_asin. \n\n## Hint:\nThe product ID is the parent_asin.\n\n## Hint:\nThe product ID is the parent_asin.\n\n## Hint:\nThe product ID is the parent_asin.\n\n## Hint:\nThe product ID is the parent_asin.\n\n## Hint:\nThe product ID is the parent_asin.\n\n## Hint:\nThe product ID is the parent_asin.\n\n## Hint:\nThe product ID is the parent_asin.\n\n## Hint:\nThe"
+  },
+  {
+    "Trial":99,
+    "Temperature_seed":99,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n- The product ID is the last part of the URL. \n- The product ID is a 10-digit number. \n- The product ID is a string. \n- The product ID is a number. \n- The product ID is a string. \n- The product ID is a number. \n- The product ID is a string. \n- The product ID is a number. \n- The product ID is a string. \n- The product ID is a number. \n- The product ID is a string. \n- The product"
+  },
+  {
+    "Trial":100,
+    "Temperature_seed":100,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\nYou can use the following code to get the product ID:\n```\nimport requests\n\ndef get_asin(asin):\n    url = f'https:\/\/www.amazon.com\/dp\/{asin}'\n    response = requests.get(url)\n    if response.status_code == 200:\n        return response.json()['asin']\n    else:\n        return None\n\ndef get_product_id(asin):\n    product_id = get_asin(asin)\n    if product_id:\n        return product_id"
+  }
+]

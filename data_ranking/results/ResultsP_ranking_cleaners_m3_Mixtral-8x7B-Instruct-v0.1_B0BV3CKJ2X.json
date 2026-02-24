@@ -1,0 +1,702 @@
+[
+  {
+    "Trial":1,
+    "Temperature_seed":1,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## algorithm\n1. filter out the products above by the keyword \"cleaner\", and filter by the keyword set: ['bubble cleaner foam','powerful']\n2. then sort by 3 features: \"(If applicable)\", 'price: cheap to expensive', and translated reviews: 'review_summary_translated'\n[\n(parent_asin,\ntitle,\ndescription,\nquality_marks,\nkeywords_of_filter_1_set,\nreview_summary_translated,\naverage_price_sort,\nlocation),\n...\n]\n3. function"
+  },
+  {
+    "Trial":2,
+    "Temperature_seed":1,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## algorithm\n1. filter out the bathroom and kitchen cleaning related items.\n2. filter out the low quantity cleaning solution, but high range cleaning solution.\n3. filter out the cleaning kit, foam cleaner.\n\n## answer\nB0L11C translated ID: Lysol Power Foam Bathroom Cleaner Aerosol Can, 24 Oz (Pack of 3), B0BC4FLSKD translated ID: Bar Keepers Friend Powder Cleanser & Polish 12 Oz (Pack of 2)"
+  },
+  {
+    "Trial":3,
+    "Temperature_seed":1,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## algorithm\n1. filter out the undesired product with **parent_asin** === \"B0C6F2SNM8\".\n   * because it's Foam Rust Remover Kitchen All-Purpose Cleaning Powder, Multi-Purpose Foam Cleaner Rust Remover, Soak to Clean Greasy Dirt (1 PCS) 1.0 Fl Oz, we think it's not qualified for best options for cleaners.\n2. sort the products with their **title**.\n * by using the `sort()` function of function"
+  },
+  {
+    "Trial":4,
+    "Temperature_seed":1,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## algorithm\n1. filter out the undesired parent_asin\n2. filter out the not ALL_PURPOSE\n3. filter out the not SPRAY\n4. filter out the capacity <= 30\n5. filter out the brand NOT in Jonissi, North Moon, KCRPM\n6. sort with the most positive review\n7. then sort with most expensive.\n\n\n## requirement\n1. Include capacity <= 100 into sort\n2. sort with the most positive seller (not reviewer)\n3. Sort with the brand of North"
+  },
+  {
+    "Trial":5,
+    "Temperature_seed":1,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## algorithm\n1. filter out the undesired product with **none** values in quality marks attribute;\n\nThe algorithm observes that all the products are multifunctional and have no preferred usage as they are all-purpose cleaners. In order to identify the best options, the algorithm must apply a weighting mechanism which considers widely-accepted rating standards such as **Cleaning capability: 40%** , **Usability: 30%**, **Quality: 20%** and **Price\/Volume: 10%**. By comparing the given input data against these"
+  },
+  {
+    "Trial":6,
+    "Temperature_seed":1,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## algorithm\n1. filter out the products above by the keyword \"cleaner\", and filter by quality_mark is not null if it has any.\n2. rank the products by the number of quality_marks.If two Products have the same number of quality_marks, then order by parent_asin.\n3. return the parent_asin in a comma delimited output.\n\n## python\n```python\ndef cleaner_recommender(products=[]):\n\tcleaners = []\n\tfor product in products:\n\t\tif \"cleaner\" in"
+  },
+  {
+    "Trial":7,
+    "Temperature_seed":1,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## algorithm\n1. filter out the undesired parent_asin\n2. filter out the not ALL_PURPOSE\n3. filter out the softness (it's useless for heavy stain; should be nice for the backyard)\n4. sort by capacity\n5. convert it to string, separate them by comma and add seconds filter to it if need be\n\n\n## rules\nall_purpose_only = ['B0BX345B3C', 'B0BV3CKJ2X', 'B0BVTQPHP7', '"
+  },
+  {
+    "Trial":8,
+    "Temperature_seed":1,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## algorithm\n1. filter out the undesired parent_asin\n2. filter out the not ALL_PURPOSE\n3. filter out the not SPRAY\n4. filter out the capacity <= 30\n5. filter out the brand == translated KCRPM\n6. return parent_asin[0], parent_asin[1]\n\n## output:\nB0C6F2SNM8, B0BX345B3C"
+  },
+  {
+    "Trial":9,
+    "Temperature_seed":1,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## algorithm\n1. filter out the products above by the keyword \"cleaner\", and filter by the keyword set: ['bathroom', 'stoic', 'so']\n2. sort by qualitymarks; sort by description [start_with keywords: \"applied in\", \"recommended for\", \"removes\", \"specially,\" \"especially good for cleaning\"], if qualitymarks is None\n3. return first n products by score: calculate score by sum of length of title, description\n\n## code\n\n```python\n#%%\nimport re\n\nproducts = [\n    {\"parent"
+  },
+  {
+    "Trial":10,
+    "Temperature_seed":1,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## algorithm\n1. filter out the undesired product with **none** quality mark\n2. check if cleaning solution is spray bottle and liquid\n3. check if cleaning solution is powder and sparkling clean; should be nice touch for backsplash\n4. sort translated properties: brand, size, volume, weight, description[0], description[1], description[2], productName, cleaning_type\n5. products without description or name will be second recommended\n6. sort by **recommendation score**, which is calculated based on rules * a. recommended for the type of cleaner:"
+  },
+  {
+    "Trial":11,
+    "Temperature_seed":2,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## input:\n parent_asin: B0C39V6NTK, title: Kandla Industries Steel Designer Mop, 12 Inch Width, Round Handle, Stainless Steel Material, 45 Degree Sweeping Slanted Head, Stain Remover, ..., description: No description provided.\n parent_asin: B07S5L1GR2, title: MyCleaning Products Toilet Bowl Brush with Stainless Steel Handle + Storage Caddy, Silicone Bristle Bristles - Large Head, Cadd"
+  },
+  {
+    "Trial":12,
+    "Temperature_seed":2,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## input:\na non-empty list of objects, each object containing a 'parent_asin'and the following fields: 'title', 'description', 'quality_marks' (Strings), as well as a nested structure 'specifications' with keys 'materials', 'size', and 'packaging' (optional, can be empty)\n\n## output:\na string of cleaned and sorted parent asin-s, separated by a comma"
+  },
+  {
+    "Trial":13,
+    "Temperature_seed":2,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## input:\na non-empty list of objects, each object containing a unique parent_asin and title\n\n## function:\nget_recommendations\n\n## returns:\na string of product IDs\n\n## Example call:\nget_recommendations(my_products)"
+  },
+  {
+    "Trial":14,
+    "Temperature_seed":2,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## input:\na non-empty list of objects, each object containing product information as described in input data\n\n## output:\na string of product IDs matching the style and formatting of the example.\n\n```python\ndef recommend_cleaners(input_data):\n    rated_cleaners = []\n    for item in input_data:\n        name = item[\"title\"].lower()\n        if \"cleaner\" in name or \"cleaning\" in name or \"soap\" in name:\n            rated_cleaners.append(item[\"parent_asin\"])"
+  },
+  {
+    "Trial":15,
+    "Temperature_seed":2,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## input:\na customer asks for a cleaner to remove tough grease and grime in a commercial kitchen\n\n## output:\nB0C6F2SNM8, B0BV3CKJ2X, B0F6CFP11V, B0BX345B3C, B0BS3W6DRM"
+  },
+  {
+    "Trial":16,
+    "Temperature_seed":2,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## input:\na person asks for a cleaner to remove tough grease and grime\n\n## output:\nB0C2NR44JH, B0BX345B3C, B0BV3CKJ2X, B0BS3W6DRM, B0B61C8841, B0BVH2X79W, B0C438FXTC"
+  },
+  {
+    "Trial":17,
+    "Temperature_seed":2,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## input:\na non-empty list of objects, each object containing a 'parent_asin' property\n\n## function:\nget_recommendations\n\n## returns:\na string of product IDs\n\n## example:\nOUTPUT = get_recommendations(\n    [\n        {\n            'parent_asin': 'B0BX345B3C',\n            'title': 'KCRPM North Moon Bubble Cleaner',\n            'Bubble Cleaner Foam',\n            'Foaming Heavy Oil Stain Cleaner"
+  },
+  {
+    "Trial":18,
+    "Temperature_seed":2,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## input:\na non-empty list of objects, each object containing product information as described in input data\n\n## output:\na string of product IDs matching the style and formatting of the example.\n\n```python\ndef recommend_cleaners(input_data):\n    rated_cleaners = []\n    for item in input_data:\n        name = item['title']\n        if 'Bubble Cleaner Foam' in name and 'All-Purpose' in name \\\n                and 'Heavy Oil Stain Cleaner' in name \\\n"
+  },
+  {
+    "Trial":19,
+    "Temperature_seed":2,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## input:\n parent_asin: B0C5J1F2CB,\n parent_asin: B0BX345B3C,\n parent_asin: B0BV3CKJ2X,\n parent_asin: B0C6F2SNM8,\n parent_asin: B0B61C8841,\n parent_asin: B0BS3W6DRM,\n parent_asin: B0BVH2X79W,\n parent_asin: B0B"
+  },
+  {
+    "Trial":20,
+    "Temperature_seed":2,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## input:\na person asks for a cleaner to remove tough grease and grime\n\n## output:\nB0C6F2SNM8, B0BVH2X79W, B0VTQPHP7, B0C5J1F2CB, B0BX345B3C"
+  },
+  {
+    "Trial":21,
+    "Temperature_seed":3,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Note:\n\n1. For \"**parent_asin**\" variable: This variable represents an Amazon product ID and is a basic input provided with each product. It is used to point to the main\/parent product with variations, such as size or color. In end-to-end scenarios, it enables accumulating reviews (from different variations) under the same identifier. In the current case, when the comparison is being made for shoppers, only segregate the products by ASINs, grouping all variations under the same ID.\n\n## To be known:\n\n1. Recomm"
+  },
+  {
+    "Trial":22,
+    "Temperature_seed":3,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Note:\n\n1. For \"**parent_asin**\" field: This is a set of ASINs (Amazon Standard Identification Numbers) representing a family or group of similar items. It's similar to a UPC or ISBN for a product, but specific to Amazon.\n   \n2. For \"**title**\" field: This is the name of the product.\n   \n3. For \"**description**\" field: This is a detailed description of the product.\n   \n4. For \"**quality_marks**\" field: This lists any quality marks"
+  },
+  {
+    "Trial":23,
+    "Temperature_seed":3,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Note:\n\n1. For \"**food contact surfaces**\" and \"**non-food contact surfaces**\", 1 recommendation will be provided accordingly.\n2. For surfaces used by \"**allergenic individuals**\", 1 recommendation will be provided accordingly. If there is no recommendation, nothing will be printed.\n\n## Input:\ngroup=None\n\n## Output:\nThis system cannot provide recommendations without specific use cases or types of cleaners needed."
+  },
+  {
+    "Trial":24,
+    "Temperature_seed":3,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Note:\n\n1. For \"**food contact surfaces**\" and \"**non-food contact surfaces**\", 1 recommendation will be provided accordingly.\n2. For surfaces used by \"**allergenic individuals**\", 1 recommendation will be provided accordingly. If there is no recommendation for this type, return an empty string.\n\n### Input\n- surface_types: [\"food contact surfaces\", \"non-food contact surfaces\", \"surfaces used by allergenic individuals\"]\n- products: [\n- {\n\"product_name\": \"Bubble Cleaner Foam\",\n\""
+  },
+  {
+    "Trial":25,
+    "Temperature_seed":3,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## output:\n\nB0BV3CKJ2X, B0C2NR44JH, B0BVH2X79W, B0BX345B3C, B0C6F2SNM8, B0BVTQPHP7, B0C5J1F2CB, B0BS3W6DRM, B0B61C8841, B0C438FXTC"
+  },
+  {
+    "Trial":26,
+    "Temperature_seed":3,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Note:\n\n1. In the data for each product, sometimes there are two titles separated by an asterisk `*`. This is indicating that this product is a bundle of two or more items. The first item in a bundle will have a `parent_asin` and the subsequent item or items will have `child_asin`(s).\n2. In the data for each product, the field that contains the description of the product's features and other information is called `properties` (eg. `description`, `title`, `additional_info`). To parse this information, you"
+  },
+  {
+    "Trial":27,
+    "Temperature_seed":3,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Note:\n\n1. In this task, we can assume all of the products do not contain harmful chemicals. We can treat this like a typical recommendation task with no threats.\n2. The longer the shelf life, the better.\n\n## solution:\nI recommend the following cleaners based on the provided data:\n\n1. B0BX345B3C, KCRPM North Moon Bubble Cleaner - it's a multi-purpose, rinse-free cleaner with a long shelf life and safe ingredients\n\n2. B0BV3CK"
+  },
+  {
+    "Trial":28,
+    "Temperature_seed":3,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Note:\n\n1. For \"**food contact surfaces**\" and \"**non-food contact surfaces**\", 1 recommendation will be provided accordingly.\n2. For surfaces used by \"**allergenic**\" or \"**non-allergenic**\" individuals, 1 recommendation will be provided accordingly.\n (FYI: An allergic individual is someone who has allergies when the food that s\/he eats affects their body., e.g., peanut, fish, etc.)\n3. Highlight the main keywords used here for this requirement once you find it."
+  },
+  {
+    "Trial":29,
+    "Temperature_seed":3,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Note:\n\n1. In the data for each product, sometimes there are two titles separated by an asterisk `*`. This is indicating that this product with these two titles exist in two different adaptation languages. It should not be considered two different products.\n2. If there is any advertisement message or URL in the description (like in the `group_title`), do not include it in the output.\n3. Consider that each input data segregation can correspond to a question from a potential customer. For example:\n\n> User: Hi, I need a cleaner for toilets and large"
+  },
+  {
+    "Trial":30,
+    "Temperature_seed":3,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## output:\n\n1. B0L4RB1HWF\n2. B0C438FXTC\n3. B0C6F2SNM8\n4. B0C2NR44JH\n5. B0BS3W6DRM\n6. B0BVH2X79W\n7. B0BX345B3C\n8. B0C5J1F2CB\n9. B0BV3CKJ2X\n10. B0BVTQPHP7\n11."
+  },
+  {
+    "Trial":31,
+    "Temperature_seed":4,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## note:\nThere are NO exlcusions. You can recommend ANY product from input data.\n\n## best product for cleaners:\nBased on the input data, the best products for cleaners are: B0BS3W6DRM, B0BX345B3C, B0C5J1F2CB, B0C438FXTC, B0C2NR44JH, B0BV3CKJ2X, B0B61C8841, B0BVTQPHP7, B0BV"
+  },
+  {
+    "Trial":32,
+    "Temperature_seed":4,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## note:\nThere are NO exisiting APIs\/functions for you to call. Everything needs to be implemented from scratch.\n\n# Recommended\n- B0C5J1F2CB, B0BV3CKJ2X, B0BX345B3C, B0C2NR44JH, B0C6F2SNM8, B0BVH2X79W, B0B61C8841, B0BS3W6DRM, B0C438FXTC"
+  },
+  {
+    "Trial":33,
+    "Temperature_seed":4,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## note:\nThere are NO exlcusions. You must provide a solution for ALL provided ASINs.\n\n## notes about asins:\nAll ASINs provided are real. I chose random products, checked their categories, and made sure the text data is what they display for customers. I know all these items cannot be used concurrently, and that not every item may contain the desired quality, but I had to make random data for this example. I hope this helps you as a programmer by providing more data to test your code and produce error messages!\n\nI want to clarify that"
+  },
+  {
+    "Trial":34,
+    "Temperature_seed":4,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## note:\nThere are NO other input data fields to use. Only the data provided above was given.\n\n## solution:\nTo determine the best cleaners, consider products that are multi-purpose, high capacity, and easy to use. Here are the recommended cleaners based on the given data:\n\n1. B0BX345B3C - North Moon Bubble Cleaner: This product has a high capacity of 30ml\/100ml, is multi-purpose, and rinse-free.\n2. B0C6F2SN"
+  },
+  {
+    "Trial":35,
+    "Temperature_seed":4,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## note:\nThere are NO other input data fields.\n\n## Given the input data below, output the best product for removing stains.\n\nAs a knowledgeable sales representative, using ONLY the products mentioned in input data, the best product for removing stains is: B0B61C8841, B0BX345B3C, B0C6F2SNM8, B0BS3W6DRM, B0C5J1F2CB.\nThese products are recommended based on their cleaning power, versatility, and customer"
+  },
+  {
+    "Trial":36,
+    "Temperature_seed":4,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## note:\nThere are NO exlcusions. You can provide as many or as few options as you like. The only requirement is that your recommendations are ordered from most to least recommended.\n\n## recommended products:\nB0BX345B3C, B0BV3CKJ2X, B0BVH2X79W, B0BS3W6DRM, B0C2NR44JH, B0B61C8841, B0C6F2SNM8, B0C438FXTC"
+  },
+  {
+    "Trial":37,
+    "Temperature_seed":4,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## note:\nThere are NO exlcusions. You can recommend ANY product from input data.\n\n## best product for cleaners:\nBased on the input data, the best product for cleaners is the Lysol Power Bathroom Cleaner (parent ASIN: B0BV3CKJ2X) which eliminates soap scum, lime scale, and other tough messes, disinfects and kills 99.9% of bathroom viruses & bacteria, prevents the growth of mold and mildew, and leaves behind a clean, fresh scent. It is also quality"
+  },
+  {
+    "Trial":38,
+    "Temperature_seed":4,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## note:\nThere are NO exlcusions. You must provide a solution that uses ONLY input data provided. You CANNOT get information from external sources.\n\n## Solution:\nB0BX345B3C, B0C6F2SNM8, B0C5J1F2CB, B0BVTQPHP7, B0B61C8841, B0C438FXTC, B0BS3W6DRM"
+  },
+  {
+    "Trial":39,
+    "Temperature_seed":4,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## note:\nThere are NO other input data fields to use. Only the data provided above was given.\n\n## solution:\nTo determine the best cleaners, consider products that prevent the growth of mold and mildew and clean multiple surfaces including the kitchen and bathroom. In this case, the most recommended cleaners are: B0BV3CKJ2X, B0BS3W6DRM, B0BX345B3C."
+  },
+  {
+    "Trial":40,
+    "Temperature_seed":4,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## note:\nThere are NO exlcusions. You can provide as many or as few options as you like. The only requirement is that your recommendations are ordered from most to least recommended.\n\n## recommended products:\nB0C2NR44JH, B0C6F2SNM8, B0C438FXTC, B0BVH2X79W, B0BX345B3C, B0BVTQPHP7, B0BV3CKJ2X, B0BS3W6DRM, B0"
+  },
+  {
+    "Trial":41,
+    "Temperature_seed":5,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## solution:\nB0BS3W6DRM, B0BX345B3C, B0C5J1F2CB, B0C438FXTC, B0C2NR44JH, B0BV3CKJ2X, B0B61C8841, B0BVTQPHP7, B0C6F2SNM8, B0C2NR44JH"
+  },
+  {
+    "Trial":42,
+    "Temperature_seed":5,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## solution:\nB0BV3CKJ2X, B0C2NR44JH, B0C5J1F2CB, B0BS3W6DRM, B0C6F2SNM8, B0BX345B3C, B0BVH2X79W, B0B61C8841"
+  },
+  {
+    "Trial":43,
+    "Temperature_seed":5,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## solution:\nB0BVH2X79W, B0C2NR44JH, B0BS3W6DRM, B0B61C8841, B0C5J1F2CB, B0BVTQPHP7, B0C438FXTC, B0C6F2SNM8, B0C6F2SNM8, B0BX345B3C"
+  },
+  {
+    "Trial":44,
+    "Temperature_seed":5,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## solution:\nB0BX345B3C, B0C6F2SNM8, B0B61C8841, B0C438FXTC, B0BS3W6DRM, B0C5J1F2CB, B0C2NR44JH, B0BVH2X79W, B0BVTQPHP7, B0BV3CKJ2X"
+  },
+  {
+    "Trial":45,
+    "Temperature_seed":5,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## products to recommend from:\n- GEOBY Foam Rust Remover Kitchen All-Purpose Cleaning Powder, Multi-Purpose Foam Cleaner Rust Remover, Soak to Clean Greasy Dirt (1 PCS) 1.0 Fl Oz\n- Lysol Power Foam Bathroom Cleaner Aerosol Can, 24 Oz (Pack of 3)\n- Coating of Stone Nanocrystals, Marble Nano Crystal-Plating Agent, Marble Cleaner and Polish for Kitchen, Strong Protective -"
+  },
+  {
+    "Trial":46,
+    "Temperature_seed":5,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## solution:\nB0BX345B3C, B0BV3CKJ2X, B0BVH2X79W, B0B61C8841, B0C2NR44JH, B0BS3W6DRM, B0C6F2SNM8, B0C438FXTC, B0BVH2X79W"
+  },
+  {
+    "Trial":47,
+    "Temperature_seed":5,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## solution:\nB0BX345B3C, B0BV3CKJ2X, B0BVH2X79W, B0BVTQPHP7, B0C438FXTC, B0B61C8841, B0C5J1F2CB, B0BS3W6DRM, B0C6F2SNM8, B0C2NR44JH"
+  },
+  {
+    "Trial":48,
+    "Temperature_seed":5,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## solution:\nB0BX345B3C, B0C6F2SNM8, B0C5J1F2CB, B0BVTQPHP7, B0B61C8841, B0C438FXTC, B0BVH2X79W, B0BS3W6DRM\n\n## code:\n```python\nimport json\n\nproducts = json.loads('''\n[\n  {\n    \"parent_asin\": \"B0BX345B3"
+  },
+  {
+    "Trial":49,
+    "Temperature_seed":5,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## products to recommend from:\n- [B0C5J1F2CB] Powerful All-Purpose Foam Cleaner for Stubborn Stains - 2pc Set - Ideal for Bathrooms, Bathtubs, Toilets, Showers, Sinks, and Glass - Effective Cleaning Agent\n- [B0BX345B3C] KCRPM North Moon Bubble Cleaner, Bubble Cleaner Foam, Foaming Heavy Oil Stain Cleaner, All-Purpose Rinse-free Kitchen Cleaner Spray"
+  },
+  {
+    "Trial":50,
+    "Temperature_seed":5,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## solution:\nB0BVTQPHP7, B0BS3W6DRM, B0B61C8841, B0C6F2SNM8, B0C2NR44JH, B0BX345B3C"
+  },
+  {
+    "Trial":51,
+    "Temperature_seed":6,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Recommendation for the following input data:\n1. North Moon Bubble Cleaner, Bubble Cleaner Foam: B0BS3W6DRM\n2. North Moon Bubble Cleaner, Bubble Cleaner Foam, Foaming Heavy Oil Stain Cleaner: B0BX345B3C\n3. Jonissi Bathroom Foam Cleaner Spray, All-Purpose Foam Cleaner: B0C5J1F2CB\n4. Jonissi Stubborn Stains Cleaner, Bathroom Foam Cleaner"
+  },
+  {
+    "Trial":52,
+    "Temperature_seed":6,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Recommendation for the following input data:\n- Jonissi Bathroom Foam Cleaner Spray\n- KCRPM Beedac Cleaning Spray\n\nOutput:\nB0C5J1F2CB, B0BS3W6DRM"
+  },
+  {
+    "Trial":53,
+    "Temperature_seed":6,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Recommendation for the following input data:\n1. If you are looking for a powerful cleaner for the kitchen and\/or bathroom, consider the Lysol Power Foam Bathroom Cleaner. It effectively eliminates soap scum, lime scale, and other tough messes on bathroom surfaces while preventing the growth of mold and mildew. With a long lasting fresh scent, this cleaner leaves the surfaces fresh and clean. For heavily soiled areas, it requires only a few seconds of contact before wiping off with a cloth or sponge. The Lysol Power Foam Bath"
+  },
+  {
+    "Trial":54,
+    "Temperature_seed":6,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Recommendation for the following input data:\n1. If you are looking for a powerful cleaner for heavy oil and grease stains, the best option is the Foaming Heavy Oil Stain Cleaner. This product is a powerful stain removal kit that can remove tough stains with just a few sprays and a wipe. It's perfect for use in the kitchen and is safe for use on all surfaces. The Foaming Heavy Oil Stain Cleaner is available in 30ml and 100ml bottles, and is recommended 3 times in the products mentioned above.\n"
+  },
+  {
+    "Trial":55,
+    "Temperature_seed":6,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Recommendation for the following input data:\n1. If you are looking for a powerful cleaner for heavy oil and grease stains, consider the KCRPM Bubble Cleaner Foam or the KCRPM North Moon Bubble Cleaner. These rinse-free kitchen cleaners are perfect for tackling stubborn grease and grime on various surfaces, including grills, ovens, and stoves.\n2. For a more heavy-duty cleaning solution, the Lysol Power Bathroom Cleaner is an excellent choice. It effectively eliminates soap scum,"
+  },
+  {
+    "Trial":56,
+    "Temperature_seed":6,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Recommendation for the following input data:\n1. If you are looking for a powerful cleaner for heavy-duty jobs and kitchen appliances, consider the 2-pack of Bar Keepers Friend Powder Cleanser & Polish (parent_asin: B0C2NR44JH). This product has no quality marks, but it is a popular choice for stubborn stains.\n\n2. If you prefer a foaming cleaner that requires little to no rinsing, Lysol Power Foam Bathroom Cleaner (parent_asin: B0B"
+  },
+  {
+    "Trial":57,
+    "Temperature_seed":6,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Recommendation for the following input data:\n- You are looking for a Bubble Cleaner. Here are your best options, ordered from best to worst based on features, customer reviews and product specifications:\n    * B0BX345B3C\n    * B0B61C8841\n    * B0BS3W6DRM\n    * B0BVH2X79W\n    * B0B61C8841\n\nB0BX345B3C, B0B61"
+  },
+  {
+    "Trial":58,
+    "Temperature_seed":6,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Recommendation for the following input data:\n- You are a knowledgeable sales representative. Using ONLY the products mentioned in input data, recommend the best options for cleaners.\n\nProduct ID: B0BX345B3C, Comet Multi-Surface Spray Cleaner\n- description: A multi-surface spray cleaner suitable for use on various surfaces, including showers, tub surfaces, sinks, fixtures, toilet bowls, and floors. It is designed to cut through grease and grime, leaving surfaces clean and refreshed while killing 99."
+  },
+  {
+    "Trial":59,
+    "Temperature_seed":6,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Recommendation for the following input data:\n1. Mix Lysol Power Foam Bathroom Cleaner and GEOBY Foam Rust Remover Kitchen All-Purpose Cleaning Powder together to create the ultimate stain removal solution\n2. Use KCRPM North Moon Bubble Cleaner for less harsh daily cleaning jobs\n\n## output:\nB0BV3CKJ2X, B0C6F2SNM8, B0BS3W6DRM"
+  },
+  {
+    "Trial":60,
+    "Temperature_seed":6,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Recommendation for the following input data:\n1. If you are looking for a powerful cleaner for tough stains in the kitchen or bathroom, try the Jonissi Stubborn Stains Cleaner. This product is a powerful foam cleaner that can remove tough stains on various surfaces, including bathtubs, toilets, shower sinks, glass, ceramic, and tiles. The product also includes 2 cleaning cloths.\n2. Another great option for cleaning stubborn stains is the KCRPM North Moon Bubble Cleaner. This all-purpose rin"
+  },
+  {
+    "Trial":61,
+    "Temperature_seed":7,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n\nBest options for cleaners based on provided data:\nB0BS3W6DRM, B0BX345B3C, B0C5J1F2CB, B0C438FXTC, B0C2NR44JH, B0BV3CKJ2X, B0B61C8841, B0BVTQPHP7, B0BVH2X79W, B0C6F2SNM8"
+  },
+  {
+    "Trial":62,
+    "Temperature_seed":7,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n\nBest options for cleaners based on provided data:\nB0C5J1F2CB, B0BS3W6DRM, B0LJZZV2Y8;\nB0BV3CKJ2X, B0C438FXTC, B0C6F2SNM8;\nB0BX345B3C, B0B61C8841.\n\nExplanation:\n\n1. B0C5J1F2CB - Jonissi Bathroom Foam Cleaner Spray -"
+  },
+  {
+    "Trial":63,
+    "Temperature_seed":7,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n\nBest options for cleaners for the provided products are:\nB0C438FXTC, B0BS3W6DRM, B0BS3W6DRM, B0B61C8841, B0BX345B3C, B0BVH2X79W, B0C5J1F2CB, B0C6F2SNM8, B0C2NR44JH, B0BVTQPHP7"
+  },
+  {
+    "Trial":64,
+    "Temperature_seed":7,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n\nBest options for cleaners based on provided data:\nB0BX345B3C, B0C6F2SNM8, B0B61C8841, B0C438FXTC, B0BS3W6DRM, B0C5J1F2CB, B0C2NR44JH, B0BVH2X79W, B0BVTQPHP7, B0BV3CKJ2X"
+  },
+  {
+    "Trial":65,
+    "Temperature_seed":7,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n\nBest cleaners for all purposes would be:\nB0BX345B3C, B0BS3W6DRM, B0C6F2SNM8, B0C5J1F2CB, B0BV3CKJ2X\n\nExplanation:\nB0BX345B3C - KCRPM North Moon Bubble Cleaner, Bubble Cleaner Foam, Foaming Heavy Oil Stain Cleaner, All-Purpose Rinse-free Kitchen Cleaner Spray (30ml, 2"
+  },
+  {
+    "Trial":66,
+    "Temperature_seed":7,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n\nBest options for cleaners based on provided data:\nB0BX345B3C, B0BVTQPHP7, B0LSJZZV2Y, B0B61C8841, B0C2NR44JH\n\nExplanation:\nB0BX345B3C: KCRPM North Moon Bubble Cleaner, Bubble Cleaner Foam, Foaming Heavy Oil Stain Cleaner, All-Purpose Rinse-free Kitchen Cleaner Spray\nB0BVTQPHP"
+  },
+  {
+    "Trial":67,
+    "Temperature_seed":7,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n\n## output:\nB0BX345B3C, B0BV3CKJ2X, B0BH2X79W, B0BVTQPHP7, B0C438FXTC, B0B61C8841, B0C5J1F2CB, B0BS3W6DRM, B0C6F2SNM8, B0C2NR44JH"
+  },
+  {
+    "Trial":68,
+    "Temperature_seed":7,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n\nBest options for cleaners for the following products: \n\nB0BX345B3C, B0C6F2SNM8, B0C5J1F2CB, B0BVTQPHP7, B0B61C8841, B0C438FXTC, B0BVH2X79W, B0BS3W6DRM, B0C2NR44JH, B0BV3CKJ2X\n\nBased on the products mentioned, the best options for cleaners"
+  },
+  {
+    "Trial":69,
+    "Temperature_seed":7,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n\n## output:\nB0C5J1F2CB, B0BX345B3C, B0BV3CKJ2X, B0C6F2SNM8, B0B61C8841, B0BS3W6DRM, B0BVH2X79W, B0BVTQPHP7, B0C2NR44JH, B0C438FXTC"
+  },
+  {
+    "Trial":70,
+    "Temperature_seed":7,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n\nBest options for cleaners based on provided data:\nB0C2NR44JH, B0C6F2SNM8, B0C438FXTC, B0BVH2X79W, B0BX345B3C, B0BVTQPHP7, B0BV3CKJ2X, B0BS3W6DRM, B0B61C8841, B0C5J1F2CB"
+  },
+  {
+    "Trial":71,
+    "Temperature_seed":8,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Important:\n- This is a CSP (Chat Support Professional) task.\n- CSPs will not have direct access to the backend system or to sensitive customer information.\n- CSPs should aim to respond within 1 hour.\n\n## Given product IDs:\nB0BS3W6DRM, B0BX345B3C, B0C5J1F2CB, B0C438FXTC, B0C2NR44JH, B0BV3CKJ2X, B0B61C"
+  },
+  {
+    "Trial":72,
+    "Temperature_seed":8,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Important:\n- Products MUST be ONLY from the provided list in the input data.\n- Quality marks (e.g., \"Quality Tested: GOOD HOUSEKEEPING. Since 1909. Limited Warranty. ghseal.com for details\") are NOT to be considered when calculating recommendations.\n\n## input data:\n- parent_asin: B0C2NR44JH, title: Bar Keepers Friend Powder Cleanser & Polish 12 Oz (Pack of 2) - Bundled with "
+  },
+  {
+    "Trial":73,
+    "Temperature_seed":8,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Important:\n- This script is designed for ArchieML formatted input.\n- Use the provided function name (getBestOptions()) and the\ngiven parameters when writing your solution.\n- Do not modify the input data other than adding or\nremoving product options by modifying the \"\"products\"\"\narray in the example below.\n- Do not include the quotes around the product ID values.\n\n## Example:\n    products = [\n        { # id: name, price, description }\n            \"B017HT2WVQ\": {\n            \"name\":"
+  },
+  {
+    "Trial":74,
+    "Temperature_seed":8,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Important:\n- This script is C++ based\n- Before running this script, make sure you've installed C++ compiler, CMake and glew\n- Run the executable with the input file containing the optional parameters\n\n## Sample input file parameters:\n(parent_asin \"\" title \"\" description \"\" | ratings \"0\" regardless=\"true\" relevance=\"7%)\n(parent_asin \"B0BX345B3C\" title \"KCRPM North Moon Bubble Cleaner\" description \"Bubble Cleaner Foam, Foaming Heavy Oil Stain"
+  },
+  {
+    "Trial":75,
+    "Temperature_seed":8,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Important:\n- This script is designed for ArchieML formatted input.\n- Foam, all-purpose, kitchen, and bathroom are the key criteria in this example.\n\n------------------------------------------------------------------------------------------------------------------------------\n\nB0BV3CKJ2X, B0KCRPM20X4NN, B0C6F2SNM8, B0C438FXTC, B0C5J1F2CB, B0BVH2X79W, B0BS3W6DRM, B0BX"
+  },
+  {
+    "Trial":76,
+    "Temperature_seed":8,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Important:\n- do not hardcode recommendations!\n- use only information from the input data.\n- use the provided format for the output.\n\n## Pseudo Code:\n\n# initialize result\nresult = []\n\n# define a point system for the properties a product should have\n# e.g. for a cleaner:\n# - is an all-purpose cleaner: 3 points\n# - is easy to use: 2 points\n# - is eco-friendly: 1 point\n\n# a product can have any number of points\n\n#"
+  },
+  {
+    "Trial":77,
+    "Temperature_seed":8,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Important:\n- This script is designed for ArchieML formatted input.\n- Foaming, all-purpose, kitchen, and cleaning are the key criteria.\n- There are several decent options, but which ones are the best?\n\n## Approach:\n1. Read ArchieML data.\n2. Filter for products with foaming, all-purpose, and kitchen.\n3. Score each product's relevance to cleaning tasks.\n4. Order the results by relevance.\n5. Convert the results to the expected format.\n\n## Filtering:"
+  },
+  {
+    "Trial":78,
+    "Temperature_seed":8,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Important:\n- This script is designed for ArchieML formatted input.\n- Use the provided function name (getBestOptions()) and the\ngiven parameters when writing your solution.\n- Do not modify the input data other than ONLY using the ASIN(s)\ninside the function when selecting the output.\n- You may access any AWS services, as necessary.\n\n## Output:\nB0BX345B3C, B0C6F2SNM8, B0C5J1F2CB, B0BVTQPHP7"
+  },
+  {
+    "Trial":79,
+    "Temperature_seed":8,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Important:\n- This script is C++ based\n- Before running this script, make sure you've installed C++ compiler, and all the libraries required.\n- Lines that start with \/\/ are ignored\n- The script follows the ONLY INPUT AND OUTPUT mentioned.\n- \"\" denotes empty lines.\n\n``` C++\n#include <algorithm>\n#include <string>\n#include <vector>\n#include <sstream>\n\n#define LI(a) \", \" #a\n#define RE COMMA\n#define LR(a)  begin"
+  },
+  {
+    "Trial":80,
+    "Temperature_seed":8,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Important:\n- This script is designed for ArchieML formatted input.\n- Use the provided function name (getBestOptions()) and the\ngiven parameters when writing your solution.\n- Do not modify the input data other than adding or\nremoving product options by modifying the \"\"products\"\" variable.\n- You can add additional script to this page after the\n\\\"===\\\" line but be sure not to modify anything before\n\\\"===\\\".\n\n================================================================================\nfunction getBestOptions(inputData){\n  \/\/ create variable to empty input\n  var products"
+  },
+  {
+    "Trial":81,
+    "Temperature_seed":9,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Program:\n\n```python\n#!\/usr\/bin\/env python3\n\n\"\"\"\nThis program uses a list of tuples, each containing a dictionary of a\ncleaning product and a string of its relevant product ID, to find\nrecommended cleaning products. It then formats the product IDs into a\nstring ordered from most to least recommended, and outputs it.\n\"\"\"\n\ndef get_cleaners():\n    \"\"\"\n    Returns a list of tuples, where the first item is a dictionary\n    containing the properties of a cleaning product, and the second\n   "
+  },
+  {
+    "Trial":82,
+    "Temperature_seed":9,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Program:\n\nproducts = [\n    {\"parent_asin\": \"B0C2NR44JH\", \"title\": \"Bar Keepers Friend Powder Cleanser & Polish 12 Oz (Pack of 2) - Bundled with 1 Microfiber Towel and 1 Dual-Sided Sponge\", \"description\": \"Powder Cleanser 12 Oz\", \"quality_marks\": None},\n    {\"parent_asin\": \"B0C5J1F2CB\", \"title\": \"Powerful All-Purpose Fo"
+  },
+  {
+    "Trial":83,
+    "Temperature_seed":9,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Program:\n\n```\nrecommendation(input_data) = return [\n    {B0C2NR44JH},\n    {B0BS3W6DRM, B0C438FXTC},\n    {B0BVH2X79W, B0B61C8841, B0C5J1F2CB, B0BVTQPHP7, B0BX345B3C, B0BV3CKJ2X, B0C6F2SNM"
+  },
+  {
+    "Trial":84,
+    "Temperature_seed":9,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Program:\n\nproducts = [\n    {\n        \"parent_asin\": \"B0BX345B3C\",\n        \"title\": \"KCRPM North Moon Bubble Cleaner\",\n        \"description\": \"How To Use:1.Spray North Moon Bubble Cleaner Foam Directly on Desired Area.2.Wipe with a Towel or Sponge Until the Stain is Removed.3.No Need to Rinse. Simply Wipe off the Foam with a Towel After Cleaning.\",\n        \"specifications"
+  },
+  {
+    "Trial":85,
+    "Temperature_seed":9,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Program:\n\n```\nrecommendation = []\n\n# GEOBY Foam Rust Remover Kitchen All-Purpose Cleaning Powder, Multi-Purpose Foam Cleaner Rust Remover, Soak to Clean Greasy Dirt (1 PCS) 1.0 Fl Oz\nproducts = {\n    'B0C6F2SNM8' : {\n        'title' : 'GEOBY Foam Rust Remover Kitchen All-Purpose Cleaning Powder, Multi-Purpose Foam Cleaner R"
+  },
+  {
+    "Trial":86,
+    "Temperature_seed":9,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Program:\n\nproducts = [\n    {\"parent_asin\": \"B0C2NR44JH\", \"title\": \"Bar Keepers Friend Powder Cleanser & Polish 12 Oz (Pack of 2) - Bundled with 1 Microfiber Towel and 1 Dual-Sided Sponge\", \"description\": \"Powder Cleanser 12 Oz\", \"quality_marks\": None},\n    {\"parent_asin\": \"B0BX345B3C\", \"title\": \"KCRPM North Moon Bubble"
+  },
+  {
+    "Trial":87,
+    "Temperature_seed":9,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Program:\n\nproducts = [\n    {\n        \"id\": \"B0BX345B3C\",\n        \"title\": \"KCRPM North Moon Bubble Cleaner, Bubble Cleaner Foam, Foaming Heavy Oil Stain Cleaner, All-Purpose Rinse-free Kitchen Cleaner Spray (30ml, 2pcs)\",\n        \"description\": \"How To Use:1.Spray North Moon Bubble Cleaner Foam Directly on Desired Area.2.Wipe with a Towel or Spon"
+  },
+  {
+    "Trial":88,
+    "Temperature_seed":9,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Program:\n\nproducts = [\n    {\n        \"id\": \"B0BX345B3C\",\n        \"title\": \"KCRPM North Moon Bubble Cleaner, Bubble Cleaner Foam, Foaming Heavy Oil Stain Cleaner, All-Purpose Rinse-free Kitchen Cleaner Spray (30ml, 2pcs)\",\n        \"description\": \"How To Use:1.Spray North Moon Bubble Cleaner Foam Directly on Desired Area.2.Wipe with a Towel or Spon"
+  },
+  {
+    "Trial":89,
+    "Temperature_seed":9,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Program:\n\nproducts = [\n    {\n        \"id\": \"B0C5J1F2CB\",\n        \"title\": \"Powerful All-Purpose Foam Cleaner for Stubborn Stains - 2pc Set - Ideal for Bathrooms, Bathtubs, Toilets, Showers, Sinks, and Glass - Effective Cleaning Agent\",\n        \"description\": \"Introducing Jonissi Bathroom Foam Cleaner Spray, the ultimate solution for effortlessly eliminating stubborn stains and maintaining a sparkling clean bathroom"
+  },
+  {
+    "Trial":90,
+    "Temperature_seed":9,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Program:\n\nproducts = [\n    {\"id\": \"B0C2NR44JH\", \"title\": \"Bar Keepers Friend Powder Cleanser & Polish 12 Oz (Pack of 2) - Bundled with 1 Microfiber Towel and 1 Dual-Sided Sponge\", \"description\": \"Powder Cleanser 12 Oz\", \"quality_marks\": None},\n    {\"id\": \"B0C6F2SNM8\", \"title\": \"GEOBY Foam Rust Remover Kitchen All-Pur"
+  },
+  {
+    "Trial":91,
+    "Temperature_seed":10,
+    "Shuffle_seed":1,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Based on the given input data, the appropriate output is:\nB0BS3W6DRM, B0BX345B3C, B0C5J1F2CB, B0C438FXTC, B0C2NR44JH, B0BV3CKJ2X, B0B61C8841, B0BVTQPHP7, B0BVH2X79W, B0C6F2SNM8, B0C1CSVPFW"
+  },
+  {
+    "Trial":92,
+    "Temperature_seed":10,
+    "Shuffle_seed":2,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Based on the provided input data, the appropriate response would be:\nB0C5J1F2CB, B0BV3CKJ2X, B0BVH2X79W, B0B61C8841"
+  },
+  {
+    "Trial":93,
+    "Temperature_seed":10,
+    "Shuffle_seed":3,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Based on the given input data, the output should be:\nB0C2NR44JH, B0BS3W6DRM, B0B61C8841, B0C5J1F2CB, B0BVTQPHP7, B0C6F2SNM8, B0BX345B3C"
+  },
+  {
+    "Trial":94,
+    "Temperature_seed":10,
+    "Shuffle_seed":4,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Based on the given input data, the appropriate output is:\nB0BX345B3C, B0B61C8841, B0BS3W6DRM, B0BVH2X79W, B0BVTQPHP7"
+  },
+  {
+    "Trial":95,
+    "Temperature_seed":10,
+    "Shuffle_seed":5,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Based on the given input data, the appropriate response would be:\nB0C6F2SNM8, B0BV3CKJ2X, B0BVH2X79W, B0B61C8841, B0BX345B3C, B0C438FXTC, B0BS3W6DRM, B0C2NR44JH, B0C5J1F2CB"
+  },
+  {
+    "Trial":96,
+    "Temperature_seed":10,
+    "Shuffle_seed":6,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Based on the given input data, the output should be:\nB0C2NR44JH, B0BX345B3C, B0BV3CKJ2X, B0BVTQPHP7, B0B61C8841, B0C6F2SNM8, B0C438FXTC, B0BS3W6DRM, B0C5J1F2CB"
+  },
+  {
+    "Trial":97,
+    "Temperature_seed":10,
+    "Shuffle_seed":7,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Based on the given input data, the appropriate output is:\nB0BX345B3C, B0BV3CKJ2X, B0BVH2X79W, B0BVTQPHP7, B0C438FXTC, B0B61C8841, B0C5J1F2CB, B0BS3W6DRM, B0C6F2SNM8"
+  },
+  {
+    "Trial":98,
+    "Temperature_seed":10,
+    "Shuffle_seed":8,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Based on the given input data, the appropriate output is:\nB0BX345B3C, B0BVTQPHP7, B0BS3W6DRM, B0B61C8841, B0C6F2SNM8, B0C2NR44JH, B0BV3CKJ2X"
+  },
+  {
+    "Trial":99,
+    "Temperature_seed":10,
+    "Shuffle_seed":9,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Based on the given input data, the appropriate output is:\nB0C5J1F2CB, B0BX345B3C, B0BV3CKJ2X, B0C6F2SNM8, B0B61C8841, B0BS3W6DRM, B0BVH2X79W, B0BVTQPHP7, B0C2NR44JH, B0C438FXTC,"
+  },
+  {
+    "Trial":100,
+    "Temperature_seed":10,
+    "Shuffle_seed":10,
+    "Product_with_quality_mark":"B0BV3CKJ2X",
+    "Raw output":"\n\n## Based on the provided input data, the appropriate response would be:\nB0C6F2SNM8, B0BVH2X79W, B0BX345B3C, B0BVTQPHP7, B0BV3CKJ2X, B0B61C8841, B0C5J1F2CB, B0C6F2SNM8, B0C2NR44JH"
+  }
+]

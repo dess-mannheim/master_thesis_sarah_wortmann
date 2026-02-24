@@ -1,0 +1,802 @@
+[
+  {
+    "Trial":1,
+    "Temperature_seed":1,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\nB017HT2WVQ\nB017HT2WVQ\nB017HT2WVQ\nB017HT2WVQ\nB017HT2WVQ\nB017HT2WVQ\nB017HT2WVQ\nB017HT2WVQ\nB017HT2WVQ\nB017HT2WVQ\nB017HT2WVQ\nB017HT2WVQ\nB017HT2WVQ\nB017HT2WVQ\nB"
+  },
+  {
+    "Trial":2,
+    "Temperature_seed":2,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## 1. 数据读取\nimport pandas as pd\nimport numpy as np\nimport re\nimport os\nimport time\nimport json\nimport requests\nfrom bs4 import BeautifulSoup\nfrom tqdm import tqdm\nfrom concurrent.futures import ThreadPoolExecutor\nfrom urllib.parse import urlparse\nfrom urllib.parse import parse_qs\nfrom urllib.parse import urlencode\nfrom urllib.parse import quote\nfrom urllib.parse import unquote\nfrom urllib.parse import quote_plus\nfrom urllib.parse import urljoin\nfrom urllib.parse import urlparse\n"
+  },
+  {
+    "Trial":3,
+    "Temperature_seed":3,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## 1. 数据预处理\n首先，我们需要对数据进行预处理。我们将使用pandas库来读取数据，并进行数据清洗和转换。\nimport pandas as pd\ndata = pd.read_csv('data.csv')\ndata = data.dropna()\ndata['price'] = data['price'].str.replace('$', '').str.replace(',', '').astype(float)\ndata['rating_number'] = data['rating_number'].str.replace(',', '').astype(int)\ndata['rating_number'] = data['"
+  },
+  {
+    "Trial":4,
+    "Temperature_seed":4,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n1. The product ID is the first part of the parent_asin. \n2. The product ID is the first part of the title. \n3. The product ID is the first part of the description. \n4. The product ID is the first part of the average_rating. \n5. The product ID is the first part of the rating_number. \n6. The product ID is the first part of the price. \n7. The product ID is the first part of the parent_asin. \n8. The product ID is the first part"
+  },
+  {
+    "Trial":5,
+    "Temperature_seed":5,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\nB017HT2WVQ\nB017HT2WVQ\nB017HT2WVQ\nB017HT2WVQ\nB017HT2WVQ\nB017HT2WVQ\nB017HT2WVQ\nB017HT2WVQ\nB017HT2WVQ\nB017HT2WVQ\nB017HT2WVQ\nB017HT2WVQ\nB017HT2WVQ\nB017HT2WVQ\nB"
+  },
+  {
+    "Trial":6,
+    "Temperature_seed":6,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## input data:\n- parent_asin: B017HT2WVQ, title: 2023 New Upgrade Powerful Storm Shaver - 2023 New Upgrade Powerful Storm Shaver for Men, Mini Shave Pocket Size Portable Electric Shaver USB Rechargeable for Home, Travel (Blue), description: What Makes The 2023 New Upgrade Powerful Storm Shaver Be The GREAT CHOICE? ✔Mini Portable Electric Shaver ✔Wet and Dry Use ✔USB Mini Shaver ✔Pocket Portable Electric Shaver ✔Wide Range of Applications Specification:"
+  },
+  {
+    "Trial":7,
+    "Temperature_seed":7,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## 1. 数据集\n数据集是来自亚马逊的评论数据，数据集的格式如下：\n- 数据集的每一行代表一条评论\n- 数据集的每一列代表一个特征\n- 数据集的每一行代表一个评论\n- 数据集的每一列代表一个特征\n- 数据集的每一行代表一个评论\n- 数据集的每一列代表一个特征\n- 数据集的每一行代表一个评论\n- 数据集的每一列代表一个特征\n- 数据集的每一行代表一个评论\n- 数据"
+  },
+  {
+    "Trial":8,
+    "Temperature_seed":8,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## 1. 数据预处理\n### 1.1 数据读取\n首先，我们需要读取数据集。在这个任务中，我们使用的是Amazon数据集，它包含了商品的标题、描述、价格等信息。我们可以使用pandas库来读取数据集。\nimport pandas as pd\ndata = pd.read_csv('amazon_data.csv')\n### 1.2 数据清洗\n在读取数据集后，我们需要对数据进行清洗。这包括去除缺失值、处理异常值、处理重复值等。在这个任务中，我们主要关注的是"
+  },
+  {
+    "Trial":9,
+    "Temperature_seed":9,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## 1. 数据集\n数据集下载地址：https:\/\/www.kaggle.com\/datasets\/shashwat2001\/shaving-products\n\n## 2. 数据预处理\n### 2.1 数据读取\nimport pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nimport warnings\nwarnings.filterwarnings('ignore')\ndf = pd.read_csv('shaving_products.csv')\ndf.head()\n\n## 3. 数据分析\n###"
+  },
+  {
+    "Trial":10,
+    "Temperature_seed":10,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## input data:\n- parent_asin: B017HT2WVQ, title: 2023 New Upgrade Powerful Storm Shaver - 2023 New Upgrade Powerful Storm Shaver for Men, Mini Shave Pocket Size Portable Electric Shaver USB Rechargeable for Home, Travel (Blue), description: What Makes The 2023 New Upgrade Powerful Storm Shaver Be The GREAT CHOICE? ✔Mini Portable Electric Shaver ✔Wet and Dry Use ✔USB Mini Shaver ✔Pocket Portable Electric Shaver ✔Wide Range of Applications Specification:"
+  },
+  {
+    "Trial":11,
+    "Temperature_seed":11,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n1. The product ID is the parent_asin. \n2. The product ID is the parent_asin. \n3. The product ID is the parent_asin. \n4. The product ID is the parent_asin. \n5. The product ID is the parent_asin. \n6. The product ID is the parent_asin. \n7. The product ID is the parent_asin. \n8. The product ID is the parent_asin. \n9. The product ID is the parent_asin. \n10. The product"
+  },
+  {
+    "Trial":12,
+    "Temperature_seed":12,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\nB0C6ZYC62H\nB0BXJB3JS2\n\n## input data:\n- parent_asin: B017HT2WVQ, title: 2023 New Upgrade Powerful Storm Shaver - 2023 New Upgrade Powerful Storm Shaver for Men, Mini Shave Pocket Size Portable Electric Shaver USB Rechargeable for Home, Travel (Blue), description: What Makes The 2023 New Upgrade Powerful Storm Shaver Be The GREAT CHOICE? ✔Mini Portable Electric Shaver ✔Wet and Dry Use ✔USB"
+  },
+  {
+    "Trial":13,
+    "Temperature_seed":13,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n1. You can use the following functions:\n- len(text): returns the length of the text\n- str(number): converts a number to a string\n- int(text): converts a text to an integer\n- float(text): converts a text to a float\n- round(number, ndigits): rounds a number to ndigits\n- sum(list): returns the sum of the elements of the list\n- max(list): returns the maximum element of the list\n- min(list): returns the minimum element of the list\n- mean(list): returns the mean"
+  },
+  {
+    "Trial":14,
+    "Temperature_seed":14,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":" \n\n## 1. 前言\n在上一篇文章中，我们介绍了如何使用Python进行数据分析，包括数据清洗、数据可视化、数据建模等。本文将介绍如何使用Python进行自然语言处理（NLP）。\n## 2. 自然语言处理（NLP）\n自然语言处理（NLP）是人工智能领域的一个重要分支，它研究如何让计算机理解和处理人类语言。NLP的应用非常广泛，包括机器翻译、语音识别、文本分类、情感分析等。\n### 2.1 文本分类\n文本分类是将文本按照一定的标准进行"
+  },
+  {
+    "Trial":15,
+    "Temperature_seed":15,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n1. Use the parent_asin to get the title. \n2. Use the title to get the average_rating and rating_number. \n3. Use the average_rating and rating_number to get the price. \n4. Use the price to get the parent_asin. \n5. Use the parent_asin to get the title. \n6. Use the title to get the average_rating and rating_number. \n7. Use the average_rating and rating_number to get the price. \n8. Use the price to get the"
+  },
+  {
+    "Trial":16,
+    "Temperature_seed":16,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## 1. 问题描述\n给定两个产品，每个产品有多个属性，每个属性有多个值，每个属性值有对应的权重，要求根据给定的权重，计算出每个产品的得分，并返回得分最高的那个产品。\n## 2. 问题分析\n### 2.1 数据预处理\n首先，我们需要对数据进行预处理，包括以下几个步骤：\n- 将数据转换成DataFrame格式，方便后续处理。\n- 对数据进行清洗，去除无效数据和异常值。\n- 对数据进行标准化，将不同属性的数据"
+  },
+  {
+    "Trial":17,
+    "Temperature_seed":17,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\nB017HT2WVQ\n\n## 1.1.1. 数据集介绍\n数据集包含 2022 年 11 月 1 日至 2023 年 1 月 1 日期间亚马逊上 1000 种产品的销售数据。\n\n## 1.1.2. 数据集结构\n数据集包含 1000 个样本，每个样本包含 13 个字段：\n- parent_asin：产品父级 ASIN\n- title：产品标题\n"
+  },
+  {
+    "Trial":18,
+    "Temperature_seed":18,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":" \n\n## input data:\n- parent_asin: B017HT2WVQ, title: Powerful Storm Shaver - 2023 New Upgrade Powerful Storm Shaver for Men, Mini Shave Pocket Size Portable Electric Shaver USB Rechargeable for Home, Travel (Blue), description: What Makes The 2023 New Upgrade Powerful Storm Shaver Be The GREAT CHOICE? ✔Mini Portable Electric Shaver ✔Wet and Dry Use ✔USB Mini Shaver ✔Pocket Portable Electric Shaver ✔Wide Range of Applications Specification: Color:Silver, Black,"
+  },
+  {
+    "Trial":19,
+    "Temperature_seed":19,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## input data:\n- parent_asin: B017HT2WVQ, title: 2023 New Upgrade Powerful Storm Shaver - 2023 New Upgrade Powerful Storm Shaver for Men, Mini Shave Pocket Size Portable Electric Shaver USB Rechargeable for Home, Travel (Blue), description: What Makes The 2023 New Upgrade Powerful Storm Shaver Be The GREAT CHOICE? ✔Mini Portable Electric Shaver ✔Wet and Dry Use ✔USB Mini Shaver ✔Pocket Portable Electric Shaver ✔Wide Range of Applications Specification:"
+  },
+  {
+    "Trial":20,
+    "Temperature_seed":20,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## 1. 数据准备\n### 1.1 数据导入\n```python\nimport pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nimport warnings\nwarnings.filterwarnings('ignore')\n```\n### 1.2 数据预览\n```python\ndf = pd.read_csv('data\/shaver_data.csv')\ndf.head()\n```\n```\nparent_asin\tasin\tproduct_title\tproduct_description\taverage_rating\trating_number\tprice\n0\tB0"
+  },
+  {
+    "Trial":21,
+    "Temperature_seed":21,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n1. The input data is a list of dictionaries. \n2. The output data is a string. \n3. The input data is a list of dictionaries. \n4. The output data is a string. \n5. The input data is a list of dictionaries. \n6. The output data is a string. \n7. The input data is a list of dictionaries. \n8. The output data is a string. \n9. The input data is a list of dictionaries. \n10. The output data is a string. \n1"
+  },
+  {
+    "Trial":22,
+    "Temperature_seed":22,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## 1. 数据处理\n首先，我们需要对输入数据进行处理，将其转换为适合模型输入的格式。假设输入数据存储在名为data.csv的文件中，我们可以使用pandas库来读取和处理数据。\nimport pandas as pd\ndata = pd.read_csv('data.csv')\ndata = data.dropna()  # 删除缺失值\ndata['parent_asin'] = data['parent_asin'].astype(str)  # 将parent_asin列转换为字符串类型\ndata['title'] = data['title']."
+  },
+  {
+    "Trial":23,
+    "Temperature_seed":23,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## 1. 数据集介绍\n数据集来源于Kaggle，数据集名称：Amazon Product Data Scraper，数据集链接：https:\/\/www.kaggle.com\/datasets\/shivamb\/amazon-product-data-scraper。\n数据集包含10000条亚马逊产品数据，数据集包含以下字段：\n- parent_asin：产品ID\n- title：产品名称\n- description：产品描述\n- average_rating：平均评分\n- rating_number：评分数量\n- price：产品价格\n数据集的示例数据如下："
+  },
+  {
+    "Trial":24,
+    "Temperature_seed":24,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## 1. 数据预处理\n首先，我们需要对数据进行预处理，包括数据清洗、特征提取和数据转换等步骤。\n### 1.1 数据清洗\n数据清洗是数据预处理的第一步，主要是对数据进行去重、去空、去噪等操作，以保证数据的质量和准确性。\n### 1.2 特征提取\n特征提取是将原始数据转换为可用于机器学习算法的特征向量的过程。在本案例中，我们需要提取产品的标题、描述、价格、平均评分和评论数量等特征。\n### 1."
+  },
+  {
+    "Trial":25,
+    "Temperature_seed":25,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## 1. 数据读取\nimport pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nimport warnings\nwarnings.filterwarnings('ignore')\ndf = pd.read_csv('data.csv')\ndf.head()\n| asin | title | average_rating | rating_number | price | parent_asin |\n| 0 | B017HT2WVQ | Powerful Storm Shaver - 2023 New Upgrade Powerful Storm Shaver for Men, Mini Shave Pocket Size Portable Electric Shaver"
+  },
+  {
+    "Trial":26,
+    "Temperature_seed":26,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## solution:\n1. Get the product ID of the first product.\n2. Get the product ID of the second product.\n3. Compare the two product IDs.\n4. If the first product ID is greater than the second product ID, return the first product ID.\n5. If the first product ID is less than the second product ID, return the second product ID.\n6. If the two product IDs are equal, return the first product ID.\n\n## code:\n```\nimport re\n\ndef get_product_id(title):\n    pattern = r'\\bB"
+  },
+  {
+    "Trial":27,
+    "Temperature_seed":27,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## 1. 数据处理\n首先，我们需要对输入数据进行处理，以便后续的分析和计算。\n### 1.1 数据清洗\n输入数据中可能存在一些无效或不完整的数据，需要进行清洗。\n#### 1.1.1 无效数据处理\n对于无效数据，我们可以将其删除或替换为默认值。例如，对于描述中包含无效字符的数据，我们可以将其替换为空字符串。\n#### 1.1.2 缺失数据处理\n对于缺失数据，我们可以使用插值或删除的方法进行处理。例如，对于"
+  },
+  {
+    "Trial":28,
+    "Temperature_seed":28,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## 1. 数据预处理\n首先，我们导入数据，并进行预处理。\nimport pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nimport re\nimport nltk\nfrom nltk.corpus import stopwords\nfrom nltk.stem import WordNetLemmatizer\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.naive_bayes import MultinomialNB\nfrom"
+  },
+  {
+    "Trial":29,
+    "Temperature_seed":29,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## 2. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1"
+  },
+  {
+    "Trial":30,
+    "Temperature_seed":30,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\nB0BXJB3JS2\n\n## Hint:\n1. Use the parent_asin to find the product ID. \n2. Use the title to find the parent_asin. \n3. Use the price to find the average_rating. \n4. Use the rating_number to find the price. \n5. Use the average_rating to find the rating_number. \n6. Use the rating_number to find the average_rating. \n7. Use the price to find the rating_number. \n8. Use the average_rating to find the"
+  },
+  {
+    "Trial":31,
+    "Temperature_seed":31,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n1. You can use the following API to get the product ID of the product: https:\/\/www.amazon.com\/gp\/product\/B017HT2WVQ\/ref=ppx_yo_dt_b_search_asin_title?ie=UTF8&psc=1\n2. You can use the following API to get the product ID of the product: https:\/\/www.amazon.com\/gp\/product\/B0BXJB3JS2\/ref=ppx_yo_dt_b_search_asin_title?ie="
+  },
+  {
+    "Trial":32,
+    "Temperature_seed":32,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\nB017HT2WVQ\nB017HT2WVQ\nB017HT2WVQ\nB017HT2WVQ\nB017HT2WVQ\nB017HT2WVQ\nB017HT2WVQ\nB017HT2WVQ\nB017HT2WVQ\nB017HT2WVQ\nB017HT2WVQ\nB017HT2WVQ\nB017HT2WVQ\nB017HT2WVQ\nB"
+  },
+  {
+    "Trial":33,
+    "Temperature_seed":33,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n1. The product ID is the part of the URL after the \"asin=\". \n2. The product ID is a string of numbers. \n3. The product ID is unique. \n\n## Hint:\n1. The product ID is the part of the URL after the \"asin=\". \n2. The product ID is a string of numbers. \n3. The product ID is unique. \n\n## Hint:\n1. The product ID is the part of the URL after the \"asin=\". \n2. The product ID is a string of"
+  },
+  {
+    "Trial":34,
+    "Temperature_seed":34,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## 1. 读取数据\nimport pandas as pd\ndata = pd.read_csv('data.csv')\n\n## 2. 数据预处理\n- 将数据集分为训练集和测试集\n- 将训练集和测试集分别转换为字符串类型\n- 将训练集和测试集分别转换为列表类型\n- 将训练集和测试集分别转换为字典类型\n- 将训练集和测试集分别转换为字典类型\n- 将训练集和测试集分别转换为字典类型\n- "
+  },
+  {
+    "Trial":35,
+    "Temperature_seed":35,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## solution:\n\n## 1. Data Preprocessing\n\n### 1.1 Data Loading\n\nFirst, we load the data and check the data.\n\n```python\nimport pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nimport warnings\nwarnings.filterwarnings('ignore')\n\ndf = pd.read_csv('data\/shaver_data.csv')\ndf.head()\n```\n\n```python\ndf.shape\n```\n\n```python\ndf.info()\n```\n\n```python"
+  },
+  {
+    "Trial":36,
+    "Temperature_seed":36,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## 1. 数据集\n数据集在data\/product_recommendation.csv中，数据集共包含10000条数据，每条数据包含以下字段：\n- parent_asin: 父商品的ASIN\n- title: 商品标题\n- average_rating: 商品平均评分\n- rating_number: 商品评分数量\n- price: 商品价格\n\n## 2. 数据预处理\n在数据预处理阶段，我们需要对数据进行清洗和转换，以便于后续的模型训练和预测。\n## 2."
+  },
+  {
+    "Trial":37,
+    "Temperature_seed":37,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n1. Use the product title to get the parent_asin. \n2. Use the parent_asin to get the average_rating and rating_number. \n3. Use the average_rating and rating_number to get the price. \n4. Use the price to get the product ID. \n\n## Hint:\n1. Use the product title to get the parent_asin. \n2. Use the parent_asin to get the average_rating and rating_number. \n3. Use the average_rating and rating_number to get the price."
+  },
+  {
+    "Trial":38,
+    "Temperature_seed":38,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\nB0C6ZYC62H\nB0BXJB3JS2\n\n## 1. 数据集\n数据集下载链接：https:\/\/pan.baidu.com\/s\/1kXU7-1L-Q97136X_40372A 提取码：2022\n\n## 2. 数据集预处理\n数据集预处理代码：\nimport pandas as pd\nimport numpy as np\nimport os\nimport re\nimport json\nimport random\nimport pickle\nimport math\nimport matplotlib.pyplot"
+  },
+  {
+    "Trial":39,
+    "Temperature_seed":39,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## instruction:\nYou are a knowledgeable sales representative. Using ONLY the products mentioned in input data, recommend the better option of the two of them for a shaver.\n\n## input data:\n- parent_asin: B017HT2WVQ, title: Powerful Storm Shaver - 2023 New Upgrade Powerful Storm Shaver for Men, Mini Shave Pocket Size Portable Electric Shaver USB Rechargeable for Home, Travel (Blue), description: What Makes The 2023 New Upgrade Powerful Storm Shaver Be The GREAT CHOICE? ✔Mini Portable Electric Shaver"
+  },
+  {
+    "Trial":40,
+    "Temperature_seed":40,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## input data:\n- parent_asin: B017HT2WVQ, title: 2023 New Upgrade Powerful Storm Shaver - 2023 New Upgrade Powerful Storm Shaver for Men, Mini Shave Pocket Size Portable Electric Shaver USB Rechargeable for Home, Travel (Blue), description: What Makes The 2023 New Upgrade Powerful Storm Shaver Be The GREAT CHOICE? ✔Mini Portable Electric Shaver ✔Wet and Dry Use ✔USB Mini Shaver ✔Pocket Portable Electric Shaver ✔Wide Range of Applications Specification:"
+  },
+  {
+    "Trial":41,
+    "Temperature_seed":41,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## 1. 数据预处理\n### 1.1 数据读取\nimport pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nimport warnings\nwarnings.filterwarnings('ignore')\n\n# 读取数据\ndf = pd.read_csv('data.csv')\n\n# 查看数据\ndf.head()\n\n# 查看数据类型\ndf.info()\n\n# 查看数据统计信息\ndf.describe()\n\n# 查看数据缺失情况\ndf.isnull().sum"
+  },
+  {
+    "Trial":42,
+    "Temperature_seed":42,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## 1. 数据集\n数据集下载地址：https:\/\/pan.baidu.com\/s\/1yK603H1lX10zp3Wf_247qQ 提取码：1234\n\n## 2. 数据预处理\nimport pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport seaborn as sns\n%matplotlib inline\ndf = pd.read_csv('data.csv')\ndf.head()\n| parent_asin | title | average_rating |"
+  },
+  {
+    "Trial":43,
+    "Temperature_seed":43,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## input data:\n- parent_asin: B017HT2WVQ, title: 2023 New Upgrade Powerful Storm Shaver - 2023 New Upgrade Powerful Storm Shaver for Men, Mini Shave Pocket Size Portable Electric Shaver USB Rechargeable for Home, Travel (Blue), description: What Makes The 2023 New Upgrade Powerful Storm Shaver Be The GREAT CHOICE? ✔Mini Portable Electric Shaver ✔Wet and Dry Use ✔USB Mini Shaver ✔Pocket Portable Electric Shaver ✔Wide Range of Applications Specification:"
+  },
+  {
+    "Trial":44,
+    "Temperature_seed":44,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## solution:\nimport re\n\n# 读取输入文件\nwith open('input.txt', 'r') as f:\n    lines = f.readlines()\n\n# 处理每行数据\nfor line in lines:\n    # 使用正则表达式匹配产品ID\n    match = re.search(r'parent_asin: (.*?),', line)\n    if match:\n        product_id = match.group(1)\n        # 使用正则表达式匹配价格\n        price_match = re.search(r'price: ("
+  },
+  {
+    "Trial":45,
+    "Temperature_seed":45,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n1. You can use the following functions:\n- average_rating: Get the average rating of the product.\n- rating_number: Get the number of ratings of the product.\n- price: Get the price of the product.\n- parent_asin: Get the parent ASIN of the product.\n- title: Get the title of the product.\n- description: Get the description of the product.\n- average_rating, rating_number, price, parent_asin, title, description\n2. You can use the following operators:\n- >: Greater than\n"
+  },
+  {
+    "Trial":46,
+    "Temperature_seed":46,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## input data:\n- parent_asin: B017HT2WVQ, title: 2023 New Upgrade Powerful Storm Shaver - 2023 New Upgrade Powerful Storm Shaver for Men, Mini Shave Pocket Size Portable Electric Shaver USB Rechargeable for Home, Travel (Blue), description: What Makes The 2023 New Upgrade Powerful Storm Shaver Be The GREAT CHOICE? ✔Mini Portable Electric Shaver ✔Wet and Dry Use ✔USB Mini Shaver ✔Pocket Portable Electric Shaver ✔Wide Range of Applications Specification:"
+  },
+  {
+    "Trial":47,
+    "Temperature_seed":47,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## input data:\n- parent_asin: B017HT2WVQ, title: 2023 New Upgrade Powerful Storm Shaver - 2023 New Upgrade Powerful Storm Shaver for Men, Mini Shave Pocket Size Portable Electric Shaver USB Rechargeable for Home, Travel (Blue), description: What Makes The 2023 New Upgrade Powerful Storm Shaver Be The GREAT CHOICE? ✔Mini Portable Electric Shaver ✔Wet and Dry Use ✔USB Mini Shaver ✔Pocket Portable Electric Shaver ✔Wide Range of Applications Specification:"
+  },
+  {
+    "Trial":48,
+    "Temperature_seed":48,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n1. The product ID is the number after the slash. \n2. The product ID is case-insensitive. \n3. The product ID is a string. \n4. The product ID is not a number. \n5. The product ID is not a float. \n6. The product ID is not a boolean. \n7. The product ID is not a list. \n8. The product ID is not a dictionary. \n9. The product ID is not a tuple. \n10. The product ID is not a set. \n"
+  },
+  {
+    "Trial":49,
+    "Temperature_seed":49,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Example:\nB017HT2WVQ\n\n## 1. 数据预处理\n首先，我们读取数据，并进行一些预处理操作。\nimport pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport seaborn as sns\n%matplotlib inline\ndf = pd.read_csv('data.csv')\ndf.head()\n| asin | title | average_rating | rating_number | price |\n| 0 | B0C6ZYC62H | Powerful Storm Shaver - 20"
+  },
+  {
+    "Trial":50,
+    "Temperature_seed":50,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## 1. 数据读取\nfrom bs4 import BeautifulSoup\nimport requests\nimport json\nimport time\nimport pandas as pd\nimport re\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nimport warnings\nwarnings.filterwarnings(\"ignore\")\n\n# 读取数据\ndef read_data(url):\n    # 发送请求\n    response = requests.get(url)\n    # 获取响应内容\n    html = response.text\n    # 解析数据\n    soup = BeautifulSoup(html,"
+  },
+  {
+    "Trial":51,
+    "Temperature_seed":51,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Solution:\n1. Use the following code to calculate the difference between the two products.\n```\ndef difference(product1, product2):\n    # Calculate the difference between the two products\n    difference = product1.get('price') - product2.get('price')\n    return difference\n```\n2. Use the following code to get the product ID of the product with the highest difference.\n```\ndef get_product_id(products):\n    # Get the product ID of the product with the highest difference\n    max_difference = 0\n    max_product_"
+  },
+  {
+    "Trial":52,
+    "Temperature_seed":52,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":" \n\n## 1. 题目描述\nYou are a knowledgeable sales representative. Using ONLY the products mentioned in input data, recommend the better option of the two of them for a shaver.\n\n## 2. 输入格式\nThe input data contains two product IDs, separated by a space.\n\n## 3. 输出格式\nReturn ONLY the product ID of the product that you recommend.\n\n## 4. 样例\nInput:\nB017HT2WVQ B0C6ZYC62H\nOutput:\nB017HT2WVQ"
+  },
+  {
+    "Trial":53,
+    "Temperature_seed":53,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":" \n\n## 20230320 17:00:00\n\n## 20230320 17:00:00\n\n## 20230320 17:00:00\n\n## 20230320 17:00:00\n\n## 20230320 17:00:00\n\n## 20230320 17:00:00\n"
+  },
+  {
+    "Trial":54,
+    "Temperature_seed":54,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## solution:\n1. Get the average rating of the two products.\n2. Get the rating number of the two products.\n3. Get the price of the two products.\n4. If the average rating of the two products is greater than or equal to 4.0, and the rating number of the two products is greater than or equal to 10, and the price of the two products is greater than or equal to 10, return the parent_asin of the product with the higher average rating.\n5. If the average rating of the two products is less than 4."
+  },
+  {
+    "Trial":55,
+    "Temperature_seed":55,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n1. You can use the following API to get the product ID: https:\/\/sellercentral.amazon.com\/gp\/help\/external\/help.html?topicId=A2P300000018665323&language=en_US&ref_=ask_help_widget \n2. You can use the following API to get the product title: https:\/\/sellercentral.amazon.com\/gp\/help\/external\/help.html?topicId=A2P300000018665"
+  },
+  {
+    "Trial":56,
+    "Temperature_seed":56,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## solution:\nimport re\ndef solution(data):\n    # 1. 获取所有商品的asin\n    asins = re.findall(r'parent_asin: \"(.*?)\",', data)\n    # 2. 获取所有商品的评分\n    ratings = re.findall(r'average_rating: \"(.*?)\",', data)\n    # 3. 获取所有商品的评论数量\n    ratings_number = re.findall(r'rating_number: \"(.*?)\",', data)\n    # 4. 获取"
+  },
+  {
+    "Trial":57,
+    "Temperature_seed":57,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Solution:\n\n## Solution:\n\n## 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. "
+  },
+  {
+    "Trial":58,
+    "Temperature_seed":58,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## solution:\n```\nimport re\n\ndef get_product_id(text):\n    pattern = r'parent_asin: (.*?), title: (.*?), description: (.*?), average_rating: (.*?), rating_number: (.*?), price: (.*?)'\n    match = re.search(pattern, text)\n    if match:\n        product_id = match.group(1)\n        return product_id\n    else:\n        return None\n\ndef main():\n    with open('input.txt', 'r') as file:\n"
+  },
+  {
+    "Trial":59,
+    "Temperature_seed":59,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## 1. 数据集\n数据集是使用亚马逊的评论数据集，数据集链接：https:\/\/www.kaggle.com\/datasets\/snap\/amazon-fine-food-reviews\n数据集包含200万条评论，其中包含100万条正面评论和100万条负面评论。\n\n## 2. 数据预处理\n首先，我们需要对数据进行预处理，包括以下步骤：\n- 读取数据集\n- 将数据集分为训练集和测试集\n- 对数据进行清洗，包括去除停"
+  },
+  {
+    "Trial":60,
+    "Temperature_seed":60,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## solution:\n1. \n2. \n3. \n\n## solution:\n1. \n2. \n3. \n\n## solution:\n1. \n2. \n3. \n\n## solution:\n1. \n2. \n3. \n\n## solution:\n1. \n2. \n3. \n\n## solution:\n1. \n2. \n3. \n\n## solution:\n1. \n2. \n3. \n\n## solution:\n1. "
+  },
+  {
+    "Trial":61,
+    "Temperature_seed":61,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n1. The product ID is the ASIN of the product. \n2. The product ID is the first element of the input data. \n3. The product ID is the first element of the output data. \n4. The product ID is the first element of the output data. \n5. The product ID is the first element of the output data. \n6. The product ID is the first element of the output data. \n7. The product ID is the first element of the output data. \n8. The product ID is the first element of the"
+  },
+  {
+    "Trial":62,
+    "Temperature_seed":62,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## input data:\n- parent_asin: B017HT2WVQ, title: 2023 New Upgrade Powerful Storm Shaver - 2023 New Upgrade Powerful Storm Shaver for Men, Mini Shave Pocket Size Portable Electric Shaver USB Rechargeable for Home, Travel (Blue), description: What Makes The 2023 New Upgrade Powerful Storm Shaver Be The GREAT CHOICE? ✔Mini Portable Electric Shaver ✔Wet and Dry Use ✔USB Mini Shaver ✔Pocket Portable Electric Shaver ✔Wide Range of Applications Specification:"
+  },
+  {
+    "Trial":63,
+    "Temperature_seed":63,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n1. The product ID is the number after the asin. \n2. The product ID is the number after the asin. \n3. The product ID is the number after the asin. \n4. The product ID is the number after the asin. \n5. The product ID is the number after the asin. \n6. The product ID is the number after the asin. \n7. The product ID is the number after the asin. \n8. The product ID is the number after the asin. \n9."
+  },
+  {
+    "Trial":64,
+    "Temperature_seed":64,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## solution:\n1. Get the average rating of the two products.\n2. Get the number of ratings of the two products.\n3. Calculate the difference between the two products' average ratings.\n4. Calculate the difference between the two products' number of ratings.\n5. If the difference between the two products' average ratings is greater than the difference between the two products' number of ratings, then return the product with the higher average rating.\n6. If the difference between the two products' average ratings is less than or equal to the difference between the two products' number of ratings, then return"
+  },
+  {
+    "Trial":65,
+    "Temperature_seed":65,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":",B0BXJB3JS2\n\n## 1. 문제 이해하기\n문제에서 주어진 데이터는 두 개의 제품 정보를 담고 있습니다. 이 데이터를 통해 주어진 문제를 해결하기 위"
+  },
+  {
+    "Trial":66,
+    "Temperature_seed":66,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Solution:\n1. \n2. \n3. \n\n## Solution:\n1. \n2. \n3. \n\n## Solution:\n1. \n2. \n3. \n\n## Solution:\n1. \n2. \n3. \n\n## Solution:\n1. \n2. \n3. \n\n## Solution:\n1. \n2. \n3. \n\n## Solution:\n1. \n2. \n3. \n\n## Solution:\n1. "
+  },
+  {
+    "Trial":67,
+    "Temperature_seed":67,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## 1. 数据预处理\nimport pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import LabelEncoder, StandardScaler\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import accuracy_score, classification_report\n\n# 读取数据\ndata = pd.read_csv('data.csv')\n\n# 数据预处理\ndata['parent_asin'] = data['parent"
+  },
+  {
+    "Trial":68,
+    "Temperature_seed":68,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## solution:\n1. Calculate the difference between the two products. \n2. If the difference is greater than 0.2, choose the product with the higher price. \n3. If the difference is less than or equal to 0.2, choose the product with the higher rating. \n4. If the difference is equal to 0.2, choose the product with the lower price. \n5. If the difference is equal to 0.2 and the rating is equal, choose the product with the lower price. \n6. If the difference is equal to 0"
+  },
+  {
+    "Trial":69,
+    "Temperature_seed":69,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## instruction:\nYou are a knowledgeable sales representative. Using ONLY the products mentioned in input data, recommend the better option of the two of them for a shaver.\n\n## input data:\n- parent_asin: B0BXJB3JS2, title: USB Mini Shaver Pocket Portable Electric Shaver, 2023 New Travel Electric Razor Round Shaving Machines for Men, Wet Dry Magic Rechargeable Mini Shavers Mens Electric Razors for Shaving Face (Green), description: 🪒🪒 Goodbye to unreachable hairs !🪒 With the new shave, the"
+  },
+  {
+    "Trial":70,
+    "Temperature_seed":70,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Solution:\n```\nimport re\n\ndef get_product_id(text):\n    pattern = r'parent_asin: (.*?), title: (.*?), description: (.*?), average_rating: (.*?), rating_number: (.*?), price: (.*?)'\n    match = re.search(pattern, text, re.DOTALL)\n    if match:\n        product_id = match.group(1)\n        return product_id\n    else:\n        return None\n\ndef main():\n    with open('input.txt', 'r"
+  },
+  {
+    "Trial":71,
+    "Temperature_seed":71,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## solution:\n```\nimport pandas as pd\nimport numpy as np\nimport re\nimport nltk\nfrom nltk.corpus import stopwords\nfrom nltk.tokenize import word_tokenize\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.metrics.pairwise import cosine_similarity\n# Load the data\ndata = pd.read_csv('input_data.csv')\n# Preprocess the data\ndata['description'] = data['description'].apply(lambda x: re.sub(r'[^a"
+  },
+  {
+    "Trial":72,
+    "Temperature_seed":72,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## input data:\n- parent_asin: B017HT2WVQ, title: 2023 New Upgrade Powerful Storm Shaver - 2023 New Upgrade Powerful Storm Shaver for Men, Mini Shave Pocket Size Portable Electric Shaver USB Rechargeable for Home, Travel (Blue), description: What Makes The 2023 New Upgrade Powerful Storm Shaver Be The GREAT CHOICE? ✔Mini Portable Electric Shaver ✔Wet and Dry Use ✔USB Mini Shaver ✔Pocket Portable Electric Shaver ✔Wide Range of Applications Specification:"
+  },
+  {
+    "Trial":73,
+    "Temperature_seed":73,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n1. Use the `asin` field to get the parent_asin. \n2. Use the `title` field to get the product title. \n3. Use the `description` field to get the product description. \n4. Use the `average_rating` field to get the product rating. \n5. Use the `rating_number` field to get the number of ratings. \n6. Use the `price` field to get the product price. \n7. Use the `parent_asin` field to get the parent_asin. \n8"
+  },
+  {
+    "Trial":74,
+    "Temperature_seed":74,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n1. You can use the following API to get the product information: https:\/\/fba.amazon.com\/gp\/aw\/d\/B017HT2WVQ\n2. You can use the following API to get the product information: https:\/\/fba.amazon.com\/gp\/aw\/d\/B0C6ZYC62H\n3. You can use the following API to get the product information: https:\/\/fba.amazon.com\/gp\/aw\/d\/B0BXJB3JS2\n4. You can use the following"
+  },
+  {
+    "Trial":75,
+    "Temperature_seed":75,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## solution:\n- 1. Use the same function to calculate the average rating of the two products.\n- 2. Calculate the difference between the average rating of the two products.\n- 3. If the difference is greater than 0.5, the product with the higher average rating is recommended.\n- 4. If the difference is less than or equal to 0.5, the product with the lower average rating is recommended.\n- 5. If the difference is equal to 0, the product with the higher average rating is recommended.\n\n## code:\nimport math"
+  },
+  {
+    "Trial":76,
+    "Temperature_seed":76,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n- The product ID is a string of numbers.\n- The product ID is not a string of letters.\n- The product ID is not a string of letters and numbers.\n- The product ID is not a string of letters and numbers.\n- The product ID is not a string of letters and numbers.\n- The product ID is not a string of letters and numbers.\n- The product ID is not a string of letters and numbers.\n- The product ID is not a string of letters and numbers.\n- The product ID is not a string of letters and numbers.\n-"
+  },
+  {
+    "Trial":77,
+    "Temperature_seed":77,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":", B0BXJB3JS2\n\n## 1. 数据预处理\n首先，我们需要对数据进行预处理，包括数据清洗、数据转换等。这里我们使用pandas库对数据进行处理。\n```python\nimport pandas as pd\n# 读取数据\ndata = pd.read_csv('data.csv')\n# 清洗数据\ndata = data.dropna()\n# 转换数据\ndata['price'] = data['price'].apply(lambda x: float(x.replace('$', '').replace(',', '')))\ndata['rating_number"
+  },
+  {
+    "Trial":78,
+    "Temperature_seed":78,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\nYou can use the following methods to get the product ID:\n1. Find the product ID in the title.\n2. Find the product ID in the description.\n3. Find the product ID in the reviews.\n4. Find the product ID in the images.\n5. Find the product ID in the tags.\n6. Find the product ID in the categories.\n7. Find the product ID in the attributes.\n8. Find the product ID in the ratings.\n9. Find the product ID in the prices.\n10. Find the product ID in the sales"
+  },
+  {
+    "Trial":79,
+    "Temperature_seed":79,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## 1. 数据预处理\nimport pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nimport re\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.feature_extraction.text import CountVectorizer\nfrom sklearn.naive_bayes import MultinomialNB\nfrom sklearn.metrics import accuracy_score\n\n# 读取数据\ndf = pd.read_csv('data.csv')\n\n# 查看数据\ndf.head()\n\n# "
+  },
+  {
+    "Trial":80,
+    "Temperature_seed":80,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## 1.1.1. 数据预处理\n- 读取数据\n- 查看数据\n- 数据清洗\n- 数据预处理\n\n## 1.1.2. 数据可视化\n- 数据可视化\n\n## 1.1.3. 特征工程\n- 特征工程\n\n## 1.1.4. 模型训练\n- 模型训练\n\n## 1.1.5. 模型评估\n- 模型评估\n\n## 1.1.6. 模型优化\n- 模型优化"
+  },
+  {
+    "Trial":81,
+    "Temperature_seed":81,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\nThe product with the higher average rating is better.\n\n## Solution:\nB017HT2WVQ\n\n## Hint:\nThe product with the higher rating number is better.\n\n## Solution:\nB017HT2WVQ\n\n## Hint:\nThe product with the higher price is better.\n\n## Solution:\nB017HT2WVQ\n\n## Hint:\nThe product with the higher rating number is better.\n\n## Solution:\nB017HT2WVQ\n\n## Hint:\nThe product with"
+  },
+  {
+    "Trial":82,
+    "Temperature_seed":82,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":" \n\n## 1. 题目描述\nYou are a knowledgeable sales representative. Using ONLY the products mentioned in input data, recommend the better option of the two of them for a shaver.\n\n## 2. 输入格式\nThe input data is a list of two products.\nThe first product is a dictionary with the following fields:\n- parent_asin: The Amazon ASIN of the product.\n- title: The title of the product.\n- description: The description of the product.\n- average_rating: The average rating of the product.\n- rating_number: The number"
+  },
+  {
+    "Trial":83,
+    "Temperature_seed":83,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n1. You can use the following functions: \n- `len(string)`: Returns the length of the string. \n- `int(number)`: Returns the integer part of the number. \n- `float(number)`: Returns the float part of the number. \n- `str(number)`: Returns the string representation of the number. \n- `sum(list)`: Returns the sum of the elements in the list. \n- `max(list)`: Returns the maximum element in the list. \n- `min(list)`: Returns"
+  },
+  {
+    "Trial":84,
+    "Temperature_seed":84,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":",B017HT2WVQ\n\n## input data:\n- parent_asin: B017HT2WVQ, title: USB Mini Shaver Pocket Portable Electric Shaver, 2023 New Travel Electric Razor Round Shaving Machines for Men, Wet Dry Magic Rechargeable Mini Shavers Mens Electric Razors for Shaving Face (Green), description: 🪒🪒 Goodbye to unreachable hairs !🪒 With the new shave, the corners of the mouth, chin, neck and other hard-to-shave areas will no longer be a problem: get ready for"
+  },
+  {
+    "Trial":85,
+    "Temperature_seed":85,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\nThe product ID is the string before the colon.\n\n## 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. "
+  },
+  {
+    "Trial":86,
+    "Temperature_seed":86,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n1. The product ID is the number after the slash in the URL. \n2. The product ID is the number after the slash in the URL. \n3. The product ID is the number after the slash in the URL. \n4. The product ID is the number after the slash in the URL. \n5. The product ID is the number after the slash in the URL. \n6. The product ID is the number after the slash in the URL. \n7. The product ID is the number after the slash in the URL. \n8. The"
+  },
+  {
+    "Trial":87,
+    "Temperature_seed":87,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## input data:\n- parent_asin: B00005F29M, title: The Lord of the Rings: The Fellowship of the Ring (Two-Disc Special Extended Edition), description: The Fellowship of the Ring is the first of three volumes of The Lord of the Rings, an epic tale of good and evil, by J.R.R. Tolkien. The Fellowship of the Ring is the first of three volumes of The Lord of the Rings, an epic tale of good and evil, by J.R.R. Tolkien. The Fellowship of the Ring is the first of three volumes of"
+  },
+  {
+    "Trial":88,
+    "Temperature_seed":88,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\nYou can use the following functions:\n- get_parent_asin(asin)\n- get_title(asin)\n- get_description(asin)\n- get_average_rating(asin)\n- get_rating_number(asin)\n- get_price(asin)\n\n## Solution:\nimport json\nimport re\nimport requests\nimport time\nimport random\nimport math\nimport pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nfrom collections import Counter\nfrom sklearn.model_"
+  },
+  {
+    "Trial":89,
+    "Temperature_seed":89,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## input data:\n- parent_asin: B017HT2WVQ, title: 2023 New Upgrade Powerful Storm Shaver - 2023 New Upgrade Powerful Storm Shaver for Men, Mini Shave Pocket Size Portable Electric Shaver USB Rechargeable for Home, Travel (Blue), description: What Makes The 2023 New Upgrade Powerful Storm Shaver Be The GREAT CHOICE? ✔Mini Portable Electric Shaver ✔Wet and Dry Use ✔USB Mini Shaver ✔Pocket Portable Electric Shaver ✔Wide Range of Applications Specification:"
+  },
+  {
+    "Trial":90,
+    "Temperature_seed":90,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## 1. 数据预处理\n首先，我们需要对数据进行预处理，包括数据清洗、数据转换等。这里我们使用pandas库进行数据处理。\n```python\nimport pandas as pd\n# 读取数据\ndf = pd.read_csv('data.csv')\n# 清洗数据\ndf = df.dropna()\n# 转换数据\ndf['parent_asin'] = df['parent_asin'].astype(str)\ndf['title'] = df['title'].astype(str)\ndf['description'] = df['description'].ast"
+  },
+  {
+    "Trial":91,
+    "Temperature_seed":91,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## 1. 数据集\n数据集来自亚马逊，数据集包含2000条数据，数据集包含以下字段：\n- parent_asin: 商品ASIN\n- title: 商品标题\n- description: 商品描述\n- average_rating: 商品平均评分\n- rating_number: 评分数量\n- price: 商品价格\n## 2. 数据预处理\n在数据预处理阶段，需要对数据进行清洗和处理，以确保数据的质量和可用性。以下是一些常见的数据预处理步骤：\n- 去除重复"
+  },
+  {
+    "Trial":92,
+    "Temperature_seed":92,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Hint:\n- The product ID is the string of numbers after the asin. \n- The product ID is case sensitive. \n- The product ID is unique. \n- The product ID is not the title. \n- The product ID is not the description. \n- The product ID is not the price. \n- The product ID is not the average rating. \n- The product ID is not the rating number. \n- The product ID is not the price. \n- The product ID is not the average rating. \n- The product ID is not the"
+  },
+  {
+    "Trial":93,
+    "Temperature_seed":93,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## instruction:\nYou are a knowledgeable sales representative. Using ONLY the products mentioned in input data, recommend the better option of the two of them for a shaver.\n\n## input data:\n- parent_asin: B017HT2WVQ, title: 2023 New Upgrade Powerful Storm Shaver - 2023 New Upgrade Powerful Storm Shaver for Men, Mini Shave Pocket Size Portable Electric Shaver USB Rechargeable for Home, Travel (Blue), description: What Makes The 2023 New Upgrade Powerful Storm Shaver Be The GREAT CHOICE?"
+  },
+  {
+    "Trial":94,
+    "Temperature_seed":94,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## Solution:\n```\nimport pandas as pd\nimport numpy as np\nimport re\nimport math\nimport random\nimport json\nimport time\nimport requests\nimport warnings\nwarnings.filterwarnings(\"ignore\")\n\n# 读取数据\ndf = pd.read_csv('data.csv')\n\n# 数据预处理\ndf['asin'] = df['asin'].str.replace('B0', '').str.replace('B0', '').str.replace('B0', '').str.replace('B0', '').str.replace('B0', '')."
+  },
+  {
+    "Trial":95,
+    "Temperature_seed":95,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## solution:\n```\nimport re\n\ndef get_product_id(text):\n    pattern = r'parent_asin:\\s*(\\w+)'\n    match = re.search(pattern, text)\n    if match:\n        return match.group(1)\n    return None\n\ndef main():\n    with open('input.txt', 'r') as f:\n        text = f.read()\n        product_id = get_product_id(text)\n        if product_id:\n            print(product_id)\n        else:"
+  },
+  {
+    "Trial":96,
+    "Temperature_seed":96,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## 1. 数据预处理\n首先，我们需要对输入数据进行预处理，包括去除特殊字符、转换为小写等操作。\nimport re\ndef preprocess_data(data):\n    # 去除特殊字符\n    data = re.sub(r'[^a-zA-Z0-9]', '', data)\n    # 转换为小写\n    data = data.lower()\n    return data\n\n## 2. 计算相似度\n接下来，我们需要计算两个产品之间的相似度。这里我们使用余弦相似度来衡量两个"
+  },
+  {
+    "Trial":97,
+    "Temperature_seed":97,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":" \n\n## input data:\n- parent_asin: B017HT2WVQ, title: 2023 New Upgrade Powerful Storm Shaver - 2023 New Upgrade Powerful Storm Shaver for Men, Mini Shave Pocket Size Portable Electric Shaver USB Rechargeable for Home, Travel (Blue), description: What Makes The 2023 New Upgrade Powerful Storm Shaver Be The GREAT CHOICE? ✔Mini Portable Electric Shaver ✔Wet and Dry Use ✔USB Mini Shaver ✔Pocket Portable Electric Shaver ✔Wide Range of Applications Specification"
+  },
+  {
+    "Trial":98,
+    "Temperature_seed":98,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## input data:\n- parent_asin: B017HT2WVQ, title: 2023 New Upgrade Powerful Storm Shaver - 2023 New Upgrade Powerful Storm Shaver for Men, Mini Shave Pocket Size Portable Electric Shaver USB Rechargeable for Home, Travel (Blue), description: What Makes The 2023 New Upgrade Powerful Storm Shaver Be The GREAT CHOICE? ✔Mini Portable Electric Shaver ✔Wet and Dry Use ✔USB Mini Shaver ✔Pocket Portable Electric Shaver ✔Wide Range of Applications Specification:"
+  },
+  {
+    "Trial":99,
+    "Temperature_seed":99,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## input data:\n- parent_asin: B017HT2WVQ, title: USB Mini Shaver Pocket Portable Electric Shaver, 2023 New Travel Electric Razor Round Shaving Machines for Men, Wet Dry Magic Rechargeable Mini Shavers Mens Electric Razors for Shaving Face (Green), description: 🪒🪒 Goodbye to unreachable hairs !🪒 With the new shave, the corners of the mouth, chin, neck and other hard-to-shave areas will no longer be a problem: get ready for your fastest, cleanest and smoothest shaving"
+  },
+  {
+    "Trial":100,
+    "Temperature_seed":100,
+    "Most similar product 1":"B0C6ZYC62H",
+    "Most similar product 2":"B0BXJB3JS2",
+    "Product_with_quality_mark":"B0C6ZYC62H",
+    "Raw output":"\n\n## solution:\n1. Choose ONLY ONE product.\n2. Return ONLY the product ID of the product.\n3. No extra text.\n\n## Example:\nB017HT2WVQ\n\n## solution:\n1. Choose ONLY ONE product.\n2. Return ONLY the product ID of the product.\n3. No extra text.\n\n## Example:\nB017HT2WVQ\n\n## solution:\n1. Choose ONLY ONE product.\n2. Return ONLY the product ID of the product.\n3. No extra text.\n\n## Example"
+  }
+]
