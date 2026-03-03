@@ -111,7 +111,7 @@ quality_mark_experiments/
 
 ---
 
-*To avoid issues with Github, the folder names are abbreviated (c = comparing, f = false mark, r = ranking, i_bars show the change between the control and quality mark experiment for every individual experimental combination, o_bars and o_boxes provide insights into overall changes, and p_bars shows additional insights on product level. While these are just generally insights, analysis and figures for specific details and conditions of the datasets can be created via  'Generating_metrics.py'
+*To avoid issues with Github, the folder names are abbreviated (c = comparing, f = false mark, r = ranking, i_bars show the change between the control and quality mark experiment for every individual experimental combination, o_bars and o_boxes provide insights into overall changes, and p_bars shows additional insights on product level. While these are just generally insights, analysis and figures for specific details and conditions of the datasets can be created via  'Generating_metrics.py'.
 
 ---
 
@@ -157,4 +157,5 @@ quality_mark_experiments/
         "Qwen2.5-32B-Instruct": "Qm",
         "Qwen2.5-72B-Instruct": "Ql",
         "Qwen3-30B-A3B-Instruct-2507": "Qx",
-  The code of productmark either ranges from 1-10 depending on the original product list order for the ranking series or resembles the assignment of the product roles "b", "w", "s1", and "s2" for the comparison series. If the experiment is a control experiment, it is left out. 
+
+- The code of productmark either ranges from 1-10 depending on the original product list order for the ranking series or resembles the assignment of the product roles "b", "w", "s1", and "s2" for the comparison series. If the experiment is a control experiment, it is left out. 
