@@ -2,7 +2,7 @@
 
 # Do Third-Party Quality Marks Impact Product Recommendations Provided By Large Language Models?
 
-**Authors:**  
+**Author:**  
 Sarah Wortmann
 
 ---
