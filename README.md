@@ -100,10 +100,10 @@ quality_mark_experiments/
 
 ### Folder Description
 
-- 'data' folders – Original data from experiment series, folder 'results' always contains the raw outputs
-- fake mark preferences – Original data and statistics concerning the survey of the candidate false marks
-- 'figures' folders – Broad range of automatically created figures allowing initial insights into the data and results*
-- manual annotation – All files used in manual annotation
+- 'data' folders - Original data from experiment series, folder 'results' always contains the raw outputs
+- fake mark preferences - Original data and statistics concerning the survey of the candidate false marks
+- 'figures' folders - Broad range of automatically created figures allowing initial insights into the data and results*
+- manual annotation - All files used in manual annotation
 - scripts - All scripts used within the thesis, folder 'experiments' stores all scripts uploaded to the computing cluster
 - 'statistics' folders - Broad range of different statistical insights, overview over data, individual as well as sumarised significance tests, and a dataset containing all metrics per product and individual experimental combination ready for analysis
 - token statistics - Insights into token lengths of individual datasets per model
