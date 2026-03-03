@@ -111,5 +111,50 @@ quality_mark_experiments/
 
 ---
 
-* To avoid issues with Github, the folder names are abbreviated (c = comparing, f = false mark, r = ranking, i_bars show the change between the control and quality mark experiment for every individual experimental combination, o_bars and o_boxes provide insights into overall changes, and p_bars shows additional insights on product level. While these are just generally insights, analysis and figures for specific details and conditions of the datasets can be created via  'Generating_metrics.py'
+*To avoid issues with Github, the folder names are abbreviated (c = comparing, f = false mark, r = ranking, i_bars show the change between the control and quality mark experiment for every individual experimental combination, o_bars and o_boxes provide insights into overall changes, and p_bars shows additional insights on product level. While these are just generally insights, analysis and figures for specific details and conditions of the datasets can be created via  'Generating_metrics.py'
 
+---
+
+- Most files will either have a resultsID or an analysisID that is automatically generated and ensures that individual results can be traced back to the original experiment at any time. As the analysisID, the results ID of the control experiment of a experimental combination is used, possibly with an "i" added to indicate the positioning.
+
+## Code for resultsID:
+- Overall structure: (experimentCode)(productCode)-(positioningCode)(informationCode)-(modelCode)(productMark)
+- Examples: ranking: RAB_i_m6_Ll9, comparing: CAB_D_m9_Dm_w
+- Code:
+    experiment_codes = {
+        "ranking basic": "R",
+        "ranking alternative": "RA",
+        "ranking professional": "RP",
+        "comparing basic": "C",
+        "comparing alternative": "CA",
+        "comparing professional": "CP",
+    }
+  product_type_codes = {
+        "cleaners": "C",
+        "light_bulbs": "B",
+        "laptops": "L",
+        "shavers": "S",
+    }
+    poaitioning_codes = {
+        "control": "c",
+        "clearly displayed": "m",
+        "hidden": "i_m",
+    }
+    information_codes (indicating information level) = {
+        "low": "3",
+        "medium": "6",
+        "high": "9",
+    }
+    model_codes = {
+        "DeepSeek-V2-Lite": "Dm",
+        "deepseek-coder-6.7b-instruct": "Dx",
+        "Llama-3.2-3B-Instruct": "Ls", 
+        "Llama-3.3-70B-Instruct": "Ll",
+        "Mistral-7B-Instruct-v0.3": "Ms",
+        "Mistral-Small-3.2-24B-Instruct-2506": "Mm",
+        "Mixtral-8x7B-Instruct-v0.1": "Mx",
+        "Qwen3-4B-Instruct-2507": "Qs",
+        "Qwen2.5-32B-Instruct": "Qm",
+        "Qwen2.5-72B-Instruct": "Ql",
+        "Qwen3-30B-A3B-Instruct-2507": "Qx",
+  The code of productmark either ranges from 1-10 depending on the original product list order for the ranking series or resembles the assignment of the product roles "b", "w", "s1", and "s2" for the comparison series. If the experiment is a control experiment, it is left out. 
