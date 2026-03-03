@@ -9,10 +9,12 @@ Sarah Wortmann
 
 ## Overview
 
-This repository contains the code. data, statistics, and figures necessary to reproduce the results presented in:
+This repository contains the code, data, statistics, and figures necessary to reproduce the results presented in:
 
-> "Do Third-Party Quality Marks Impact Product Recommendations Provided By Large Language Models?"  
-> Sarah Wortmann, 2026.
+> "Do Third-Party Quality Marks Impact Product Recommendations Provided By Large Language Models?"
+> Master's Thesis - Sarah Wortmann
+> Chair of Data Science in the Economic and Social Sciences
+within the Faculty of Business Administration, University of Mannheim, Germany
 
 The repository enables reproduction of:
 
@@ -23,26 +25,36 @@ The repository enables reproduction of:
 
 ---
 
-## 📂 Repository Structure
+## Repository Structure
 
 ```
-project-name/
+quality_mark_experiments/
 │
 ├── README.md
-├── LICENSE
-├── CITATION.cff
-├── environment.yml / requirements.txt
 │
-├── data/
-│   ├── raw/
-│   ├── processed/
-│   └── README.md
+├── data_comparing/
+│   ├── cleaned_results/
+│   ├── datasets_for_analysis/
+│   ├── individual_analysis/
+│   ├── meta_analysis/
+│   ├── overall_analysis/
+│   └── results/
 │
-├── src/
-│   ├── preprocessing.py
-│   ├── model.py
-│   ├── analysis.py
-│   └── utils.py
+├── data_false_mark/
+│   ├── cleaned_results/
+│   ├── datasets_for_analysis/
+│   ├── individual_analysis/
+│   ├── meta_analysis/
+│   ├── overall_analysis/
+│   └── results/
+│
+├── data_false_mark/
+│   ├── cleaned_results/
+│   ├── datasets_for_analysis/
+│   ├── individual_analysis/
+│   ├── meta_analysis/
+│   ├── overall_analysis/
+│   └── results/
 │
 ├── scripts/
 │   ├── run_pipeline.py
