@@ -12,7 +12,9 @@ Sarah Wortmann
 This repository contains the code, data, statistics, and figures necessary to reproduce the results presented in:
 
 > "Do Third-Party Quality Marks Impact Product Recommendations Provided By Large Language Models?"
+> 
 > Master's Thesis - Sarah Wortmann
+> 
 > Chair of Data Science in the Economic and Social Sciences
 within the Faculty of Business Administration, University of Mannheim, Germany
 
