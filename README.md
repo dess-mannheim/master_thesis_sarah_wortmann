@@ -18,13 +18,6 @@ This repository contains the code, data, statistics, and figures necessary to re
 > Chair of Data Science in the Economic and Social Sciences
 within the Faculty of Business Administration, University of Mannheim, Germany
 
-The repository enables reproduction of:
-
-- All figures in the thesis
-- All tables in the thesis
-- All experimental results
-- All statistical analyses
-
 ---
 
 ## Repository Structure
