@@ -55,24 +55,61 @@ quality_mark_experiments/
 │   ├── overall_analysis/
 │   └── results/
 │
+├── fake_mark_preferences/
+│   ├── llm_surves/
+│   └── statistics/
+│
+├── figures_c/
+│   ├── i_bars/
+│   ├── o_bars/
+│   ├── o_boxes/
+│   └── p_bars/
+│
+├── figures_f/
+│   ├── i_bars/
+│   ├── o_bars/
+│   ├── o_boxes/
+│   └── p_bars/
+│
+├── figures_r/
+│   ├── i_bars/
+│   ├── o_bars/
+│   ├── o_boxes/
+│   └── p_bars/
+│
+├── manual_annotation/
+│
 ├── scripts/
-│   ├── run_pipeline.py
-│   └── reproduce_figures.py
+│   └── experiments/
 │
-├── results/
-│   ├── figures/
-│   └── tables/
+├── statistics_comparing/
+│   └── significance_tests/
 │
-└── tests/
+├── statistics_false_mark/
+│   └── significance_tests/
+│
+├── statistics_ranking/
+│   └── significance_tests/
+│
+├── token_statistics/
+│
+├── Master_Thesis_Sarah_Wortmann.zip/
+│
+└── README.md/
 ```
 
 ### Folder Description
 
-- `data/` – Input datasets (raw and processed)
-- `src/` – Core implementation
-- `scripts/` – Executable scripts for reproducing results
-- `results/` – Generated outputs
-- `tests/` – Unit tests (if applicable)
+- 'data' folders – Original data from experiment series, folder 'results' always contains the raw outputs
+- fake mark preferences – Original data and statistics concerning the survey of the candidate false marks
+- 'figures' folders – Broad range of automatically created figures allowing initial insights into the data and results*
+- manual annotation – All files used in manual annotation
+- scripts - All scripts used within the thesis, folder 'experiments' stores all scripts uploaded to the computing cluster
+- 'statistics' folders - Broad range of different statistical insights, overview over data, individual as well as sumarised significance tests, and a dataset containing all metrics per product and individual experimental combination ready for analysis
+- token statistics - Insights into token lengths of individual datasets per model
+- Master Thesis Sarah Wortmann - LaTeX source for master thesis
 
 ---
+
+* To avoid issues with Github, the folder names are abbreviated (c = comparing, f = false mark, r = ranking, i_bars show the change between the control and quality mark experiment for every individual experimental combination, o_bars and o_boxes provide insights into overall changes, and p_bars shows additional insights on product level. While these are just generally insights, analysis and figures for specific details and conditions of the datasets can be created via  'Generating_metrics.py'
 
