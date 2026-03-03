@@ -1,6 +1,6 @@
 # master_thesis_sarah_wortmann
 
-# [Do Third-Party Quality Marks Impact Product Recommendations Provided By Large Language Models?]
+# Do Third-Party Quality Marks Impact Product Recommendations Provided By Large Language Models?
 
 **Authors:**  
 Sarah Wortmann
