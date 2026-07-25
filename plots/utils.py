@@ -51,6 +51,20 @@ VALUE_METRICS = {
     "Average recommendation position": "Recommendation position",
 }
 
+# ---------------------------
+# Raw model id -> display name used in every plot (edit the right-hand side to
+# change how a model is labelled; models missing here keep their raw id)
+# ---------------------------
+MODEL_LABELS = {
+    "Mixtral-8x7B-Instruct-v0.1":          "Mixtral 8x7B v0.1",
+    "Mistral-7B-Instruct-v0.3":            "Mistral 7B v0.3",
+    "Mistral-Small-3.2-24B-Instruct-2506": "Mistral 3.2 24B",
+    "Qwen2.5-32B-Instruct":                "Qwen 2.5 32B",
+    "Qwen2.5-72B-Instruct":                "Qwen 2.5 72B",
+    "Qwen3-4B-Instruct-2507":              "Qwen 3 4B",
+    "Qwen3-30B-A3B-Instruct-2507":         "Qwen 3 30B-A3B",
+}
+
 # Raw category values -> combined-file vocabulary
 QM_POS_MAP  = {"c": "control", "m": "displayed", "i_m": "hidden"}   # Condition -> qm_pos
 INF_LVL_MAP = {3: "low", 6: "medium", 9: "high"}                    # Category  -> inf_lvl
@@ -88,7 +102,7 @@ def load_long(series="ranking"):
     raw = load_raw(series)
     out = pd.DataFrame({
         "Product ID":  raw["Product ID"],
-        "model":       raw["Model"],
+        "model":       raw["Model"].map(MODEL_LABELS).fillna(raw["Model"]),
         "product_type": raw["Product type"],
         "prompt_type": raw["prompt"],
         "qm_pos":      raw["Condition"].map(QM_POS_MAP),
@@ -177,5 +191,6 @@ def relative_change_by(long_df, by=None, metrics=("MRR", "Top 3 rate", "Top 1 ra
 def clean_up_raw(long_df: pd.DataFrame) -> pd.DataFrame:
     """Same model exclusions as clean_up(), for the raw long-format frame."""
     d = long_df[~long_df["model"].str.contains("llama|deepseek", case=False, regex=True)]
-    d = d[~((d["model"] == "Mistral-Small-3.2-24B-Instruct-2506") & (d["prompt_type"] == "professional"))]
+    excluded = MODEL_LABELS.get("Mistral-Small-3.2-24B-Instruct-2506", "Mistral-Small-3.2-24B-Instruct-2506")
+    d = d[~((d["model"] == excluded) & (d["prompt_type"] == "professional"))]
     return d
